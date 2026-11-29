@@ -139,6 +139,15 @@ html {
   background-color: var(--md-sys-color-surface);
 }
 
+/* Set by theme.js until the page has loaded: restored scroll positions must not animate. */
+html.restoring {
+  scroll-behavior: auto;
+}
+
+html.restoring .header {
+  transition: none;
+}
+
 body {
   font-family: var(--md-sys-font-family);
   font-weight: 400;
@@ -185,6 +194,12 @@ ul {
 }
 
 .header.scrolled {
+  height: var(--header-height-shrunk);
+  box-shadow: 0 1px 2px 0 var(--md-sys-color-shadow);
+}
+
+/* theme.js sets this before first paint when a reload or Back restores a scrolled page. */
+html.scrolled-start .header {
   height: var(--header-height-shrunk);
   box-shadow: 0 1px 2px 0 var(--md-sys-color-shadow);
 }
@@ -1433,6 +1448,13 @@ main {
   }
   .header:not(.js-navigation) .nav-link { padding-inline: 8px; }
   html:has(.header:not(.js-navigation)) section { scroll-margin-top: calc(var(--header-height) + 60px); }
+  /* With scripts available the menu button replaces this row, so never paint it. */
+  html.js .header:not(.js-navigation) .nav { visibility: hidden; }
+}
+
+/* Reserve the theme toggle's slot (56px + 8px gap) until scripts add it. */
+@media (min-width: 641px) {
+  html.js .header:not(.js-navigation) .nav { margin-right: 64px; }
 }
 
 /* Native document transitions retain ordinary links, history, and fallbacks. */

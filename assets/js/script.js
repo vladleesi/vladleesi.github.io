@@ -12,6 +12,7 @@
     if (!header) return;
 
     const threshold = 60;
+    const scrolledKey = 'portfolio-scrolled:' + window.location.pathname;
 
     function updateHeader() {
       const y = window.scrollY;
@@ -22,8 +23,20 @@
       }
     }
 
+    let queued = false;
+    let remembered = null;
     window.addEventListener('scroll', function () {
-      requestAnimationFrame(updateHeader);
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        updateHeader();
+        // Remember changes so theme.js can paint the right header height after a reload.
+        const state = header.classList.contains('scrolled') ? '1' : '0';
+        if (state === remembered) return;
+        remembered = state;
+        try { sessionStorage.setItem(scrolledKey, state); } catch (_) { /* optional enhancement */ }
+      });
     }, { passive: true });
     updateHeader();
   }
@@ -341,8 +354,11 @@
       btn.setAttribute('aria-hidden', String(!visible));
     }
 
+    let queued = false;
     window.addEventListener('scroll', function () {
-      requestAnimationFrame(update);
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; update(); });
     }, { passive: true });
 
     btn.addEventListener('click', function () {

@@ -122,7 +122,7 @@
 
         <div class="code-block-wrap reveal-item">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
-          <pre tabindex="0" role="region" aria-label="Code example 1"><code class="language-kotlin">// webApp/.../Main.kt, first version
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 1"><code class="language-kotlin">// webApp/.../Main.kt, first version
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() {
     initKoin(debugHttpLogging = true)
@@ -220,7 +220,7 @@ fun main() {
 
         <div class="code-block-wrap reveal-item">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
-          <pre tabindex="0" role="region" aria-label="Code example 2"><code class="language-kotlin">// shared/src/wasmJsMain/.../WebAppHost.kt (trimmed)
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 2"><code class="language-kotlin">// shared/src/wasmJsMain/.../WebAppHost.kt (trimmed)
 CompositionLocalProvider(
     LocalResourceReader provides WebResourceReader,
     LocalPlatformPrefetchScheduler provides prefetchScheduler,
@@ -279,7 +279,7 @@ CompositionLocalProvider(
 
         <div class="code-block-wrap reveal-item">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
-          <pre tabindex="0" role="region" aria-label="Code example 3"><code class="language-kotlin">// shared/src/wasmJsMain/.../EngineFetchFailure.wasmJs.kt
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 3"><code class="language-kotlin">// shared/src/wasmJsMain/.../EngineFetchFailure.wasmJs.kt
 internal actual fun Throwable.isEngineFetchFailure(): Boolean = this is Error &amp;&amp; cause is JsError</code></pre>
         </div>
 
@@ -314,7 +314,7 @@ internal actual fun Throwable.isEngineFetchFailure(): Boolean = this is Error &a
 
         <div class="code-block-wrap reveal-item">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
-          <pre tabindex="0" role="region" aria-label="Code example 4"><code class="language-javascript">// webApp/webpack/skiko-no-tail-call-loader.cjs
+          <pre class="language-javascript" tabindex="0" role="region" aria-label="Code example 4"><code class="language-javascript">// webApp/webpack/skiko-no-tail-call-loader.cjs
 // Before: export let name = (...a) =&gt; (name = loadedWasm._["name"])(...a);
 // After:  export let name = (...a) =&gt; { try { return (name = loadedWasm._["name"])(...a); } catch (e) { throw e; } };</code></pre>
         </div>
@@ -343,7 +343,7 @@ internal actual fun Throwable.isEngineFetchFailure(): Boolean = this is Error &a
 
         <div class="code-block-wrap reveal-item">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
-          <pre tabindex="0" role="region" aria-label="Code example 5"><code class="language-kotlin">// shared/src/wasmJsMain/.../WebPrefetchScheduler.kt
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 5"><code class="language-kotlin">// shared/src/wasmJsMain/.../WebPrefetchScheduler.kt
 private fun runUntil(frameDeadline: Double) {
     deadline = frameDeadline
     while (scope.availableTimeNanos() &gt; 0) {
@@ -395,7 +395,7 @@ private fun runUntil(frameDeadline: Double) {
 
         <div class="code-block-wrap reveal-item">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
-          <pre tabindex="0" role="region" aria-label="Code example 6"><code class="language-kotlin">// shared/src/wasmJsMain/.../RouteLink.wasmJs.kt
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 6"><code class="language-kotlin">// shared/src/wasmJsMain/.../RouteLink.wasmJs.kt
 internal fun linkPress(primary: Boolean, middle: Boolean, ctrl: Boolean, meta: Boolean, shift: Boolean,
                        isApplePlatform: Boolean): LinkPress =
     when {
@@ -425,7 +425,7 @@ internal fun linkPress(primary: Boolean, middle: Boolean, ctrl: Boolean, meta: B
 
         <div class="code-block-wrap reveal-item">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
-          <pre tabindex="0" role="region" aria-label="Code example 7"><code class="language-kotlin">// shared/src/wasmJsMain/.../PageAutoscroll.kt
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 7"><code class="language-kotlin">// shared/src/wasmJsMain/.../PageAutoscroll.kt
 // The main pass reaches this root after everything under the pointer, so a link that took the press is known.
 val press = awaitPointerEvent(PointerEventPass.Main)
 val change = press.changes.first()

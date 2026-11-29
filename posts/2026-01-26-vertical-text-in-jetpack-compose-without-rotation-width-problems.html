@@ -34,13 +34,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32-dark.png" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg">
   </noscript>
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="../assets/css/styles.css">
   <link rel="stylesheet" href="../assets/css/article.css">
   <link rel="stylesheet" href="../assets/vendor/prism/prism-tomorrow.min.css">
@@ -101,7 +95,7 @@
 
         <div class="code-block-wrap reveal-item">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
-          <pre tabindex="0" role="region" aria-label="Code example 1"><code class="language-kotlin">Text(
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 1"><code class="language-kotlin">Text(
     text = "Vertical Text!",
     modifier = Modifier.rotate(270f)
 )</code></pre>
@@ -124,7 +118,7 @@
 
         <div class="code-block-wrap reveal-item">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
-          <pre tabindex="0" role="region" aria-label="Code example 2"><code class="language-kotlin">val reversedText = remember(text) { text.reversed() }
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 2"><code class="language-kotlin">val reversedText = remember(text) { text.reversed() }
 Column(
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.Center
@@ -142,7 +136,7 @@ Column(
 
         <div class="code-block-wrap reveal-item">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
-          <pre tabindex="0" role="region" aria-label="Code example 3"><code class="language-kotlin">private fun Modifier.rotateVertically(): Modifier {
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 3"><code class="language-kotlin">private fun Modifier.rotateVertically(): Modifier {
     // Rotate the content
     // The rotate modifier applies a 270° rotation, affecting only how the text is drawn.
     val rotate = Modifier.rotate(270f)

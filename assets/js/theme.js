@@ -17,6 +17,24 @@
   root.setAttribute('data-theme', dark ? 'dark' : 'light');
   root.style.backgroundColor = dark ? '#141218' : '#fef7ff';
 
+  // Lets the static header fallback reserve the layout of the enhanced header, so nothing moves when scripts run.
+  root.classList.add('js');
+
+  // Restore the reading position instantly on reload/Back; smooth scrolling applies once the page is ready.
+  root.classList.add('restoring');
+  function settle() {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { root.classList.remove('restoring', 'scrolled-start'); });
+    });
+  }
+  // A reload or Back usually restores a scrolled page, so start with the compact header it will have.
+  try {
+    const navigation = performance.getEntriesByType('navigation')[0];
+    if (navigation && navigation.type !== 'navigate' && sessionStorage.getItem('portfolio-scrolled:' + location.pathname) === '1') root.classList.add('scrolled-start');
+  } catch (_) { /* optional enhancement */ }
+  if (document.readyState === 'complete') settle();
+  else window.addEventListener('load', settle, { once: true });
+
   const icons = [
     { rel: 'apple-touch-icon', sizes: '180x180', light: 'apple-touch-icon.png', dark: 'apple-touch-icon-dark.png' },
     { rel: 'icon', type: 'image/x-icon', light: 'favicon.ico', dark: 'favicon-dark.ico' },
