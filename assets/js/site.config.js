@@ -13,6 +13,7 @@ window.SITE = {
     devto: 'https://dev.to/vladleesi',
     medium: 'https://medium.com/@vladleesi',
     twitter: 'https://twitter.com/vladleesi',
+    bluesky: 'https://bsky.app/profile/vladleesi.dev',
   },
   rss: {
     // Always resolve RSS from the host root, e.g. https://vladleesi.dev/feed.xml

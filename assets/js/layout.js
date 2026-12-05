@@ -95,6 +95,7 @@
           <a href="${site.socials.devto}" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="dev.to">dev.to</a>
           <a href="${site.socials.medium}" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="Medium">Medium</a>
           <a href="${site.socials.twitter}" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
+          <a href="${site.socials.bluesky}" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="Bluesky">Bluesky</a>
         </div>
         <div class="footer-rss-wrap">
           <a href="${site.rss.href}" class="footer-rss" aria-label="${site.rss.label}">

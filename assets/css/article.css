@@ -160,9 +160,21 @@
   background: var(--md-sys-color-primary-container);
 }
 
+/* Scene break: three evenly spaced dots, muted so it pauses the text without competing with it. */
+.article-body hr {
+  --break-dot: var(--md-sys-color-outline);
+  width: 5px;
+  height: 5px;
+  margin: 3rem auto;
+  border: 0;
+  border-radius: 50%;
+  background: var(--break-dot);
+  box-shadow: -18px 0 var(--break-dot), 18px 0 var(--break-dot);
+}
+
 /* Inline code only (not code blocks with class="language-...") */
 .article-body code:not([class*="language-"]) {
-  font-family: 'Roboto Mono', 'Consolas', monospace;
+  font-family: var(--md-sys-font-mono);
   font-size: 0.9em;
   background: var(--code-bg);
   color: var(--code-fg);
@@ -188,6 +200,13 @@
   font-size: 0.9375rem;
   line-height: 1.6;
   overflow-x: visible;
+}
+
+/* Prism sets its own font stack on these elements; keep one site-wide code font. */
+.article-body pre[class*="language-"],
+.article-body code[class*="language-"] {
+  font-family: var(--md-sys-font-mono);
+  font-variant-ligatures: none;
 }
 
 /* Prism.js overrides — keep our code background for theme consistency */

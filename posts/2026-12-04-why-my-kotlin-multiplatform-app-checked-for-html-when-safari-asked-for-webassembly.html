@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="../assets/fonts/open-sans-common.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/js/theme.js"></script>
+  <title>Why My App Checked for HTML When Safari Asked for Wasm | V. Kochetov</title>
+  <meta name="description" content="A white screen in Safari after adding Brotli precompression to a Kotlin/Wasm app, and why the worker had to reject an HTML fallback served as a .wasm.br file.">
+  <link rel="canonical" href="https://vladleesi.dev/posts/2026-12-04-why-my-kotlin-multiplatform-app-checked-for-html-when-safari-asked-for-webassembly.html">
+  <meta property="og:title" content="Why My Kotlin Multiplatform App Checked for HTML When Safari Asked for WebAssembly | Vladislav Kochetov">
+  <meta property="og:description" content="What I changed when Brotli precompression for a Kotlin/Wasm web build met Safari, and what I can and cannot say about the fix.">
+  <meta property="og:url" content="https://vladleesi.dev/posts/2026-12-04-why-my-kotlin-multiplatform-app-checked-for-html-when-safari-asked-for-webassembly.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vladislav Kochetov">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://vladleesi.dev/assets/img/safari-wasm-compression/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A white browser window in front of game.wasm and game.wasm.br file cards, under the headline A white screen in Safari.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@vladleesi">
+  <meta name="twitter:creator" content="@vladleesi">
+  <meta name="twitter:image" content="https://vladleesi.dev/assets/img/safari-wasm-compression/preview.jpg">
+  <meta name="twitter:image:alt" content="A white browser window in front of game.wasm and game.wasm.br file cards, under the headline A white screen in Safari.">
+  <meta name="twitter:title" content="Why My App Checked for HTML When Safari Asked for Wasm | Vladislav Kochetov">
+  <meta name="twitter:description" content="What I changed when Brotli precompression for a Kotlin/Wasm web build met Safari, and what I can and cannot say about the fix.">
+  <noscript>
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="../assets/favicon.ico" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/x-icon" href="../assets/favicon-dark.ico" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32-dark.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg">
+  </noscript>
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-tomorrow.min.css">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="author" content="Vladislav Kochetov">
+  <meta property="article:published_time" content="2026-12-04">
+  <link rel="alternate" type="application/rss+xml" title="Vladislav Kochetov — Blog" href="https://vladleesi.dev/feed.xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://vladleesi.dev/posts/2026-12-04-why-my-kotlin-multiplatform-app-checked-for-html-when-safari-asked-for-webassembly.html#article",
+    "headline": "Why My Kotlin Multiplatform App Checked for HTML When Safari Asked for WebAssembly",
+    "description": "A white screen in Safari after adding Brotli precompression to a Kotlin/Wasm app, and why the worker had to reject an HTML fallback served as a .wasm.br file.",
+    "datePublished": "2026-12-04",
+    "author": {
+      "@type": "Person",
+      "@id": "https://vladleesi.dev/#person",
+      "name": "Vladislav Kochetov",
+      "url": "https://vladleesi.dev/"
+    },
+    "mainEntityOfPage": "https://vladleesi.dev/posts/2026-12-04-why-my-kotlin-multiplatform-app-checked-for-html-when-safari-asked-for-webassembly.html",
+    "image": "https://vladleesi.dev/assets/img/safari-wasm-compression/preview.jpg",
+    "inLanguage": "en"
+  }
+  </script>
+</head>
+<body class="article-page" data-post-id="post7">
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="site-header">
+    <header class="header">
+      <div class="header-inner">
+        <a href="/" class="logo">@vladleesi</a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="/#work" class="nav-link">Work</a>
+          <a href="/#skills" class="nav-link">Expertise</a>
+          <a href="/blog/" class="nav-link">Writing</a>
+          <a href="/#about" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <article class="article-container">
+      <a href="../" class="article-back">Back to home</a>
+      <header class="article-title-wrap">
+        <h1 class="article-title">Why My Kotlin Multiplatform App Checked for HTML When Safari Asked for WebAssembly</h1>
+        <p class="article-meta"><time datetime="2026-12-04">Dec 4, 2026</time></p>
+      </header>
+
+      <div class="article-body">
+        <p class="reveal-item">After I added Brotli compression to the web build of my Kotlin Multiplatform app, I opened it in Safari and saw a white screen.</p>
+        <p class="reveal-item">I’d added a build step to compress the WebAssembly files ahead of time. That made the downloads about a fifth smaller than letting the host compress them. Safari loaded the app again after I removed the custom delivery code. Several pieces came out together, so I can’t say which one caused the white screen. <em>I used AI to draft this account from my code and the fix.</em></p>
+        <h2 class="reveal-item">Where the extra file came from</h2>
+        <p class="reveal-item">On the web, the Compose UI runs through Kotlin/Wasm. Take a module from the production build and call it <code>game.wasm</code>. Its real filename contains a hash, so a browser that has already downloaded that version can reuse it. I was interested in the first visit, when the browser still needs the whole file.</p>
+        <p class="reveal-item">My webpack plugin ran Brotli at its highest quality setting during the build and wrote <code>game.wasm.br</code> beside the original. That copy was about a fifth smaller than the one the host compressed on demand. Safari could still ask for the ordinary <code>.wasm</code> URL. A Cloudflare Pages worker would fetch the smaller file and tell the browser how to decode it.</p>
+        <figure class="reveal-item">
+          <img src="../assets/img/safari-wasm-compression/safari-wasm-delivery.webp" alt="Before: Safari requests a .wasm file, a Pages worker looks up a prebuilt .wasm.br in the asset store. After: Safari requests a .wasm file and the static host serves it directly." width="1730" height="909" loading="lazy" decoding="async">
+          <figcaption>Both versions start with the same browser request. The change is who picks the bytes that come back. Diagram created with AI assistance.</figcaption>
+        </figure>
+        <h2 class="reveal-item">The successful response the worker had to turn down</h2>
+        <p class="reveal-item">What happens if the compressed copy is missing? This was a single-page app. Its host could answer an unknown path with the app’s HTML so that a link to a game page would work on a fresh visit. That fallback could also answer a request for a missing <code>.wasm.br</code> file. From the worker’s point of view, the fetch had succeeded.</p>
+        <p class="reveal-item">Here’s the line from the old worker:</p>
+        <div class="code-block-wrap reveal-item">
+          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+          <pre class="language-javascript" tabindex="0" role="region" aria-label="Code example 1"><code class="language-javascript">if (!compressed.ok || contentType.startsWith('text/html')) return null;</code></pre>
+        </div>
+        <p class="reveal-item">Returning <code>null</code> sent the worker back to the original module. Without the HTML check, the next few lines would have taken the page body, labeled it <code>application/wasm</code>, and told the browser it was Brotli-compressed. The guard did its job. It also tells you how much the worker needed to know about an app whose files it was supposed to make smaller.</p>
+        <h2 class="reveal-item">What I kept when Safari got stuck</h2>
+        <p class="reveal-item">I went back to serving the ordinary module and let the static host handle compression. I could keep the content-hashed filenames and their cache behavior. Out went the webpack plugin, the worker, the Gradle code that generated its routes and module preloads, and the publishing checks for the extra files.</p>
+        <p class="reveal-item">That change fixed the reported loading problem. It also changed several things in one go. The HTML fallback explains the guard in the old code. The fix doesn’t establish that Safari ever received HTML in place of a module. <a href="https://github.com/vladleesi/braindance/commit/776462425ad02e2d613eb697e8abd56d5fdcd729" target="_blank" rel="noopener noreferrer">See the complete fix, including the deleted worker</a>.</p>
+        <p class="reveal-item">If I try precompression again, I know the comparison I want: two production builds, the same Safari version, and an empty cache for each run. I’d record both the bytes transferred and the time until I could open a game. Then I could say what that smaller file actually bought the person using the app.</p>
+        <hr class="reveal-item">
+
+        <p class="reveal-item">I’m building <a href="https://braindancegg.com/" target="_blank" rel="noopener noreferrer">Braindance</a> to help people find their next game. Open the <a href="https://app.braindancegg.com/" target="_blank" rel="noopener noreferrer">web preview</a> in Safari, look up the last game you finished, and see what turns up under <em>Similar games</em>. If you’re curious how that screen works on Android, iOS, and the web, the <a href="https://github.com/vladleesi/braindance/tree/master/shared" target="_blank" rel="noopener noreferrer">shared Compose UI is on GitHub</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <div id="site-footer">
+    <footer class="footer">
+      <div class="footer-inner">
+        <a href="mailto:hello@vladleesi.dev" class="footer-email">hello@vladleesi.dev</a>
+        <div class="footer-social">
+          <a href="https://github.com/vladleesi" class="footer-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/vladkochetov" class="footer-link">LinkedIn</a>
+          <a href="/feed.xml" class="footer-link">Subscribe via RSS</a>
+        </div>
+        <p class="footer-copy">© Vladislav Kochetov</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../assets/js/site.config.js" defer></script>
+  <script src="../assets/js/layout.js" defer></script>
+  <script src="../assets/js/script.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-kotlin.min.js" defer></script>
+  <script src="../assets/js/article.js" defer></script>
+</body>
+</html>

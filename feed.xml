@@ -6,7 +6,7 @@
     <description>Browse tutorials, project write-ups, and notes by Vladislav Kochetov.</description>
     <language>en</language>
     <copyright>© Vladislav Kochetov</copyright>
-    <lastBuildDate>Thu, 19 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://vladleesi.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://vladleesi.dev/assets/android-chrome-192x192.png</url>
@@ -15,6 +15,18 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>Why My Kotlin Multiplatform App Checked for HTML When Safari Asked for WebAssembly</title>
+      <link>https://vladleesi.dev/posts/2026-12-04-why-my-kotlin-multiplatform-app-checked-for-html-when-safari-asked-for-webassembly.html</link>
+      <description>A white screen in Safari after adding Brotli precompression to a Kotlin/Wasm app, and why the worker had to reject an HTML fallback.</description>
+      <dc:creator>Vladislav Kochetov</dc:creator>
+      <category>Kotlin Multiplatform</category>
+      <category>Kotlin/Wasm</category>
+      <category>Web</category>
+      <category>Performance</category>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://vladleesi.dev/posts/2026-12-04-why-my-kotlin-multiplatform-app-checked-for-html-when-safari-asked-for-webassembly.html</guid>
+    </item>
     <item>
       <title>Teaching a Compose Multiplatform App to Be a Website</title>
       <link>https://vladleesi.dev/posts/2026-11-19-teaching-a-compose-multiplatform-app-to-be-a-website.html</link>
