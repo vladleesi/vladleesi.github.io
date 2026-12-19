@@ -6,7 +6,7 @@
     <description>Browse tutorials, project write-ups, and notes by Vladislav Kochetov.</description>
     <language>en</language>
     <copyright>© Vladislav Kochetov</copyright>
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://vladleesi.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://vladleesi.dev/assets/android-chrome-192x192.png</url>
@@ -15,6 +15,30 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>Sharing Kotlin Between Compose and React</title>
+      <link>https://vladleesi.dev/posts/2026-12-19-braindance-part-2-sharing-kotlin-between-compose-and-react.html</link>
+      <description>How the Braindance React web app shares Kotlin view models, repositories, and networking with Compose on Android and iOS, and what I built twice.</description>
+      <dc:creator>Vladislav Kochetov</dc:creator>
+      <category>Kotlin Multiplatform</category>
+      <category>Compose Multiplatform</category>
+      <category>React</category>
+      <category>Web</category>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://vladleesi.dev/posts/2026-12-19-braindance-part-2-sharing-kotlin-between-compose-and-react.html</guid>
+    </item>
+    <item>
+      <title>The Canvas Tax</title>
+      <link>https://vladleesi.dev/posts/2026-12-19-braindance-part-1-the-canvas-tax.html</link>
+      <description>Why I moved the Braindance web app from Compose Multiplatform to React, with measurements of download size, startup time, and the cost of sharing Kotlin.</description>
+      <dc:creator>Vladislav Kochetov</dc:creator>
+      <category>Kotlin Multiplatform</category>
+      <category>Compose Multiplatform</category>
+      <category>React</category>
+      <category>Performance</category>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://vladleesi.dev/posts/2026-12-19-braindance-part-1-the-canvas-tax.html</guid>
+    </item>
     <item>
       <title>Why My Kotlin Multiplatform App Checked for HTML When Safari Asked for WebAssembly</title>
       <link>https://vladleesi.dev/posts/2026-12-04-why-my-kotlin-multiplatform-app-checked-for-html-when-safari-asked-for-webassembly.html</link>

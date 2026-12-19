@@ -91,6 +91,21 @@
   margin-bottom: 32px;
 }
 
+/* Cover art under the date: the post's social preview, sized before it loads. */
+.article-meta:has(+ .article-cover) {
+  margin-bottom: 20px;
+}
+
+.article-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  margin-bottom: 8px;
+  border-radius: var(--radius-lg);
+  background: #0a0d14; /* matches the cover art while it loads */
+}
+
 .article-body {
   font-size: 1.0625rem;
   line-height: 1.75;
@@ -317,6 +332,26 @@
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.article-table th.num,
+.article-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Build letter above its name, so headers like "D · Kotlin + Ktor" don't split mid-name. */
+.article-table .table-build {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-primary);
+}
+
+.article-table thead .table-build-name {
+  white-space: nowrap;
 }
 
 .article-table thead th {

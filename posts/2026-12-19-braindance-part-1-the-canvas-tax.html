@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" href="../assets/fonts/open-sans-common.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/js/theme.js"></script>
+  <title>The Canvas Tax: Moving Braindance Web to React | V. Kochetov</title>
+  <meta name="description" content="Why I moved the Braindance web app from Compose Multiplatform to React, with measurements of download size, startup time, and the cost of sharing Kotlin.">
+  <link rel="canonical" href="https://vladleesi.dev/posts/2026-12-19-braindance-part-1-the-canvas-tax.html">
+  <meta property="og:title" content="The Canvas Tax: Why I Moved Braindance from Compose Multiplatform to React on the Web">
+  <meta property="og:description" content="Why I moved the Braindance web app from Compose Multiplatform to React, with measurements of download size, startup time, and the cost of sharing Kotlin.">
+  <meta property="og:url" content="https://vladleesi.dev/posts/2026-12-19-braindance-part-1-the-canvas-tax.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vladislav Kochetov">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://vladleesi.dev/assets/img/braindance-canvas-tax/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A browser window labeled canvas with Copy link address crossed out in its menu, in front of a skiko.wasm 7.4 MB card, beside the headline The canvas tax.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@vladleesi">
+  <meta name="twitter:creator" content="@vladleesi">
+  <meta name="twitter:image" content="https://vladleesi.dev/assets/img/braindance-canvas-tax/preview.jpg">
+  <meta name="twitter:image:alt" content="A browser window labeled canvas with Copy link address crossed out in its menu, in front of a skiko.wasm 7.4 MB card, beside the headline The canvas tax.">
+  <meta name="twitter:title" content="The Canvas Tax: Why I Moved Braindance from Compose Multiplatform to React on the Web">
+  <meta name="twitter:description" content="Why I moved the Braindance web app from Compose Multiplatform to React, with measurements of download size, startup time, and the cost of sharing Kotlin.">
+  <noscript>
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="../assets/favicon.ico" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/x-icon" href="../assets/favicon-dark.ico" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32-dark.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg">
+  </noscript>
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-tomorrow.min.css">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="author" content="Vladislav Kochetov">
+  <meta property="article:published_time" content="2026-12-19">
+  <link rel="alternate" type="application/rss+xml" title="Vladislav Kochetov — Blog" href="https://vladleesi.dev/feed.xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://vladleesi.dev/posts/2026-12-19-braindance-part-1-the-canvas-tax.html#article",
+    "headline": "The Canvas Tax",
+    "description": "Why I moved the Braindance web app from Compose Multiplatform to React, with measurements of download size, startup time, and the cost of sharing Kotlin.",
+    "datePublished": "2026-12-19",
+    "author": {
+      "@type": "Person",
+      "@id": "https://vladleesi.dev/#person",
+      "name": "Vladislav Kochetov",
+      "url": "https://vladleesi.dev/"
+    },
+    "mainEntityOfPage": "https://vladleesi.dev/posts/2026-12-19-braindance-part-1-the-canvas-tax.html",
+    "image": "https://vladleesi.dev/assets/img/braindance-canvas-tax/preview.jpg",
+    "inLanguage": "en"
+  }
+  </script>
+</head>
+<body class="article-page" data-post-id="post8">
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="site-header">
+    <header class="header">
+      <div class="header-inner">
+        <a href="/" class="logo">@vladleesi</a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="/#work" class="nav-link">Work</a>
+          <a href="/#skills" class="nav-link">Expertise</a>
+          <a href="/blog/" class="nav-link">Writing</a>
+          <a href="/#about" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <article class="article-container">
+      <a href="../" class="article-back">Back to home</a>
+      <header class="article-title-wrap">
+        <h1 class="article-title">The Canvas Tax</h1>
+        <p class="article-meta"><time datetime="2026-12-19">Dec 19, 2026</time> · Part 1 of 2</p>
+        <img class="article-cover" src="../assets/img/braindance-canvas-tax/cover-1200.webp" srcset="../assets/img/braindance-canvas-tax/cover-720.webp 720w, ../assets/img/braindance-canvas-tax/cover-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 32px), 712px" alt="" width="1200" height="630" fetchpriority="high">
+      </header>
+
+      <div class="article-body">
+        <p class="reveal-item"><em>Why I moved Braindance from Compose Multiplatform to React on the web.</em></p>
+        <p class="reveal-item">When I wrote about <a href="2026-11-19-teaching-a-compose-multiplatform-app-to-be-a-website.html">teaching a Compose Multiplatform app to be a website</a>, two things still bothered me.</p>
+        <p class="reveal-item">Opening a game meant downloading several megabytes of code. And after all the work I'd done to make middle-click open a new tab, I still couldn't right-click a game and copy its address.</p>
+        <p class="reveal-item">In <a href="https://github.com/vladleesi/braindance/releases/tag/app-v0.39.0" target="_blank" rel="noopener noreferrer">Braindance 0.39.0</a>, I switched the <a href="https://app.braindancegg.com" target="_blank" rel="noopener noreferrer">web app</a> to React and TypeScript. Android and iOS still share their UI through Compose Multiplatform. All three use the same Kotlin view models, repositories and networking code.</p>
+        <p class="reveal-item">I'm an Android developer building <a href="https://braindancegg.com" target="_blank" rel="noopener noreferrer">Braindance</a>, a game discovery app, on my own. I picked Kotlin Multiplatform because I wanted to change how search works in one place, run the same tests on all three platforms and get on with the next feature.</p>
+        <p class="reveal-item">Android and iOS already shared their screens. I brought those screens to the browser in <a href="https://github.com/vladleesi/braindance/commit/a117aba" target="_blank" rel="noopener noreferrer">one commit</a>. The new web module and the browser code in <code>shared</code> came to 91 lines in all (50 of Kotlin, 22 of Gradle configuration and 19 of HTML).</p>
+        <p class="reveal-item">As the browser code grew, I started wondering how much work sharing the UI still saved me. If I wrote a separate web UI, how much of the rest could I keep?</p>
+        <h2 class="reveal-item">Waiting for 1.13</h2>
+        <p class="reveal-item">On a first visit, the browser downloaded two WebAssembly modules. One contained the application compiled from Kotlin. The other contained Skia, the rendering engine Compose uses to draw the UI. In Braindance 0.26.0, Skia alone accounted for almost two-thirds of my compressed bundle.</p>
+        <p class="reveal-item">I'd already <a href="https://github.com/vladleesi/braindance/commit/da361e2" target="_blank" rel="noopener noreferrer">fingerprinted the bundles</a> and <a href="https://github.com/vladleesi/braindance/commit/78acb79" target="_blank" rel="noopener noreferrer">Compose resources</a> so returning visitors could reuse unchanged files. For a first visit, <a href="https://github.com/vladleesi/braindance/commit/0aebd6f" target="_blank" rel="noopener noreferrer">subsetting the fonts</a> cut about 175 KB. I also tried <a href="https://github.com/vladleesi/braindance/commit/0c56566" target="_blank" rel="noopener noreferrer">serving precompressed Wasm and preloading it</a>. I <a href="https://github.com/vladleesi/braindance/commit/7764624" target="_blank" rel="noopener noreferrer">reverted both changes</a> the same day when Safari started hanging on the loading screen.</p>
+        <p class="reveal-item">Skia was the one big file I couldn't do much about. That's why I waited for Compose Multiplatform 1.13 before deciding on a rewrite. JetBrains <a href="https://kotlinlang.org/docs/multiplatform/whats-new-compose-113.html" target="_blank" rel="noopener noreferrer">had cut <code>skiko.wasm</code> from 8.6 MB to 7.4 MB</a>. I wanted to see how much of that 1.2 MB I'd save over the wire.</p>
+        <p class="reveal-item">For Braindance 0.38.0, I <a href="https://github.com/vladleesi/braindance/commit/2020be8" target="_blank" rel="noopener noreferrer">upgraded Compose Multiplatform from 1.12.2 to 1.13.0</a>. I compressed the two Wasm files and the JavaScript loader with <code>brotli -q 11</code>, the same settings I'd used for Braindance 0.26.0.</p>
+        <div class="article-table reveal-item" role="region" aria-label="Compressed download sizes with Compose Multiplatform 1.12.2 and 1.13.0" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Compressed file</th><th scope="col" class="num">0.26.0 (CMP 1.12.2)</th><th scope="col" class="num">0.38.0 (CMP 1.13.0)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Skia</th><td class="num">2.62 MB</td><td class="num">2.40 MB</td></tr>
+              <tr><th scope="row">Application</th><td class="num">1.35 MB</td><td class="num">1.64 MB</td></tr>
+              <tr><th scope="row">JavaScript loader</th><td class="num">84 KB</td><td class="num">119 KB</td></tr>
+              <tr><th scope="row"><strong>Total</strong></th><td class="num"><strong>4.06 MB</strong></td><td class="num"><strong>4.17 MB</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="reveal-item">The saving on Skia came to about 217 KB compressed. In the meantime I'd added game media, events, a redesign, accounts, passkeys and two-factor authentication. The application module alone had grown by about 290 KB.</p>
+        <p class="reveal-item">I'd need to build the same revision with both versions of Compose to isolate the effect of the upgrade. What I knew was that even at maximum compression, a first visit still meant downloading over 4 MB of code to read a game description.</p>
+        <p class="reveal-item">Even if the next release cut that figure in half, I'd still have the same problem with links.</p>
+        <h2 class="reveal-item">The canvas tax</h2>
+        <p class="reveal-item">Take something as simple as opening a game in a new tab.</p>
+        <p class="reveal-item">Compose draws the game card into a <code>&lt;canvas&gt;</code>. As far as the browser is concerned, there's no link under your mouse.</p>
+        <p class="reveal-item">So I wrote a modifier that intercepts mouse presses, checks which button you pressed, whether you're holding Ctrl, Shift or ⌘, and whether you're on an Apple device, because Ctrl-click means something different there.</p>
+        <p class="reveal-item">Part of it looked like this.</p>
+        <div class="code-block-wrap reveal-item">
+          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 1"><code class="language-kotlin">when {
+    middle -&gt; LinkPress.OpenInNewTab
+    !primary -&gt; LinkPress.Activate
+    ctrl &amp;&amp; isApplePlatform -&gt; LinkPress.Ignore
+    shift || (if (isApplePlatform) meta else ctrl) -&gt; LinkPress.OpenInNewTab
+    else -&gt; LinkPress.Activate
+}</code></pre>
+        </div>
+        <p class="reveal-item">Then I had to make sure the release happened over the same link, consume the event so Compose wouldn't navigate as well, and call <code>window.open</code> while the browser still considered it a user action.</p>
+        <p class="reveal-item">Middle-click worked. Right-click still didn't give you a link menu.</p>
+        <p class="reveal-item">I tried slipping an invisible <code>&lt;a&gt;</code> under the pointer on right-click. It stole the next pointer-up event and needed cleanup timers. I never committed it.</p>
+        <p class="reveal-item">Then I added <a href="https://github.com/vladleesi/braindance/commit/0aebd6f" target="_blank" rel="noopener noreferrer">Windows middle-click autoscroll</a>. Now the page had to wait for the link to claim the middle press before it could decide whether to start scrolling. Two features that had nothing to do with finding games had become dependent on the order in which Compose delivered pointer events.</p>
+        <p class="reveal-item">By the time I compared the builds, those 50 lines of browser-specific Kotlin had grown to about 2,500. That was more platform-specific code than Android and iOS needed between them. I'd written <a href="https://github.com/vladleesi/braindance/commit/58a2c53" target="_blank" rel="noopener noreferrer">a list prefetch scheduler</a> built on an internal Compose API and <a href="https://github.com/vladleesi/braindance/commit/aa0dae1" target="_blank" rel="noopener noreferrer">an invisible input</a> to open the iPhone keyboard. A separate <a href="https://github.com/vladleesi/braindance/commit/78ee24f" target="_blank" rel="noopener noreferrer">webpack loader</a> rewrote Skiko's generated JavaScript to work around a white screen in Safari.</p>
+        <h2 class="reveal-item">The case for keeping Compose</h2>
+        <p class="reveal-item">Counting those lines gives a pretty one-sided picture. I'd <a href="https://github.com/vladleesi/braindance/commit/edb89ed" target="_blank" rel="noopener noreferrer">redesigned the app</a> and added <a href="https://github.com/vladleesi/braindance/commit/3e0eb27" target="_blank" rel="noopener noreferrer">sign-in and accounts</a>. Each change reached all three platforms in a single commit.</p>
+        <p class="reveal-item">With game collections next on the road to 1.0, the cheapest option in the short term was probably to fix the worst browser issues and keep shipping one UI.</p>
+        <p class="reveal-item">I could also build a web client entirely in TypeScript. That would give me the simplest browser build and a second implementation of every client rule I'd need on the web. Somewhere in between was a third option. Keep the Kotlin code behind the screens and let the browser draw them.</p>
+        <p class="reveal-item">I wanted to keep the existing game URLs, link previews and static hosting on Cloudflare Pages. I wasn't willing to add a server or a recurring bill to make a framework fit. That left me with a fairly small experiment.</p>
+        <h2 class="reveal-item">Four builds of the same game page</h2>
+        <p class="reveal-item">Someone sends you a link to a particular edition of a game. How long before you can expand its description?</p>
+        <p class="reveal-item">I used the full Compose app as the baseline and built the game page in SvelteKit. Its static build worked with the existing preview worker. Then I kept the Svelte UI fixed and put my Kotlin code back in, a piece at a time.</p>
+        <div class="article-table reveal-item" role="region" aria-label="The four builds of the game page" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Build</th><th scope="col">UI</th><th scope="col">Client logic</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>Existing Compose/Wasm app</td><td>Kotlin and Ktor</td></tr>
+              <tr><th scope="row">B</th><td>SvelteKit</td><td>TypeScript and <code>fetch</code></td></tr>
+              <tr><th scope="row">C</th><td>Same SvelteKit UI</td><td>Kotlin/JS for search and overview rules, TypeScript for networking</td></tr>
+              <tr><th scope="row">D</th><td>Same SvelteKit UI</td><td>Kotlin/JS, Ktor, serialization and shared repositories</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="reveal-item">All four production builds used the same synthetic game, cover, fonts and local API fixture. The React prototype came later.</p>
+        <p class="reveal-item">I ran them in ten randomized rounds in headless Chromium 159 on an M1 Pro, with a 4× CPU slowdown, 100 ms round-trip latency, 10 Mbit/s download and a separate 100 ms API delay.</p>
+        <p class="reveal-item">I took two timestamps from the start of navigation. For the first, Playwright waited for the correct edition heading and the <strong>Read more</strong> button, then for two animation frames. For the second, it clicked the button and waited for <strong>Show less</strong> and another two frames. All 40 cold loads and 40 reloads completed.</p>
+        <div class="article-table reveal-item" role="region" aria-label="Median times for the four builds" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Median time</th><th scope="col" class="num"><span class="table-build">Build A</span> <span class="table-build-name">Compose</span></th><th scope="col" class="num"><span class="table-build">Build B</span> <span class="table-build-name">TypeScript</span></th><th scope="col" class="num"><span class="table-build">Build C</span> <span class="table-build-name">Kotlin rules</span></th><th scope="col" class="num"><span class="table-build">Build D</span> <span class="table-build-name">Kotlin + Ktor</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">First visit, ready</th><td class="num">7.75 s</td><td class="num">1.04 s</td><td class="num">1.04 s</td><td class="num">1.07 s</td></tr>
+              <tr><th scope="row">First visit, description expanded</th><td class="num">8.09 s</td><td class="num">1.12 s</td><td class="num">1.12 s</td><td class="num">1.16 s</td></tr>
+              <tr><th scope="row">Reload, ready</th><td class="num">2.35 s</td><td class="num">372 ms</td><td class="num">364 ms</td><td class="num">417 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="reveal-item">The most tempting number to quote is the gap between 7.75 and 1.04 seconds. It's also the hardest to interpret. The SvelteKit prototype had fewer features and made fewer requests. Compose loaded the full app, made a health check and fetched recommendations for the parent game. React wasn't in this experiment at all.</p>
+        <p class="reveal-item">Two observations were more useful to me.</p>
+        <p class="reveal-item"><strong>On reload, Compose transferred the fewest bytes.</strong> Both Wasm files came from cache. The browser transferred just 7.5 KB and still took 2.35 seconds to reach the button. Better compression could help a first visit. It wouldn't explain the time I was seeing with both modules cached.</p>
+        <p class="reveal-item"><strong>Largest Contentful Paint put Compose ahead.</strong> Chromium reported 300 ms for Compose and 706 ms for the TypeScript build. I checked what it had measured. In every cold Compose run it picked an <code>&lt;img&gt;</code>. The only image in the HTML was the Braindance icon on the loading screen. The game itself was inside the canvas.</p>
+        <p class="reveal-item">The second timestamp at least told me that someone could click the button and get the rest of the description.</p>
+        <h3 class="reveal-item">A separate problem with search</h3>
+        <p class="reveal-item">In two of ten throttled Compose runs, Playwright typed <code>orbital echoes</code> and the API received these queries.</p>
+        <div class="code-block-wrap reveal-item">
+          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+          <pre class="language-none" tabindex="0" role="region" aria-label="Code example 2"><code class="language-none">orbtal echoesi
+orital echoesb</code></pre>
+        </div>
+        <p class="reveal-item">Both requests succeeded and returned no matches. With 40 ms between keystrokes, all three follow-up runs passed. All 30 original SvelteKit searches passed. I'd want to reproduce this with real keyboards before saying how often a player might see it.</p>
+        <h2 class="reveal-item">How much does Kotlin cost?</h2>
+        <p class="reveal-item">Builds B, C and D rendered the same Svelte UI, so I could isolate the cost of sharing Kotlin. I measured the emitted JavaScript and CSS with Brotli quality 4, the setting I used on the local server.</p>
+        <div class="article-table reveal-item" role="region" aria-label="Compressed code and cold start by SvelteKit build" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">SvelteKit build</th><th scope="col" class="num">Compressed code</th><th scope="col" class="num">Median cold start</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="table-build">Build B</span> <span class="table-build-name">TypeScript and <code>fetch</code></span></th><td class="num">45 KB</td><td class="num">1,038 ms</td></tr>
+              <tr><th scope="row"><span class="table-build">Build C</span> <span class="table-build-name">Kotlin rules and <code>fetch</code></span></th><td class="num">65 KB</td><td class="num">1,040 ms</td></tr>
+              <tr><th scope="row"><span class="table-build">Build D</span> <span class="table-build-name">Kotlin rules, Ktor, serializers and repositories</span></th><td class="num">265 KB</td><td class="num">1,069 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="reveal-item">The search and overview rules added about 20 KB. Moving the repositories, serializers and networking into Kotlin added another 200 KB. The last two medians were 29 ms apart on this connection. Ten runs at 10 Mbit/s gave me little reason to worry about that particular delay and plenty of reason to keep an eye on the bytes.</p>
+        <p class="reveal-item">The Ktor prototype even did an extra trip through JSON. Kotlin decoded the API response, serialized the result back to a string and handed it to TypeScript to parse again.</p>
+        <p class="reveal-item">If all I needed was a game description, I'd have stopped at <code>fetch</code>.</p>
+        <h3 class="reveal-item">Porting a small function</h3>
+        <p class="reveal-item">The TypeScript build needed the same search normalization rules as the Kotlin app. Lowercase the query, clean up whitespace, limit its length and check that it contains a letter or a digit.</p>
+        <p class="reveal-item">I ran the same inputs through both functions. Two of them produced different results.</p>
+        <div class="code-block-wrap reveal-item">
+          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+          <pre class="language-none" tabindex="0" role="region" aria-label="Code example 3"><code class="language-none">"\uFEFFab"
+"𐐀𐐁"</code></pre>
+        </div>
+        <p class="reveal-item">JavaScript's whitespace handling removed the leading byte-order mark. The Kotlin implementation kept it.</p>
+        <p class="reveal-item">The second string contains two letters. The TypeScript implementation accepted them. The Kotlin implementation checked individual UTF-16 <code>Char</code> values, and neither half of either character passed its letter check.</p>
+        <p class="reveal-item">I fixed the TypeScript port after the benchmark. Now both clients agreed on rejecting two perfectly good letters. If I wanted to accept them, I'd have to remember to change both functions.</p>
+        <p class="reveal-item">That was search. I opened <a href="https://github.com/vladleesi/braindance/blob/38da42c/docs/openapi.yaml" target="_blank" rel="noopener noreferrer">the API contract</a> and counted. Of 47 operations, 37 were related to authentication and accounts.</p>
+        <p class="reveal-item">That count says very little about the work involved. A better example is what happens when two requests need to refresh the same session. They should share one refresh. If it fails because the network dropped, the app should let you try again. If the server refuses the refresh, the session has ended.</p>
+        <p class="reveal-item">Those decisions were already in Kotlin, with 45 common tests across authentication and accounts. All three SvelteKit builds used the same simplified TypeScript session code. The extra 200 KB covered catalog requests in the prototype. I still had to find out what the complete client would weigh.</p>
+        <p class="reveal-item">I decided to keep Ktor. I was willing to spend some of the download savings to keep one implementation of session refresh.</p>
+        <h2 class="reveal-item">Where I disagreed with the review</h2>
+        <p class="reveal-item">Before running the experiment, I'd set myself a condition. The rewrite had to pay for itself in engineering time by 1.0.</p>
+        <p class="reveal-item">An independent review recommended keeping Compose through that release, investigating the input failures and fixing the accessibility issues that axe had flagged. For a future web UI it favored SvelteKit with TypeScript and <code>fetch</code>.</p>
+        <p class="reveal-item">On my original terms, the review was right. I'd measured how long it took to open a game. I hadn't measured how long it would take to repair the existing app, port the whole UI or maintain two versions of the next feature.</p>
+        <p class="reveal-item">I changed the condition. Someone following a shared game link might read the description, open a couple of related games in new tabs and leave. Startup and link behavior account for a good part of that visit. I was willing to risk a modest delay to 1.0 to improve both. Keeping the existing Kotlin client made that a smaller bet. I could change how I rendered a game without also replacing how every screen fetched data and recovered a session.</p>
+        <h3 class="reveal-item">Why React?</h3>
+        <p class="reveal-item">I tried a React Router prototype with the same Kotlin/Ktor adapter as build D. I opened the same edition URL directly in Chromium, Firefox and WebKit and checked the heading, page title, canonical URL, indexing instructions and browser errors.</p>
+        <p class="reveal-item">SvelteKit passed in all three engines. React displayed the right game and metadata but reported a hydration mismatch in all three. My packaging script had inserted a Content Security Policy <code>&lt;meta&gt;</code> tag where React expected a stylesheet. I moved the tag into the layout. The mismatch persisted.</p>
+        <p class="reveal-item">I left React Router and prerendering out of <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/webApp/src/app/main.tsx" target="_blank" rel="noopener noreferrer">the version I shipped</a>. React mounts into an empty root with <code>createRoot</code>, so there's no markup to hydrate.</p>
+        <p class="reveal-item">SvelteKit did better on the direct-link check. I didn't time the two against each other. I picked React because I like writing components in it.</p>
+        <p class="reveal-item">I also looked at Angular. After years of Java and Kotlin, I figured I'd get along with its <a href="https://angular.dev/guide/components" target="_blank" rel="noopener noreferrer">class-based components</a>. I did, right up to the point where I had to describe the UI. Even with an inline template, I found switching between TypeScript in the class and <a href="https://angular.dev/guide/templates/control-flow" target="_blank" rel="noopener noreferrer"><code>@if</code> and <code>@for</code></a> in the template awkward.</p>
+        <p class="reveal-item">Writing React felt much closer to writing Compose. I can use an ordinary <code>if</code> to <a href="https://react.dev/learn/conditional-rendering" target="_blank" rel="noopener noreferrer">return a different piece of UI</a>, pull part of a screen into its own function and keep the state for a button right next to the button.</p>
+        <p class="reveal-item">Take <strong>Read more</strong> from the benchmark. In <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/shared/src/commonMain/kotlin/dev/vladleesi/braindanceapp/ui/components/ExpandableText.kt" target="_blank" rel="noopener noreferrer"><code>ExpandableText</code></a>, I keep <code>isExpanded</code> in the composable with <a href="https://developer.android.com/develop/ui/compose/state" target="_blank" rel="noopener noreferrer"><code>rememberSaveable</code></a>. In <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/webApp/src/app/components/detail/GameSections.tsx" target="_blank" rel="noopener noreferrer"><code>ClampedText</code></a>, I use <a href="https://react.dev/reference/react/useState" target="_blank" rel="noopener noreferrer">React's <code>useState</code></a>. In either function I can see at a glance how clicking the button changes the label and the number of lines you see.</p>
+        <p class="reveal-item">The part that differs is figuring out whether to show the button at all. Compose tells me whether the text overflowed. In the browser I compare <code>scrollHeight</code> with <code>clientHeight</code> and check again when the paragraph resizes. The same description might need a button on a phone and fit comfortably on a laptop. I'm happy to leave that decision out of the shared view model.</p>
+        <p class="reveal-item">React's community and choice of libraries helped, too. But I'd just signed myself up to write every new screen twice. How much I liked writing the second one mattered to me.</p>
+        <p class="reveal-item">I keep coming back to those two letters, <code>𐐀𐐁</code>. If I decide to accept them as a search query, I want to change one Kotlin function and have the fix reach all three platforms.</p>
+        <p class="reveal-item">If you right-click a game to copy its address, I'd like to leave that entirely to the browser.</p>
+        <p class="reveal-item"><a href="2026-12-19-braindance-part-2-sharing-kotlin-between-compose-and-react.html">Part 2 · Sharing Kotlin Between Compose and React</a></p>
+      </div>
+    </article>
+  </main>
+
+  <div id="site-footer">
+    <footer class="footer">
+      <div class="footer-inner">
+        <a href="mailto:hello@vladleesi.dev" class="footer-email">hello@vladleesi.dev</a>
+        <div class="footer-social">
+          <a href="https://github.com/vladleesi" class="footer-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/vladkochetov" class="footer-link">LinkedIn</a>
+          <a href="/feed.xml" class="footer-link">Subscribe via RSS</a>
+        </div>
+        <p class="footer-copy">© Vladislav Kochetov</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../assets/js/site.config.js" defer></script>
+  <script src="../assets/js/layout.js" defer></script>
+  <script src="../assets/js/script.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-kotlin.min.js" defer></script>
+  <script src="../assets/js/article.js" defer></script>
+</body>
+</html>

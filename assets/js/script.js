@@ -122,7 +122,7 @@
         return position;
       }
 
-      document.querySelectorAll('a.post-card-link').forEach(function (link) {
+      document.querySelectorAll('a.post-card-link, a.featured-card').forEach(function (link) {
         link.addEventListener('click', function (event) {
           if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           save(returnKey, { article: new URL(link.href).pathname, home: window.location.href, position: savePosition() });
@@ -276,6 +276,10 @@
       }
     }
 
+    // Settle moving content before a press, so the press and release hit the same link.
+    document.addEventListener('pointerdown', function () {
+      active.forEach(function (animation) { animation.finish(); });
+    }, { capture: true, passive: true });
     reducedMotion.addEventListener('change', update);
     window.addEventListener('pagehide', cancelActive);
     update();
