@@ -2,7 +2,7 @@
 // Used by layout.js to render header + footer consistently across all pages.
 window.SITE = {
   name: '@vladleesi',
-  title: 'Vladislav Kochetov | Senior Software Engineer, Mobile',
+  title: 'Vladislav Kochetov | Senior Android Engineer',
   nav: {
     aboutLabel: 'About',
   },

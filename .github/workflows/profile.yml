@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - index.html
+      - blog/**
       - posts/**
       - assets/**
       - robots.txt

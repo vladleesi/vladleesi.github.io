@@ -1,9 +1,10 @@
 # Vladislav Kochetov
 
-> Mobile engineering portfolio and personal blog.
+> Android engineering portfolio and personal blog.
 
 ## Site links
 
-- [Portfolio](https://vladleesi.dev/): App architecture, production delivery, Kotlin Multiplatform, and developer experience.
-- [Blog](https://vladleesi.dev/blog/): Tutorials, project write-ups, and notes, newest first.
+- [Portfolio](https://vladleesi.dev/): Android architecture, technical leadership, and Kotlin Multiplatform projects.
+- [Resume (PDF)](https://vladleesi.dev/assets/resume/Vladislav_Kochetov_Android_Engineer_Resume.pdf): Professional experience, projects, and skills.
+- [Blog](https://vladleesi.dev/blog/): Featured Kotlin Multiplatform articles and the full archive, newest first.
 - [RSS feed](https://vladleesi.dev/feed.xml): Subscribe to new articles.

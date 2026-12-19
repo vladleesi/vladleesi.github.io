@@ -1,6 +1,6 @@
 # vladleesi.dev
 
-Mobile engineering portfolio and personal blog by Vladislav Kochetov.
+Android engineering portfolio and personal blog by Vladislav Kochetov.
 
 ## Tech stack
 
@@ -37,7 +37,7 @@ Open [localhost:8000](http://localhost:8000).
 | `npm run build` | Package only public files into `_site/` with content-derived asset URLs |
 | `npm run serve:built` | Preview the packaged site on localhost:8000 |
 | `npm run check` | Lint, source/site checks, packaging regression tests, and packaged-site checks |
-| `npm run profile` | Three Lighthouse mobile runs on the homepage and an article |
+| `npm run profile` | Three Lighthouse mobile runs each on the homepage, blog, and an article |
 | `npm run profile:desktop` | The same checks with the desktop preset |
 
 Reports go to `reports/lighthouse/` and stay out of Git. Lighthouse timings are lab measurements; accessibility and SEO must score 100. Inspect performance warnings.
