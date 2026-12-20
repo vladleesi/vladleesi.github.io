@@ -6,11 +6,13 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 0%;
+  width: 100%;
   height: 4px;
   background: var(--md-sys-color-primary);
   z-index: 101;
-  transition: width 0.1s linear;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
 }
 
 .article-page main {
@@ -19,7 +21,7 @@
 }
 
 .article-container {
-  max-width: 760px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -28,7 +30,10 @@
 .article-page main > .article-container {
   margin-top: var(--space-xl, 2rem);
   margin-bottom: var(--space-3xl, 4rem);
-  padding: 24px 24px 32px;
+  /* Same outer edges as the homepage and blog content column. */
+  width: calc(100% - 48px);
+  max-width: calc(var(--container-max) - 48px);
+  padding: 32px 40px 40px;
   background: var(--md-sys-color-surface-container-high);
   border-radius: var(--radius-xl);
   box-shadow: none;
@@ -107,7 +112,7 @@
 }
 
 .article-body {
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.75;
   letter-spacing: 0;
   color: var(--md-sys-color-on-surface);
@@ -289,7 +294,13 @@
   margin: 1rem 0;
 }
 
+/* Images narrower than the card stay centered. */
+.article-body figure img {
+  margin-inline: auto;
+}
+
 .article-body figure figcaption {
+  text-align: center;
   font-size: 0.875rem;
   color: var(--md-sys-color-on-surface-variant);
   margin-top: 0.5rem;
@@ -433,6 +444,9 @@
 }
 
 @media (max-width: 640px) {
+  .article-body {
+    font-size: 1.0625rem;
+  }
   .article-body-table {
     grid-template-columns: 1fr;
   }
@@ -443,6 +457,7 @@
     margin-block-end: var(--space-md);
   }
   .article-page main > .article-container {
+    width: auto;
     padding: 20px 16px 24px;
     border-radius: var(--radius-lg);
   }
@@ -574,7 +589,7 @@
 
 .post-related-link time {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -588,7 +603,7 @@
 
 /* Prevent nested container from becoming a second card */
 .post-related .article-container {
-  max-width: 760px;
+  max-width: var(--container-max);
   padding: 0 24px;
   background: transparent;
   box-shadow: none;

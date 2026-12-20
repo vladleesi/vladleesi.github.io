@@ -89,20 +89,20 @@
       </header>
 
       <div class="article-body">
-        <h2 class="reveal-item">Introduction</h2>
-        <p class="reveal-item">In the realm of software development, ensuring the security and integrity of your artifacts is of paramount importance. One effective approach is to sign your artifacts using GPG (GNU Privacy Guard) keys. This article will guide you through the process of setting up GPG, generating keys, and utilizing <a href="https://docs.gradle.org/current/userguide/signing_plugin.html" target="_blank" rel="noopener noreferrer">The Signing Plugin</a> to sign artifacts before publishing them to Nexus.</p>
+        <h2>Introduction</h2>
+        <p>In the realm of software development, ensuring the security and integrity of your artifacts is of paramount importance. One effective approach is to sign your artifacts using GPG (GNU Privacy Guard) keys. This article will guide you through the process of setting up GPG, generating keys, and utilizing <a href="https://docs.gradle.org/current/userguide/signing_plugin.html" target="_blank" rel="noopener noreferrer">The Signing Plugin</a> to sign artifacts before publishing them to Nexus.</p>
 
-        <h2 class="reveal-item">1. Installing GPG</h2>
-        <p class="reveal-item">To begin, install GPG on your system:</p>
-        <ul class="reveal-item">
+        <h2>1. Installing GPG</h2>
+        <p>To begin, install GPG on your system:</p>
+        <ul>
           <li><strong>Linux</strong>: Open a terminal and run <code>sudo apt-get install gnupg</code></li>
           <li><strong>macOS</strong>: Open a terminal and run <code>brew install gnupg</code></li>
           <li><strong>Windows</strong>: Download the <a href="https://gpg4win.org/" target="_blank" rel="noopener noreferrer">Gpg4win</a> installer and follow the on-screen instructions.</li>
         </ul>
 
-        <h2 class="reveal-item">2. Generating GPG Keys</h2>
-        <p class="reveal-item">Once GPG is installed, generate your keys:</p>
-        <ul class="reveal-item">
+        <h2>2. Generating GPG Keys</h2>
+        <p>Once GPG is installed, generate your keys:</p>
+        <ul>
           <li>Open a terminal or command prompt.</li>
           <li>Execute <code>gpg --full-generate-key</code></li>
           <li>Follow the interactive prompts to configure your key (type, size).</li>
@@ -110,9 +110,9 @@
           <li>Your GPG key pair will be stored in the GPG keyring.</li>
         </ul>
 
-        <h2 class="reveal-item">3. Configuring The Signing Plugin</h2>
-        <p class="reveal-item">Open the <code>build.gradle</code> file of your project and add at the top:</p>
-        <div class="code-block-wrap reveal-item">
+        <h2>3. Configuring The Signing Plugin</h2>
+        <p>Open the <code>build.gradle</code> file of your project and add at the top:</p>
+        <div class="code-block-wrap">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
           <pre class="language-groovy" tabindex="0" role="region" aria-label="Code example 1"><code class="language-groovy">plugins {
     id 'signing'
@@ -122,22 +122,22 @@ signing {
     sign publishing.publications
 }</code></pre>
         </div>
-        <p class="reveal-item">Provide the GPG key details in <code>gradle.properties</code>:</p>
-        <div class="code-block-wrap reveal-item">
+        <p>Provide the GPG key details in <code>gradle.properties</code>:</p>
+        <div class="code-block-wrap">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
           <pre class="language-groovy" tabindex="0" role="region" aria-label="Code example 2"><code class="language-groovy">signing.keyId=YOUR_KEY_ID
 signing.secretKeyRingFile=~/.gnupg/secring.gpg
 signing.password=YOUR_PASSPHRASE</code></pre>
         </div>
-        <p class="reveal-item"><strong>Note:</strong></p>
-        <ul class="reveal-item">
+        <p><strong>Note:</strong></p>
+        <ul>
           <li>To get the <code>keyId</code>, run <code>gpg --list-keys --keyid-format short</code> and use the 8-digit value.</li>
           <li>The <code>secring.gpg</code> file has been removed in GPG 2.1. You can create it with: <code>gpg --export-secret-keys -o secring.gpg</code></li>
           <li>To upload your public key to a keyserver: <code>gpg --keyserver hkp://keyserver.ubuntu.com --send-keys YOUR_KEY_ID</code></li>
         </ul>
 
-        <h2 class="reveal-item">4. Publish with signing</h2>
-        <div class="code-block-wrap reveal-item">
+        <h2>4. Publish with signing</h2>
+        <div class="code-block-wrap">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
           <pre class="language-bash" tabindex="0" role="region" aria-label="Code example 3"><code class="language-bash">./gradlew publishToMavenLocal
 ./gradlew publish</code></pre>

@@ -27,10 +27,17 @@
       requestAnimationFrame(function () { root.classList.remove('restoring', 'scrolled-start'); });
     });
   }
-  // A reload or Back usually restores a scrolled page, so start with the compact header it will have.
+  // A reload, Back, or an article's back link restores a scrolled page, so start with the compact header it will have.
   try {
     const navigation = performance.getEntriesByType('navigation')[0];
-    if (navigation && navigation.type !== 'navigate' && sessionStorage.getItem('portfolio-scrolled:' + location.pathname) === '1') root.classList.add('scrolled-start');
+    const pending = JSON.parse(sessionStorage.getItem('portfolio-pending-return'));
+    const returning = pending && pending.home === location.href && pending.position && pending.position.y > 60;
+    // The back link opens a fresh page: keep it unpainted until script.js scrolls to the saved position.
+    if (returning) {
+      root.classList.add('returning');
+      setTimeout(function () { root.classList.remove('returning'); }, 1500);
+    }
+    if (returning || (navigation && navigation.type !== 'navigate' && sessionStorage.getItem('portfolio-scrolled:' + location.pathname) === '1')) root.classList.add('scrolled-start');
   } catch (_) { /* optional enhancement */ }
   if (document.readyState === 'complete') settle();
   else window.addEventListener('load', settle, { once: true });

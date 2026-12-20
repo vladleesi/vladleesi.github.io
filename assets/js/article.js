@@ -9,17 +9,22 @@
     const progress = document.getElementById('reading-progress');
     if (!progress) return;
 
+    // One update per frame, drawn with a compositor-only transform instead of a layout-changing width.
+    let queued = false;
     function updateProgress() {
-      const doc = document.documentElement;
-      const scrollTop = window.scrollY;
-      const scrollHeight = doc.scrollHeight - window.innerHeight;
-      const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-      progress.style.width = pct + '%';
+      queued = false;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      progress.style.transform = 'scaleX(' + ratio + ')';
+    }
+    function queueUpdate() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(updateProgress);
     }
 
-    window.addEventListener('scroll', function () {
-      requestAnimationFrame(updateProgress);
-    }, { passive: true });
+    window.addEventListener('scroll', queueUpdate, { passive: true });
+    window.addEventListener('resize', queueUpdate, { passive: true });
     updateProgress();
   }
 

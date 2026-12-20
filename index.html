@@ -38,7 +38,7 @@
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
   </noscript>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","@id":"https://vladleesi.dev/#person","name":"Vladislav Kochetov","url":"https://vladleesi.dev/","jobTitle":"Senior Android Engineer","sameAs":["https://github.com/vladleesi","https://www.linkedin.com/in/vladkochetov","https://twitter.com/vladleesi","https://bsky.app/profile/vladleesi.dev"],"description":"Senior Android engineer with 9+ years in software engineering. Android architecture and technical leadership at LETOILE, plus Kotlin Multiplatform projects."}
+  {"@context":"https://schema.org","@type":"Person","@id":"https://vladleesi.dev/#person","name":"Vladislav Kochetov","url":"https://vladleesi.dev/","image":"https://vladleesi.dev/assets/img/portrait/vladislav-kochetov-480.webp","jobTitle":"Senior Android Engineer","sameAs":["https://github.com/vladleesi","https://www.linkedin.com/in/vladkochetov","https://twitter.com/vladleesi","https://bsky.app/profile/vladleesi.dev"],"description":"Senior Android engineer with 9+ years in software engineering. Android architecture and technical leadership at LETOILE, plus Kotlin Multiplatform projects."}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","name":"Vladislav Kochetov","url":"https://vladleesi.dev/","description":"Android engineering portfolio and personal blog by Vladislav Kochetov.","publisher":{"@type":"Person","@id":"https://vladleesi.dev/#person","name":"Vladislav Kochetov","url":"https://vladleesi.dev/"}}
@@ -67,6 +67,7 @@
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="container hero-inner">
         <div class="hero-content">
+          <img class="hero-portrait" src="assets/img/portrait/vladislav-kochetov-240.webp" srcset="assets/img/portrait/vladislav-kochetov-240.webp 240w, assets/img/portrait/vladislav-kochetov-480.webp 480w" sizes="(max-width: 640px) 88px, 112px" alt="Portrait of Vladislav Kochetov" width="240" height="240" decoding="async">
           <p class="hero-overline">Senior Android Engineer</p>
           <h1 class="hero-title" id="hero-title">Vladislav Kochetov</h1>
           <p class="hero-value">I led Android development at LETOILE, where I set the direction for shared libraries, modularization, and app performance across teams. I also build Braindance with Kotlin Multiplatform.</p>
@@ -200,18 +201,20 @@
         <h2 class="section-title" id="posts-title">Selected writing</h2>
         <ul class="posts-list">
           <li class="post-card">
-            <a href="posts/2026-12-19-braindance-part-1-the-canvas-tax.html" class="post-card-link">
+            <a href="posts/2026-12-19-braindance-part-2-sharing-kotlin-between-compose-and-react.html" class="post-card-link">
               <div class="post-card-content">
-                <h3 class="post-card-title">The Canvas Tax</h3>
+                <h3 class="post-card-title">Sharing Kotlin Between Compose and React</h3>
+                <p class="post-card-excerpt">How I built a React frontend on top of Kotlin Multiplatform.</p>
                 <span class="post-card-date"><time datetime="2026-12-19">Dec 19, 2026</time><span class="post-card-date-line" aria-hidden="true"></span></span>
               </div>
               <span class="post-card-arrow" aria-hidden="true">→</span>
             </a>
           </li>
           <li class="post-card">
-            <a href="posts/2026-12-19-braindance-part-2-sharing-kotlin-between-compose-and-react.html" class="post-card-link">
+            <a href="posts/2026-12-19-braindance-part-1-the-canvas-tax.html" class="post-card-link">
               <div class="post-card-content">
-                <h3 class="post-card-title">Sharing Kotlin Between Compose and React</h3>
+                <h3 class="post-card-title">The Canvas Tax</h3>
+                <p class="post-card-excerpt">Why I moved Braindance from Compose Multiplatform to React on the web.</p>
                 <span class="post-card-date"><time datetime="2026-12-19">Dec 19, 2026</time><span class="post-card-date-line" aria-hidden="true"></span></span>
               </div>
               <span class="post-card-arrow" aria-hidden="true">→</span>
@@ -221,6 +224,7 @@
             <a href="posts/2026-12-04-why-my-kotlin-multiplatform-app-checked-for-html-when-safari-asked-for-webassembly.html" class="post-card-link">
               <div class="post-card-content">
                 <h3 class="post-card-title">Why My Kotlin Multiplatform App Checked for HTML When Safari Asked for WebAssembly</h3>
+                <p class="post-card-excerpt">How a Brotli precompression worker for a Kotlin/Wasm app met Safari, and what I can say about the fix.</p>
                 <span class="post-card-date"><time datetime="2026-12-04">Dec 4, 2026</time><span class="post-card-date-line" aria-hidden="true"></span></span>
               </div>
               <span class="post-card-arrow" aria-hidden="true">→</span>

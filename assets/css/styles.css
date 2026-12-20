@@ -100,7 +100,7 @@
   --md-sys-color-on-surface: #e6e1e5;
   --md-sys-color-surface-container: #211f26;
   --md-sys-color-surface-container-high: #2b2930;
-  --md-sys-color-on-surface-variant: #cac4d0;
+  --md-sys-color-on-surface-variant: #d4cfd9;
   --md-sys-color-outline: #938f99;
   --md-sys-color-outline-variant: #49454f;
   --md-sys-color-shadow: rgba(0, 0, 0, 0.4);
@@ -139,7 +139,8 @@
   --space-2xl: 3rem;
   --space-3xl: 4rem;
   --space-4xl: 6rem;
-  --container-max: 720px;
+  /* One page width for every page (24px gutters included); text and blocks fill it alike. */
+  --container-max: 960px;
   --header-height: 64px;
   --header-height-shrunk: 56px;
   --radius-sm: 8px;
@@ -186,6 +187,11 @@ html.restoring .header {
   transition: none;
 }
 
+/* Set by theme.js for an article's back link until the saved position is restored (at most 1.5s). */
+html.returning body {
+  visibility: hidden;
+}
+
 body {
   font-family: var(--md-sys-font-family);
   font-weight: 400;
@@ -195,7 +201,18 @@ body {
   color: var(--md-sys-color-on-surface);
   background: var(--md-sys-color-surface);
   overflow-x: hidden;
+}
+
+/* macOS: running text keeps the default, fuller rendering for readability (especially light on dark);
+   large bold headings keep grayscale smoothing so they stay crisp rather than heavy. */
+h1,
+h2 {
   -webkit-font-smoothing: antialiased;
+}
+
+/* Avoid one-word last lines in running text; headings keep their own balance rules. */
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -552,6 +569,7 @@ main {
   padding: 0 24px;
 }
 
+
 /* Give anchored sections space below the fixed header when scrolled into view */
 .hero,
 .skills-section,
@@ -571,8 +589,24 @@ main {
   align-items: flex-start;
 }
 
-.hero-content {
-  max-width: 672px;
+
+/* Circular portrait: reserved square box, placeholder tint while it decodes, no layout shift. */
+.hero-portrait {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin-bottom: var(--space-lg);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--md-sys-color-surface-container-high);
+  box-shadow: 0 0 0 4px var(--md-sys-color-surface), 0 0 0 5px var(--md-sys-color-outline-variant);
+}
+
+@media (max-width: 640px) {
+  .hero-portrait {
+    width: 88px;
+    height: 88px;
+  }
 }
 
 .art-primary { fill: var(--md-sys-color-primary); }
@@ -798,13 +832,12 @@ main {
 
 .post-card-excerpt {
   margin-bottom: 8px;
-  font-size: 0.9375rem;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--md-sys-color-on-surface-variant);
 }
 
 .blog-intro {
-  max-width: 40rem;
   margin-bottom: var(--space-xl);
   font-size: 1rem;
   line-height: 1.6;
@@ -860,7 +893,7 @@ main {
 }
 
 .featured-label {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -894,7 +927,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -929,9 +962,6 @@ main {
   padding: var(--space-3xl) 0;
 }
 
-.about-content {
-  max-width: 600px;
-}
 
 .about-intro {
   font-size: 1rem;
@@ -970,7 +1000,8 @@ main {
 }
 
 .contact-invitation p {
-  font-size: 0.95rem;
+  font-size: 1rem;
+  line-height: 1.6;
   margin-bottom: 20px;
 }
 
@@ -1214,7 +1245,7 @@ main {
 }
 
 .work-meta {
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: var(--md-sys-color-on-surface-variant);
   margin-bottom: 8px;
 }
@@ -1285,7 +1316,8 @@ main {
   margin-bottom: 24px;
   padding-left: 20px;
   border-left: 3px solid var(--md-sys-color-primary);
-  font-size: 0.95rem;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .writing-links { display: flex; flex-wrap: wrap; column-gap: 4px; }
@@ -1320,8 +1352,8 @@ main {
 }
 
 .impact-card p {
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.65;
   color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -1436,7 +1468,7 @@ main {
 }
 
 .footer-copy {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -1539,7 +1571,6 @@ main {
 }
 
 
-/* Content stays visible without the optional JavaScript reveal enhancement. */
 :focus-visible {
   outline: 2px solid var(--md-sys-color-primary);
   outline-offset: 4px;
@@ -1585,12 +1616,6 @@ main {
   html.js .header:not(.js-navigation) .nav { margin-right: 64px; }
 }
 
-/* Native document transitions retain ordinary links, history, and fallbacks. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  ::view-transition-group(root) { animation-duration: 180ms; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -1624,7 +1649,7 @@ main {
   --md-sys-color-on-surface: #e6e1e5;
   --md-sys-color-surface-container: #211f26;
   --md-sys-color-surface-container-high: #2b2930;
-  --md-sys-color-on-surface-variant: #cac4d0;
+  --md-sys-color-on-surface-variant: #d4cfd9;
   --md-sys-color-outline: #938f99;
   --md-sys-color-outline-variant: #49454f;
   --md-sys-color-shadow: rgba(0, 0, 0, 0.4);

@@ -87,70 +87,70 @@
       </header>
 
       <div class="article-body">
-        <p class="reveal-item">GitHub Pages is a fantastic hosting service offered by GitHub, allowing users to create and host static websites directly from their repositories. While GitHub provides a default domain for your GitHub Pages site, linking a custom domain to your GitHub Pages repository can give your website a more professional and personalized touch. In this article, we will guide you through linking a custom domain to your GitHub Pages site, from start to finish.</p>
+        <p>GitHub Pages is a fantastic hosting service offered by GitHub, allowing users to create and host static websites directly from their repositories. While GitHub provides a default domain for your GitHub Pages site, linking a custom domain to your GitHub Pages repository can give your website a more professional and personalized touch. In this article, we will guide you through linking a custom domain to your GitHub Pages site, from start to finish.</p>
 
-        <h2 class="reveal-item">Step 1: Choose and Purchase a Custom Domain</h2>
-        <p class="reveal-item">The first step is selecting and purchasing a domain name. Various domain registrars like <a href="https://www.godaddy.com/" target="_blank" rel="noopener noreferrer">GoDaddy</a>, <a href="https://www.namecheap.com/" target="_blank" rel="noopener noreferrer">Namecheap</a>, or <a href="https://domains.google/" target="_blank" rel="noopener noreferrer">Google Domains</a> offer domain registration services. Choose a domain name that reflects your website's purpose and is easy to remember. For this guide, we will use the placeholder <code>yourdomain.com</code>.</p>
+        <h2>Step 1: Choose and Purchase a Custom Domain</h2>
+        <p>The first step is selecting and purchasing a domain name. Various domain registrars like <a href="https://www.godaddy.com/" target="_blank" rel="noopener noreferrer">GoDaddy</a>, <a href="https://www.namecheap.com/" target="_blank" rel="noopener noreferrer">Namecheap</a>, or <a href="https://domains.google/" target="_blank" rel="noopener noreferrer">Google Domains</a> offer domain registration services. Choose a domain name that reflects your website's purpose and is easy to remember. For this guide, we will use the placeholder <code>yourdomain.com</code>.</p>
 
-        <h2 class="reveal-item">Step 2: Configure DNS Settings</h2>
-        <p class="reveal-item">Once you have purchased your custom domain, configure the DNS settings to point to GitHub Pages:</p>
-        <ol class="reveal-item">
+        <h2>Step 2: Configure DNS Settings</h2>
+        <p>Once you have purchased your custom domain, configure the DNS settings to point to GitHub Pages:</p>
+        <ol>
           <li>Log in to your domain registrar's website and navigate to the DNS management section (often labeled "DNS Management," "DNS Settings," or "Domain Management").</li>
           <li>Locate the DNS settings for your domain. You should see a table or list of DNS records.</li>
           <li>Add a new record. Select the option to create a new record.</li>
           <li>Create a <strong>CNAME</strong> record. In the "Host" or "Name" field, enter the subdomain you want to link (e.g. <code>www</code> for <strong>www.yourdomain.com</strong>). In the "Value," "Points to," or "Destination" field, enter your GitHub Pages URL: <strong>username.github.io</strong> (replace "username" with your GitHub username).</li>
           <li>Save the CNAME record.</li>
         </ol>
-        <p class="reveal-item">Example:</p>
-        <ul class="reveal-item">
+        <p>Example:</p>
+        <ul>
           <li>Host: <code>www</code></li>
           <li>Value: <code>username.github.io</code></li>
         </ul>
-        <figure class="reveal-item">
+        <figure>
           <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/6coa2c2lvhf3y02gdtxn.png" alt="CNAME record example" loading="lazy">
         </figure>
-        <p class="reveal-item">(Optional) To link your <strong>root domain</strong> (yourdomain.com) directly to GitHub Pages, add an <strong>A</strong> record:</p>
-        <ul class="reveal-item">
+        <p>(Optional) To link your <strong>root domain</strong> (yourdomain.com) directly to GitHub Pages, add an <strong>A</strong> record:</p>
+        <ul>
           <li>Leave the "Host" or "Name" field blank or enter <code>@</code></li>
           <li>In the "Value" or "Points to" field, enter one of GitHub's IP addresses: <code>185.199.108.153</code>, <code>185.199.109.153</code>, <code>185.199.110.153</code>, or <code>185.199.111.153</code></li>
           <li>Save the A record. The <code>@</code> symbol represents the root domain (yourdomain.com).</li>
         </ul>
-        <p class="reveal-item">Save all changes to your DNS settings.</p>
+        <p>Save all changes to your DNS settings.</p>
 
-        <h2 class="reveal-item">Step 3: Add CNAME File to Your GitHub Pages Repository</h2>
-        <p class="reveal-item">You can also link your custom domain by adding a <code>CNAME</code> file in your repository:</p>
-        <ol class="reveal-item">
+        <h2>Step 3: Add CNAME File to Your GitHub Pages Repository</h2>
+        <p>You can also link your custom domain by adding a <code>CNAME</code> file in your repository:</p>
+        <ol>
           <li>In your GitHub Pages repository, create a new file named <code>CNAME</code> (uppercase).</li>
           <li>Open the <code>CNAME</code> file and enter your custom domain (e.g. <code>yourdomain.com</code>) in plain text.</li>
           <li>Save the <code>CNAME</code> file.</li>
           <li>Commit the changes to your repository, including the newly created <code>CNAME</code> file.</li>
         </ol>
-        <p class="reveal-item">GitHub Pages will automatically recognize the CNAME file and associate your custom domain with the repository. Note: This method only works if you have already configured the DNS settings as described in Step 2.</p>
-        <blockquote class="reveal-item">
+        <p>GitHub Pages will automatically recognize the CNAME file and associate your custom domain with the repository. Note: This method only works if you have already configured the DNS settings as described in Step 2.</p>
+        <blockquote>
           <p>Remember to allow some time for the changes to propagate globally. It may take up to 24 to 48 hours for the DNS changes to take full effect.</p>
         </blockquote>
 
-        <h2 class="reveal-item">Step 4: Add Custom Domain in GitHub Pages Settings</h2>
-        <blockquote class="reveal-item">
+        <h2>Step 4: Add Custom Domain in GitHub Pages Settings</h2>
+        <blockquote>
           <p><strong>Note:</strong> A CNAME file in your repository does not automatically add or remove a custom domain. You must configure the custom domain through your repository settings or through the API. For more information, see <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site#configuring-a-subdomain" target="_blank" rel="noopener noreferrer">Managing a custom domain for your GitHub Pages site</a> and the <a href="https://docs.github.com/en/rest/pages?apiVersion=2022-11-28#update-information-about-a-github-pages-site" target="_blank" rel="noopener noreferrer">Pages API reference</a>.</p>
         </blockquote>
-        <p class="reveal-item">To add your custom domain in the GitHub Pages settings for your repository, follow these steps:</p>
-        <ol class="reveal-item">
+        <p>To add your custom domain in the GitHub Pages settings for your repository, follow these steps:</p>
+        <ol>
           <li>Open your GitHub repository and go to the "Settings" tab.</li>
           <li>Scroll down to the "GitHub Pages" section.</li>
           <li>In the "Custom domain" field, enter your custom domain (e.g. <code>yourdomain.com</code>).</li>
           <li>Click "Save." GitHub will validate the custom domain and configure the necessary settings.</li>
         </ol>
-        <figure class="reveal-item">
+        <figure>
           <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/yvrcybdm588f9snkf2de.png" alt="GitHub Pages Custom Domain section example" loading="lazy">
         </figure>
-        <p class="reveal-item">GitHub will validate the custom domain and configure the necessary settings. Once the configuration is complete, your custom domain will be associated with your GitHub Pages site.</p>
-        <p class="reveal-item">For more detailed information and troubleshooting tips, refer to the official GitHub documentation:</p>
-        <ul class="reveal-item">
+        <p>GitHub will validate the custom domain and configure the necessary settings. Once the configuration is complete, your custom domain will be associated with your GitHub Pages site.</p>
+        <p>For more detailed information and troubleshooting tips, refer to the official GitHub documentation:</p>
+        <ul>
           <li><a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site" target="_blank" rel="noopener noreferrer">Managing a custom domain for your GitHub Pages site</a></li>
           <li><a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/troubleshooting-custom-domains-and-github-pages" target="_blank" rel="noopener noreferrer">Troubleshooting custom domains and GitHub Pages</a></li>
         </ul>
-        <p class="reveal-item">Congratulations! You have successfully linked your custom domain (<code>yourdomain.com</code>) to your GitHub Pages site using the CNAME file within your repository.</p>
+        <p>Congratulations! You have successfully linked your custom domain (<code>yourdomain.com</code>) to your GitHub Pages site using the CNAME file within your repository.</p>
       </div>
     </article>
   </main>

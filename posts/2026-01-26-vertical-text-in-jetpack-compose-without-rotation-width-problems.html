@@ -89,11 +89,11 @@
       </header>
 
       <div class="article-body">
-        <p class="reveal-item">Sometimes you need vertical text in Jetpack Compose — for side labels, indicators, or compact UI elements. A naive approach is rotating a <code>Text</code>, but rotation preserves the original layout bounds, which often leads to incorrect width and spacing.</p>
+        <p>Sometimes you need vertical text in Jetpack Compose — for side labels, indicators, or compact UI elements. A naive approach is rotating a <code>Text</code>, but rotation preserves the original layout bounds, which often leads to incorrect width and spacing.</p>
 
-        <p class="reveal-item">If we simply rotate a <code>Text</code>, the layout still uses the <strong>horizontal width</strong>, causing the text to be visually clipped when rendered vertically:</p>
+        <p>If we simply rotate a <code>Text</code>, the layout still uses the <strong>horizontal width</strong>, causing the text to be visually clipped when rendered vertically:</p>
 
-        <div class="code-block-wrap reveal-item">
+        <div class="code-block-wrap">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 1"><code class="language-kotlin">Text(
     text = "Vertical Text!",
@@ -101,22 +101,22 @@
 )</code></pre>
         </div>
 
-        <p class="reveal-item">Which results in the following layout:</p>
+        <p>Which results in the following layout:</p>
 
-        <figure class="reveal-item">
+        <figure>
           <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/9cxrujou5cl56kda8be1.jpg" alt="Simple rotation with incorrect width" width="755" height="226" loading="lazy" decoding="async">
         </figure>
 
-        <p class="reveal-item">To fix this issue, the following composable renders text vertically by rotating and laying out each character individually, adjusting layout bounds so the width behaves as expected:</p>
+        <p>To fix this issue, the following composable renders text vertically by rotating and laying out each character individually, adjusting layout bounds so the width behaves as expected:</p>
 
-        <figure class="reveal-item">
+        <figure>
           <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/qgsxpobhxqb0e57nrtl1.jpg" alt="VerticalText with corrected layout bounds" width="160" height="626" loading="lazy" decoding="async">
         </figure>
 
-        <h2 class="reveal-item">Implementation</h2>
-        <p class="reveal-item">In this case, each character is rendered as a separate Text and rotated individually. By applying the rotation per character, we avoid treating the entire string as a single horizontal block, which allows the layout to size and position each char correctly in a vertical flow.</p>
+        <h2>Implementation</h2>
+        <p>In this case, each character is rendered as a separate Text and rotated individually. By applying the rotation per character, we avoid treating the entire string as a single horizontal block, which allows the layout to size and position each char correctly in a vertical flow.</p>
 
-        <div class="code-block-wrap reveal-item">
+        <div class="code-block-wrap">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 2"><code class="language-kotlin">val reversedText = remember(text) { text.reversed() }
 Column(
@@ -132,9 +132,9 @@ Column(
 }</code></pre>
         </div>
 
-        <p class="reveal-item">And <code>rotateVertically</code> makes the rotation layout-aware. <code>Modifier.rotate(270f)</code> only affects drawing, so without additional work the layout would still use the original horizontal bounds. This extension fixes that by explicitly re-measuring and re-placing the rotated content.</p>
+        <p>And <code>rotateVertically</code> makes the rotation layout-aware. <code>Modifier.rotate(270f)</code> only affects drawing, so without additional work the layout would still use the original horizontal bounds. This extension fixes that by explicitly re-measuring and re-placing the rotated content.</p>
 
-        <div class="code-block-wrap reveal-item">
+        <div class="code-block-wrap">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 3"><code class="language-kotlin">private fun Modifier.rotateVertically(): Modifier {
     // Rotate the content
@@ -167,9 +167,9 @@ Column(
 }</code></pre>
         </div>
 
-        <p class="reveal-item">In short, this modifier combines a visual rotation with a custom layout pass, ensuring that the measured size reflects the rotated content rather than the original horizontal text.</p>
-        <p class="reveal-item">See the full <a href="https://gist.github.com/vladleesi/27fae826ffa7490d697bc96d674ebd36" target="_blank" rel="noopener noreferrer">VerticalText implementation on GitHub Gist</a>.</p>
-        <p class="reveal-item">If this saved you some time, consider starring the gist 🙏</p>
+        <p>In short, this modifier combines a visual rotation with a custom layout pass, ensuring that the measured size reflects the rotated content rather than the original horizontal text.</p>
+        <p>See the full <a href="https://gist.github.com/vladleesi/27fae826ffa7490d697bc96d674ebd36" target="_blank" rel="noopener noreferrer">VerticalText implementation on GitHub Gist</a>.</p>
+        <p>If this saved you some time, consider starring the gist 🙏</p>
       </div>
     </article>
   </main>

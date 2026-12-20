@@ -145,7 +145,12 @@ for (const item of feed) {
 }
 const newestPublication = [...publicationDates.values()].sort().at(-1);
 assert.equal(new Date(channel.lastBuildDate).toISOString().slice(0, 10), newestPublication, 'RSS lastBuildDate must match the newest article');
-const newestFirst = [...publicationDates].sort((a, b) => b[1].localeCompare(a[1])).map(([url]) => url);
+// RSS is the ordered source: newest first, and its order settles articles published on the same day (series parts).
+const feedOrder = feed.map(item => item.link);
+for (let index = 1; index < feed.length; index++) {
+  assert.ok(publicationDates.get(feedOrder[index - 1]) >= publicationDates.get(feedOrder[index]), 'RSS items must be newest first');
+}
+const newestFirst = [...publicationDates].sort((a, b) => b[1].localeCompare(a[1]) || feedOrder.indexOf(a[0]) - feedOrder.indexOf(b[0])).map(([url]) => url);
 for (const [file, selector, expected, label] of [
   ['index.html', '#posts .post-card', newestFirst.slice(0, 3), 'Homepage must show the three newest articles'],
   ['blog/index.html', '.post-card', newestFirst, 'Blog must list every article'],

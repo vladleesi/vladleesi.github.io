@@ -7,6 +7,7 @@ Android engineering portfolio and personal blog by Vladislav Kochetov.
 - Static HTML, CSS, and vanilla JavaScript.
 - Material 3 styling with light/dark themes.
 - GitHub Pages from `main`; Node packages static files with automatic asset versions.
+- Cookieless Cloudflare Web Analytics, loaded after page load on the production host only (token in `assets/js/site.config.js`). Google Search Console is verified by DNS.
 
 ## Project structure
 

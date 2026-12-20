@@ -142,6 +142,23 @@
     render();
   }
 
+  // Load the analytics beacon after the page so it never competes with page resources.
+  function loadAnalytics() {
+    const analytics = site.analytics;
+    if (!analytics || !analytics.cloudflareToken || window.location.hostname !== analytics.host) return;
+    const beacon = document.createElement('script');
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.defer = true;
+    beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: analytics.cloudflareToken }));
+    document.body.appendChild(beacon);
+  }
+
+  if (document.readyState === 'complete') {
+    loadAnalytics();
+  } else {
+    window.addEventListener('load', loadAnalytics, { once: true });
+  }
+
   // Keep theme in sync when the page is restored from BFCache
   // (e.g., browser Back/Forward navigation).
   window.addEventListener('pageshow', function () {

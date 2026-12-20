@@ -20,5 +20,11 @@ window.SITE = {
     href: '/feed.xml',
     label: 'Subscribe via RSS',
   },
+  // Cookieless Cloudflare Web Analytics; the public site token comes from its dashboard.
+  // The beacon loads only on this host, so local previews and Lighthouse runs are not counted.
+  analytics: {
+    host: 'vladleesi.dev',
+    cloudflareToken: '68c76bef84044b2191b0c2dafbf26367',
+  },
 };
 

@@ -86,19 +86,19 @@
         <p class="article-meta"><time datetime="2023-07-28">Jul 28, 2023</time></p>
       </header>
       <div class="article-body">
-        <p class="reveal-item">Welcome to the world of Kotlin multiplatform app development! In this article, we'll explore a simple example of an app built entirely with Kotlin. We'll leverage the power of Kotlin multiplatform, Compose multiplatform, Kotlin Coroutines, Kotlin Serialization, and Ktor to create an app that runs smoothly on both Android and iOS platforms.</p>
-        <p class="reveal-item">The focus here is on creating a multiplatform app that uses shared network logic and user interface only just on Kotlin.</p>
-        <p class="reveal-item">We require macOS, <a href="https://developer.android.com/studio" target="_blank" rel="noopener noreferrer">Android Studio</a>, <a href="https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform-mobile" target="_blank" rel="noopener noreferrer">Kotlin Multiplatform plugin</a>, <a href="https://developer.apple.com/xcode/" target="_blank" rel="noopener noreferrer">Xcode</a>, and a dash of enthusiasm!</p>
-        <blockquote class="reveal-item">
+        <p>Welcome to the world of Kotlin multiplatform app development! In this article, we'll explore a simple example of an app built entirely with Kotlin. We'll leverage the power of Kotlin multiplatform, Compose multiplatform, Kotlin Coroutines, Kotlin Serialization, and Ktor to create an app that runs smoothly on both Android and iOS platforms.</p>
+        <p>The focus here is on creating a multiplatform app that uses shared network logic and user interface only just on Kotlin.</p>
+        <p>We require macOS, <a href="https://developer.android.com/studio" target="_blank" rel="noopener noreferrer">Android Studio</a>, <a href="https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform-mobile" target="_blank" rel="noopener noreferrer">Kotlin Multiplatform plugin</a>, <a href="https://developer.apple.com/xcode/" target="_blank" rel="noopener noreferrer">Xcode</a>, and a dash of enthusiasm!</p>
+        <blockquote>
           <p><strong>Disclaimer:</strong> I aim to focus solely on essential aspects. For the complete code, please refer to the following GitHub repository: <a href="https://github.com/vladleesi/factastic" target="_blank" rel="noopener noreferrer">https://github.com/vladleesi/factastic</a>.</p>
         </blockquote>
-        <p class="reveal-item">So, let's get started!</p>
-        <p class="reveal-item">To begin, let's create a multiplatform project in Android Studio by selecting "New Project" and then choosing the "Kotlin Multiplatform App" template.</p>
-        <figure class="reveal-item">
+        <p>So, let's get started!</p>
+        <p>To begin, let's create a multiplatform project in Android Studio by selecting "New Project" and then choosing the "Kotlin Multiplatform App" template.</p>
+        <figure>
           <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/wnn34qwg4p77gjuy6gam.png" alt="Creation of new multiplatform project" loading="lazy">
         </figure>
-        <p class="reveal-item">After creating the multiplatform project in Android Studio, the next step is to add all the necessary dependencies and plugins.</p>
-        <div class="code-block-wrap reveal-item">
+        <p>After creating the multiplatform project in Android Studio, the next step is to add all the necessary dependencies and plugins.</p>
+        <div class="code-block-wrap">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 1"><code class="language-kotlin">// gradle.properties
 org.jetbrains.compose.experimental.uikit.enabled = true
@@ -136,8 +136,8 @@ repositories {
     maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
 }</code></pre>
         </div>
-        <p class="reveal-item">After setting up versions, we proceed to work on the platform-specific 'shared' module.</p>
-        <div class="code-block-wrap reveal-item">
+        <p>After setting up versions, we proceed to work on the platform-specific 'shared' module.</p>
+        <div class="code-block-wrap">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 2"><code class="language-kotlin">// build.gradle.kts
 plugins {
@@ -172,8 +172,8 @@ val commonMain by getting {
     }
 }</code></pre>
         </div>
-        <p class="reveal-item">And add dependencies for Android &amp; iOS http client specifics.</p>
-        <div class="code-block-wrap reveal-item">
+        <p>And add dependencies for Android &amp; iOS http client specifics.</p>
+        <div class="code-block-wrap">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 3"><code class="language-kotlin">val androidMain by getting {
     dependencies {
@@ -188,8 +188,8 @@ val iosMain by getting {
     }
 }</code></pre>
         </div>
-        <p class="reveal-item">Now, it's time to dive into the UI development. We'll focus on creating a simple UI featuring a button to generate random useless facts from a server.</p>
-        <div class="code-block-wrap reveal-item">
+        <p>Now, it's time to dive into the UI development. We'll focus on creating a simple UI featuring a button to generate random useless facts from a server.</p>
+        <div class="code-block-wrap">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 4"><code class="language-kotlin">// shared/../FactasticApp.kt
 @Composable
@@ -208,12 +208,12 @@ fun FactasticApp(viewModel: AppViewModel, modifier: Modifier = Modifier) {
     }
 }</code></pre>
         </div>
-        <blockquote class="reveal-item">
+        <blockquote>
           <p>See the <a href="https://github.com/vladleesi/factastic/blob/master/shared/src/commonMain/kotlin/dev/vladleesi/factastic/presentation/AppViewModel.kt" target="_blank" rel="noopener noreferrer">AppViewModel implementation</a> for business logic and the <a href="https://github.com/vladleesi/factastic/blob/master/shared/src/commonMain/kotlin/dev/vladleesi/factastic/data/api/HttpClient.kt" target="_blank" rel="noopener noreferrer">Ktor HTTP client configuration</a> for API setup.</p>
         </blockquote>
-        <p class="reveal-item">Behold, the moment for the grand trick has arrived.</p>
-        <h3 class="reveal-item">Android</h3>
-        <div class="code-block-wrap reveal-item">
+        <p>Behold, the moment for the grand trick has arrived.</p>
+        <h3>Android</h3>
+        <div class="code-block-wrap">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 5"><code class="language-kotlin">class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -225,9 +225,9 @@ fun FactasticApp(viewModel: AppViewModel, modifier: Modifier = Modifier) {
     }
 }</code></pre>
         </div>
-        <h3 class="reveal-item">iOS</h3>
-        <p class="reveal-item">Let's adapt our Compose code for iOS.</p>
-        <div class="code-block-wrap reveal-item">
+        <h3>iOS</h3>
+        <p>Let's adapt our Compose code for iOS.</p>
+        <div class="code-block-wrap">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 6"><code class="language-kotlin">// shared/iosMain/../FactasticApp.kt
 
@@ -238,12 +238,12 @@ fun MainViewController(): UIViewController {
     }
 }</code></pre>
         </div>
-        <p class="reveal-item">Next, we should open Xcode to work on the iOS part, as we need to perform some Swift-related tasks. Locate <code>iosApp/iosApp.xcodeproj</code>, right-click on it, and then choose "Open in" → "Xcode."</p>
-        <p class="reveal-item">In Xcode, create a new Swift file named "ComposeView.swift" by clicking on "File" → "New" → "File..." → "Swift File" → "Next" → "ComposeView.swift" → "Create."</p>
-        <blockquote class="reveal-item">
+        <p>Next, we should open Xcode to work on the iOS part, as we need to perform some Swift-related tasks. Locate <code>iosApp/iosApp.xcodeproj</code>, right-click on it, and then choose "Open in" → "Xcode."</p>
+        <p>In Xcode, create a new Swift file named "ComposeView.swift" by clicking on "File" → "New" → "File..." → "Swift File" → "Next" → "ComposeView.swift" → "Create."</p>
+        <blockquote>
           <p>Oh my God, what is this? Is it Swift?</p>
         </blockquote>
-        <div class="code-block-wrap reveal-item">
+        <div class="code-block-wrap">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
           <pre class="language-swift" tabindex="0" role="region" aria-label="Code example 7"><code class="language-swift">// ComposeView.swift
 
@@ -261,8 +261,8 @@ struct ComposeView: UIViewControllerRepresentable {
     }
 }</code></pre>
         </div>
-        <p class="reveal-item">Make a minor update to the existing <code>ContentView.swift</code> file in Xcode.</p>
-        <div class="code-block-wrap reveal-item">
+        <p>Make a minor update to the existing <code>ContentView.swift</code> file in Xcode.</p>
+        <div class="code-block-wrap">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
           <pre class="language-swift" tabindex="0" role="region" aria-label="Code example 8"><code class="language-swift">import SwiftUI
 import shared
@@ -280,14 +280,14 @@ struct ContentView_Previews: PreviewProvider {
 	}
 }</code></pre>
         </div>
-        <p class="reveal-item">That's all the Xcode part, you may forget about it (if you can) and return to Android Studio.</p>
-        <p class="reveal-item">Before running the app, we must build the iOS module using the following command: <code>./gradlew :shared:compileKotlinIosArm64</code>.</p>
-        <p class="reveal-item">In Android Studio, select the target platform, and then click on the "Run" button to launch the application on the chosen platform.</p>
-        <figure class="reveal-item">
+        <p>That's all the Xcode part, you may forget about it (if you can) and return to Android Studio.</p>
+        <p>Before running the app, we must build the iOS module using the following command: <code>./gradlew :shared:compileKotlinIosArm64</code>.</p>
+        <p>In Android Studio, select the target platform, and then click on the "Run" button to launch the application on the chosen platform.</p>
+        <figure>
           <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/wy2c9iv7xbl1vms6qo3z.jpg" alt="Choosing target platform for launch" loading="lazy">
         </figure>
-        <p class="reveal-item">Well done!</p>
-        <div class="article-body-table reveal-item">
+        <p>Well done!</p>
+        <div class="article-body-table">
           <figure>
             <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/tvgbm18ch9x2vmypi0z2.gif" alt="Android (Dark theme)" loading="lazy">
             <figcaption>Android (Dark theme)</figcaption>
@@ -297,8 +297,8 @@ struct ContentView_Previews: PreviewProvider {
             <figcaption>iOS (Light theme)</figcaption>
           </figure>
         </div>
-        <p class="reveal-item"><strong>Resources:</strong></p>
-        <ul class="reveal-item">
+        <p><strong>Resources:</strong></p>
+        <ul>
           <li><a href="https://kotlinlang.org/docs/multiplatform-mobile-getting-started.html" target="_blank" rel="noopener noreferrer">Kotlin Multiplatform for mobile</a></li>
           <li><a href="https://www.jetbrains.com/lp/compose-multiplatform/" target="_blank" rel="noopener noreferrer">Compose Multiplatform</a></li>
           <li><a href="https://kotlinlang.org/docs/coroutines-overview.html" target="_blank" rel="noopener noreferrer">Kotlin Coroutines</a></li>
@@ -306,8 +306,8 @@ struct ContentView_Previews: PreviewProvider {
           <li><a href="https://ktor.io/docs/getting-started-ktor-client.html" target="_blank" rel="noopener noreferrer">Ktor</a></li>
           <li><a href="https://github.com/AAkira/Napier" target="_blank" rel="noopener noreferrer">Napier</a></li>
         </ul>
-        <p class="reveal-item"><strong>Update as of 08/02/2023:</strong> Additionally, I have incorporated <a href="https://github.com/vladleesi/factastic/tree/master/desktop" target="_blank" rel="noopener noreferrer">the desktop module</a> into the project.</p>
-        <p class="reveal-item"><strong>P.S.</strong> I'd greatly appreciate receiving feedback. If my examples happen to be useful to you, please, consider giving a star to the <a href="https://github.com/vladleesi/factastic" target="_blank" rel="noopener noreferrer">GitHub repository</a>. Thank you!</p>
+        <p><strong>Update as of 08/02/2023:</strong> Additionally, I have incorporated <a href="https://github.com/vladleesi/factastic/tree/master/desktop" target="_blank" rel="noopener noreferrer">the desktop module</a> into the project.</p>
+        <p><strong>P.S.</strong> I'd greatly appreciate receiving feedback. If my examples happen to be useful to you, please, consider giving a star to the <a href="https://github.com/vladleesi/factastic" target="_blank" rel="noopener noreferrer">GitHub repository</a>. Thank you!</p>
       </div>
     </article>
   </main>

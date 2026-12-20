@@ -92,34 +92,34 @@
       <header class="article-title-wrap">
         <h1 class="article-title">Why My Kotlin Multiplatform App Checked for HTML When Safari Asked for WebAssembly</h1>
         <p class="article-meta"><time datetime="2026-12-04">Dec 4, 2026</time></p>
-        <img class="article-cover" src="../assets/img/safari-wasm-compression/cover-1200.webp" srcset="../assets/img/safari-wasm-compression/cover-720.webp 720w, ../assets/img/safari-wasm-compression/cover-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 32px), 712px" alt="" width="1200" height="630" fetchpriority="high">
+        <img class="article-cover" src="../assets/img/safari-wasm-compression/cover-1200.webp" srcset="../assets/img/safari-wasm-compression/cover-720.webp 720w, ../assets/img/safari-wasm-compression/cover-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 32px), 832px" alt="" width="1200" height="630" fetchpriority="high">
       </header>
 
       <div class="article-body">
-        <p class="reveal-item">After I added Brotli compression to the web build of my Kotlin Multiplatform app, I opened it in Safari and saw a white screen.</p>
-        <p class="reveal-item">I’d added a build step to compress the WebAssembly files ahead of time. That made the downloads about a fifth smaller than letting the host compress them. Safari loaded the app again after I removed the custom delivery code. Several pieces came out together, so I can’t say which one caused the white screen. <em>I used AI to draft this account from my code and the fix.</em></p>
-        <h2 class="reveal-item">Where the extra file came from</h2>
-        <p class="reveal-item">On the web, the Compose UI runs through Kotlin/Wasm. Take a module from the production build and call it <code>game.wasm</code>. Its real filename contains a hash, so a browser that has already downloaded that version can reuse it. I was interested in the first visit, when the browser still needs the whole file.</p>
-        <p class="reveal-item">My webpack plugin ran Brotli at its highest quality setting during the build and wrote <code>game.wasm.br</code> beside the original. That copy was about a fifth smaller than the one the host compressed on demand. Safari could still ask for the ordinary <code>.wasm</code> URL. A Cloudflare Pages worker would fetch the smaller file and tell the browser how to decode it.</p>
-        <figure class="reveal-item">
+        <p>After I added Brotli compression to the web build of my Kotlin Multiplatform app, I opened it in Safari and saw a white screen.</p>
+        <p>I’d added a build step to compress the WebAssembly files ahead of time. That made the downloads about a fifth smaller than letting the host compress them. Safari loaded the app again after I removed the custom delivery code. Several pieces came out together, so I can’t say which one caused the white screen. <em>I used AI to draft this account from my code and the fix.</em></p>
+        <h2>Where the extra file came from</h2>
+        <p>On the web, the Compose UI runs through Kotlin/Wasm. Take a module from the production build and call it <code>game.wasm</code>. Its real filename contains a hash, so a browser that has already downloaded that version can reuse it. I was interested in the first visit, when the browser still needs the whole file.</p>
+        <p>My webpack plugin ran Brotli at its highest quality setting during the build and wrote <code>game.wasm.br</code> beside the original. That copy was about a fifth smaller than the one the host compressed on demand. Safari could still ask for the ordinary <code>.wasm</code> URL. A Cloudflare Pages worker would fetch the smaller file and tell the browser how to decode it.</p>
+        <figure>
           <img src="../assets/img/safari-wasm-compression/safari-wasm-delivery.webp" alt="Before: Safari requests a .wasm file, a Pages worker looks up a prebuilt .wasm.br in the asset store. After: Safari requests a .wasm file and the static host serves it directly." width="1730" height="909" loading="lazy" decoding="async">
           <figcaption>Both versions start with the same browser request. The change is who picks the bytes that come back. Diagram created with AI assistance.</figcaption>
         </figure>
-        <h2 class="reveal-item">The successful response the worker had to turn down</h2>
-        <p class="reveal-item">What happens if the compressed copy is missing? This was a single-page app. Its host could answer an unknown path with the app’s HTML so that a link to a game page would work on a fresh visit. That fallback could also answer a request for a missing <code>.wasm.br</code> file. From the worker’s point of view, the fetch had succeeded.</p>
-        <p class="reveal-item">Here’s the line from the old worker:</p>
-        <div class="code-block-wrap reveal-item">
+        <h2>The successful response the worker had to turn down</h2>
+        <p>What happens if the compressed copy is missing? This was a single-page app. Its host could answer an unknown path with the app’s HTML so that a link to a game page would work on a fresh visit. That fallback could also answer a request for a missing <code>.wasm.br</code> file. From the worker’s point of view, the fetch had succeeded.</p>
+        <p>Here’s the line from the old worker:</p>
+        <div class="code-block-wrap">
           <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
           <pre class="language-javascript" tabindex="0" role="region" aria-label="Code example 1"><code class="language-javascript">if (!compressed.ok || contentType.startsWith('text/html')) return null;</code></pre>
         </div>
-        <p class="reveal-item">Returning <code>null</code> sent the worker back to the original module. Without the HTML check, the next few lines would have taken the page body, labeled it <code>application/wasm</code>, and told the browser it was Brotli-compressed. The guard did its job. It also tells you how much the worker needed to know about an app whose files it was supposed to make smaller.</p>
-        <h2 class="reveal-item">What I kept when Safari got stuck</h2>
-        <p class="reveal-item">I went back to serving the ordinary module and let the static host handle compression. I could keep the content-hashed filenames and their cache behavior. Out went the webpack plugin, the worker, the Gradle code that generated its routes and module preloads, and the publishing checks for the extra files.</p>
-        <p class="reveal-item">That change fixed the reported loading problem. It also changed several things in one go. The HTML fallback explains the guard in the old code. The fix doesn’t establish that Safari ever received HTML in place of a module. <a href="https://github.com/vladleesi/braindance/commit/776462425ad02e2d613eb697e8abd56d5fdcd729" target="_blank" rel="noopener noreferrer">See the complete fix, including the deleted worker</a>.</p>
-        <p class="reveal-item">If I try precompression again, I know the comparison I want: two production builds, the same Safari version, and an empty cache for each run. I’d record both the bytes transferred and the time until I could open a game. Then I could say what that smaller file actually bought the person using the app.</p>
-        <hr class="reveal-item">
+        <p>Returning <code>null</code> sent the worker back to the original module. Without the HTML check, the next few lines would have taken the page body, labeled it <code>application/wasm</code>, and told the browser it was Brotli-compressed. The guard did its job. It also tells you how much the worker needed to know about an app whose files it was supposed to make smaller.</p>
+        <h2>What I kept when Safari got stuck</h2>
+        <p>I went back to serving the ordinary module and let the static host handle compression. I could keep the content-hashed filenames and their cache behavior. Out went the webpack plugin, the worker, the Gradle code that generated its routes and module preloads, and the publishing checks for the extra files.</p>
+        <p>That change fixed the reported loading problem. It also changed several things in one go. The HTML fallback explains the guard in the old code. The fix doesn’t establish that Safari ever received HTML in place of a module. <a href="https://github.com/vladleesi/braindance/commit/776462425ad02e2d613eb697e8abd56d5fdcd729" target="_blank" rel="noopener noreferrer">See the complete fix, including the deleted worker</a>.</p>
+        <p>If I try precompression again, I know the comparison I want: two production builds, the same Safari version, and an empty cache for each run. I’d record both the bytes transferred and the time until I could open a game. Then I could say what that smaller file actually bought the person using the app.</p>
+        <hr>
 
-        <p class="reveal-item">I’m building <a href="https://braindancegg.com/" target="_blank" rel="noopener noreferrer">Braindance</a> to help people find their next game. Open the <a href="https://app.braindancegg.com/" target="_blank" rel="noopener noreferrer">web preview</a> in Safari, look up the last game you finished, and see what turns up under <em>Similar games</em>. If you’re curious how that screen works on Android, iOS, and the web, the <a href="https://github.com/vladleesi/braindance/tree/master/shared" target="_blank" rel="noopener noreferrer">shared Compose UI is on GitHub</a>.</p>
+        <p>I’m building <a href="https://braindancegg.com/" target="_blank" rel="noopener noreferrer">Braindance</a> to help people find their next game. Open the <a href="https://app.braindancegg.com/" target="_blank" rel="noopener noreferrer">web preview</a> in Safari, look up the last game you finished, and see what turns up under <em>Similar games</em>. If you’re curious how that screen works on Android, iOS, and the web, the <a href="https://github.com/vladleesi/braindance/tree/master/shared" target="_blank" rel="noopener noreferrer">shared Compose UI is on GitHub</a>.</p>
       </div>
     </article>
   </main>

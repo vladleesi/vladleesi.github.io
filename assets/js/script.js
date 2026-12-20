@@ -105,14 +105,21 @@
       return { y: window.scrollY };
     }
 
+    // Scroll at once, before the restored page is painted at the top; the metric-matched fallback font keeps
+    // the layout stable, so a correction after the web font loads applies only if the user has not moved since.
     function restore(position) {
-      if (!position || !Number.isFinite(position.y) || position.y < 0) return;
-      const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
-      fontsReady.then(function () {
-        requestAnimationFrame(function () {
-          window.scrollTo({ top: position.y, behavior: 'instant' });
-        });
+      if (!position || !Number.isFinite(position.y) || position.y <= 0) return;
+      window.scrollTo({ top: position.y, behavior: 'instant' });
+      let moved = false;
+      function markMoved() { moved = true; }
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (type) {
+        window.addEventListener(type, markMoved, { once: true, passive: true });
       });
+      if (document.fonts) {
+        document.fonts.ready.then(function () {
+          if (!moved && Math.abs(window.scrollY - position.y) > 1) window.scrollTo({ top: position.y, behavior: 'instant' });
+        });
+      }
     }
 
     if (isList) {
@@ -129,18 +136,28 @@
         });
       });
       window.addEventListener('pagehide', savePosition);
-      window.addEventListener('pageshow', function (event) {
+
+      function restorePending() {
         const pending = readSaved(pendingKey);
-        if (pending && pending.home === window.location.href) {
-          try { sessionStorage.removeItem(pendingKey); } catch (_) { /* storage unavailable */ }
-          restore(pending.position);
-          return;
-        }
-        const navigation = performance.getEntriesByType('navigation')[0];
-        if (event.persisted || (navigation && navigation.type === 'back_forward')) {
-          restore(history.state && history.state.portfolioReading);
-        }
+        if (!pending || pending.home !== window.location.href) return false;
+        try { sessionStorage.removeItem(pendingKey); } catch (_) { /* storage unavailable */ }
+        restore(pending.position);
+        // theme.js hid the page so it is never painted at the top first.
+        document.documentElement.classList.remove('returning');
+        return true;
+      }
+
+      // A page kept in the back/forward cache keeps its own position; only the article's back link needs one.
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) restorePending();
       });
+
+      // Freshly loaded pages: the article's back link, browser Back without the cache, or a reload.
+      if (restorePending()) return;
+      const navigation = performance.getEntriesByType('navigation')[0];
+      if (navigation && (navigation.type === 'back_forward' || navigation.type === 'reload')) {
+        restore(history.state && history.state.portfolioReading);
+      }
       return;
     }
 
@@ -232,57 +249,7 @@
     initFooterYear();
     initBackToTop();
     initReadingReturn();
-    initContentReveals();
     initCursorTrail();
-  }
-
-  // Animate on entry without hiding content in CSS or depending on JS to reveal it.
-  function initContentReveals() {
-    if (!window.IntersectionObserver || !Element.prototype.animate) return;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const targets = document.querySelectorAll('.hero-content, .section-title, .work-item, .skill-card, .workflow-note, .impact-card, .post-card, .about-panel, .article-body .reveal-item');
-    const seen = new WeakSet();
-    const active = new Set();
-    const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting || reducedMotion.matches) return;
-        const element = entry.target;
-        observer.unobserve(element);
-        seen.add(element);
-        const article = element.classList.contains('reveal-item');
-        const siblings = Array.from(element.parentElement.children).filter(function (sibling) {
-          return sibling.matches('.skill-card, .work-item, .impact-card, .post-card, .reveal-item');
-        });
-        const delay = Math.min(Math.max(0, siblings.indexOf(element)) * (article ? 20 : 50), 150);
-        const animation = element.animate([
-          { opacity: 0, transform: 'translateY(' + (article ? 12 : 20) + 'px)' },
-          { opacity: 1, transform: 'translateY(0)' }
-        ], { duration: article ? 220 : 450, delay: delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' });
-        active.add(animation);
-        animation.finished.then(function () { active.delete(animation); }, function () { active.delete(animation); });
-      });
-    }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
-
-    function cancelActive() {
-      active.forEach(function (animation) { animation.cancel(); });
-      active.clear();
-    }
-
-    function update() {
-      observer.disconnect();
-      cancelActive();
-      if (!reducedMotion.matches) {
-        targets.forEach(function (element) { if (!seen.has(element)) observer.observe(element); });
-      }
-    }
-
-    // Settle moving content before a press, so the press and release hit the same link.
-    document.addEventListener('pointerdown', function () {
-      active.forEach(function (animation) { animation.finish(); });
-    }, { capture: true, passive: true });
-    reducedMotion.addEventListener('change', update);
-    window.addEventListener('pagehide', cancelActive);
-    update();
   }
 
   // Restore the small pointer accent, scheduling frames only while it catches up.
