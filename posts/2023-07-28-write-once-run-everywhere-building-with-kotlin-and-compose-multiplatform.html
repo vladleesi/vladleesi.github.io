@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preload" href="../assets/fonts/open-sans-common.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../assets/js/theme.js"></script>
   <title>Kotlin &amp; Compose Multiplatform | Vladislav Kochetov</title>
   <meta name="description" content="Build a simple app with Kotlin Multiplatform, Compose Multiplatform, Coroutines, Serialization, and Ktor — Android and iOS from one codebase.">
@@ -18,12 +18,12 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Vladislav Kochetov, senior mobile software engineer. App architecture and production delivery. Kotlin Multiplatform and developer experience.">
+  <meta property="og:image:alt" content="Vladislav Kochetov, Senior Software Engineer &amp; Consultant, Android &amp; Kotlin Multiplatform. A scale with one mark per month runs from 2017 in test automation to an Android app with 10M+ Google Play downloads today.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@vladleesi">
   <meta name="twitter:creator" content="@vladleesi">
   <meta name="twitter:image" content="https://vladleesi.dev/assets/og-image.jpg">
-  <meta name="twitter:image:alt" content="Vladislav Kochetov, senior mobile software engineer. App architecture and production delivery. Kotlin Multiplatform and developer experience.">
+  <meta name="twitter:image:alt" content="Vladislav Kochetov, Senior Software Engineer &amp; Consultant, Android &amp; Kotlin Multiplatform. A scale with one mark per month runs from 2017 in test automation to an Android app with 10M+ Google Play downloads today.">
   <meta name="twitter:title" content="Kotlin and Compose Multiplatform | Vladislav Kochetov">
   <meta name="twitter:description" content="Kotlin Multiplatform, Compose Multiplatform — Android and iOS from one codebase.">
   <noscript>
@@ -37,7 +37,8 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="../assets/css/styles.css">
   <link rel="stylesheet" href="../assets/css/article.css">
-  <link rel="stylesheet" href="../assets/vendor/prism/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-coldark-cold.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-coldark-dark.css">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="author" content="Vladislav Kochetov">
   <meta property="article:published_time" content="2023-07-28">
@@ -62,44 +63,45 @@
   }
   </script>
 </head>
-<body class="article-page" data-post-id="post2">
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <div id="site-header">
-    <header class="header">
-      <div class="header-inner">
-        <a href="/" class="logo">@vladleesi</a>
-        <nav class="nav" aria-label="Main navigation">
-          <a href="/#work" class="nav-link">Work</a>
-          <a href="/#skills" class="nav-link">Expertise</a>
-          <a href="/blog/" class="nav-link">Writing</a>
-          <a href="/#about" class="nav-link">Contact</a>
-        </nav>
-      </div>
-    </header>
-  </div>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <div class="page" id="top">
+  <header class="g top">
+    <nav class="menu" id="site-menu" aria-label="Main navigation">
+      <a class="home" href="/" rel="home">vladleesi</a>
+      <a href="/#work">Work</a>
+      <a href="/#projects">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#career">Career</a>
+      <a href="/assets/resume/Vladislav_Kochetov_Android_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    </nav>
+    <a class="article-back" href="../blog/">All articles</a>
+  </header>
+
   <main id="main-content" tabindex="-1">
-    <article class="article-container">
-      <a href="/" class="article-back">Back to home</a>
-      <header class="article-title-wrap">
-        <h1 class="article-title">Write Once, Run Everywhere: Building with Kotlin and Compose Multiplatform</h1>
+    <article>
+      <header class="g article-head">
+        <h1>Write Once, Run Everywhere: Building with Kotlin and Compose Multiplatform</h1>
+        <p class="article-lead">Build a shared Android and iOS app with Kotlin Multiplatform, Compose Multiplatform, and Ktor.</p>
         <p class="article-meta"><time datetime="2023-07-28">Jul 28, 2023</time></p>
       </header>
-      <div class="article-body">
+
+      <div class="g near">
+        <div class="article-body">
         <p>Welcome to the world of Kotlin multiplatform app development! In this article, we'll explore a simple example of an app built entirely with Kotlin. We'll leverage the power of Kotlin multiplatform, Compose multiplatform, Kotlin Coroutines, Kotlin Serialization, and Ktor to create an app that runs smoothly on both Android and iOS platforms.</p>
         <p>The focus here is on creating a multiplatform app that uses shared network logic and user interface only just on Kotlin.</p>
         <p>We require macOS, <a href="https://developer.android.com/studio" target="_blank" rel="noopener noreferrer">Android Studio</a>, <a href="https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform-mobile" target="_blank" rel="noopener noreferrer">Kotlin Multiplatform plugin</a>, <a href="https://developer.apple.com/xcode/" target="_blank" rel="noopener noreferrer">Xcode</a>, and a dash of enthusiasm!</p>
-        <blockquote>
+        <div class="note">
           <p><strong>Disclaimer:</strong> I aim to focus solely on essential aspects. For the complete code, please refer to the following GitHub repository: <a href="https://github.com/vladleesi/factastic" target="_blank" rel="noopener noreferrer">https://github.com/vladleesi/factastic</a>.</p>
-        </blockquote>
+        </div>
         <p>So, let's get started!</p>
         <p>To begin, let's create a multiplatform project in Android Studio by selecting "New Project" and then choosing the "Kotlin Multiplatform App" template.</p>
         <figure>
           <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/wnn34qwg4p77gjuy6gam.png" alt="Creation of new multiplatform project" loading="lazy">
         </figure>
         <p>After creating the multiplatform project in Android Studio, the next step is to add all the necessary dependencies and plugins.</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Kotlin</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 1"><code class="language-kotlin">// gradle.properties
 org.jetbrains.compose.experimental.uikit.enabled = true
 kotlin.native.cacheKind = none
@@ -135,10 +137,10 @@ repositories {
     mavenCentral()
     maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
 }</code></pre>
-        </div>
+        </figure>
         <p>After setting up versions, we proceed to work on the platform-specific 'shared' module.</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Kotlin</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 2"><code class="language-kotlin">// build.gradle.kts
 plugins {
     kotlin("multiplatform")
@@ -171,10 +173,10 @@ val commonMain by getting {
         /.../
     }
 }</code></pre>
-        </div>
+        </figure>
         <p>And add dependencies for Android &amp; iOS http client specifics.</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Kotlin</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 3"><code class="language-kotlin">val androidMain by getting {
     dependencies {
         val ktorVersion = extra["ktor.version"] as String
@@ -187,10 +189,10 @@ val iosMain by getting {
         implementation("io.ktor:ktor-client-darwin:$ktorVersion")
     }
 }</code></pre>
-        </div>
+        </figure>
         <p>Now, it's time to dive into the UI development. We'll focus on creating a simple UI featuring a button to generate random useless facts from a server.</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Kotlin</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 4"><code class="language-kotlin">// shared/../FactasticApp.kt
 @Composable
 fun FactasticApp(viewModel: AppViewModel, modifier: Modifier = Modifier) {
@@ -207,14 +209,14 @@ fun FactasticApp(viewModel: AppViewModel, modifier: Modifier = Modifier) {
         }
     }
 }</code></pre>
-        </div>
-        <blockquote>
+        </figure>
+        <div class="note">
           <p>See the <a href="https://github.com/vladleesi/factastic/blob/master/shared/src/commonMain/kotlin/dev/vladleesi/factastic/presentation/AppViewModel.kt" target="_blank" rel="noopener noreferrer">AppViewModel implementation</a> for business logic and the <a href="https://github.com/vladleesi/factastic/blob/master/shared/src/commonMain/kotlin/dev/vladleesi/factastic/data/api/HttpClient.kt" target="_blank" rel="noopener noreferrer">Ktor HTTP client configuration</a> for API setup.</p>
-        </blockquote>
+        </div>
         <p>Behold, the moment for the grand trick has arrived.</p>
         <h3>Android</h3>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Kotlin</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 5"><code class="language-kotlin">class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -224,11 +226,11 @@ fun FactasticApp(viewModel: AppViewModel, modifier: Modifier = Modifier) {
         }
     }
 }</code></pre>
-        </div>
+        </figure>
         <h3>iOS</h3>
         <p>Let's adapt our Compose code for iOS.</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Kotlin</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 6"><code class="language-kotlin">// shared/iosMain/../FactasticApp.kt
 
 fun MainViewController(): UIViewController {
@@ -237,14 +239,14 @@ fun MainViewController(): UIViewController {
         FactasticApp(viewModel)
     }
 }</code></pre>
-        </div>
+        </figure>
         <p>Next, we should open Xcode to work on the iOS part, as we need to perform some Swift-related tasks. Locate <code>iosApp/iosApp.xcodeproj</code>, right-click on it, and then choose "Open in" → "Xcode."</p>
         <p>In Xcode, create a new Swift file named "ComposeView.swift" by clicking on "File" → "New" → "File..." → "Swift File" → "Next" → "ComposeView.swift" → "Create."</p>
         <blockquote>
           <p>Oh my God, what is this? Is it Swift?</p>
         </blockquote>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Swift</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-swift" tabindex="0" role="region" aria-label="Code example 7"><code class="language-swift">// ComposeView.swift
 
 import Foundation
@@ -260,10 +262,10 @@ struct ComposeView: UIViewControllerRepresentable {
         FactasticAppKt.MainViewController()
     }
 }</code></pre>
-        </div>
+        </figure>
         <p>Make a minor update to the existing <code>ContentView.swift</code> file in Xcode.</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Swift · ContentView.swift</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-swift" tabindex="0" role="region" aria-label="Code example 8"><code class="language-swift">import SwiftUI
 import shared
 
@@ -279,7 +281,7 @@ struct ContentView_Previews: PreviewProvider {
 		ContentView()
 	}
 }</code></pre>
-        </div>
+        </figure>
         <p>That's all the Xcode part, you may forget about it (if you can) and return to Android Studio.</p>
         <p>Before running the app, we must build the iOS module using the following command: <code>./gradlew :shared:compileKotlinIosArm64</code>.</p>
         <p>In Android Studio, select the target platform, and then click on the "Run" button to launch the application on the chosen platform.</p>
@@ -308,22 +310,28 @@ struct ContentView_Previews: PreviewProvider {
         </ul>
         <p><strong>Update as of 08/02/2023:</strong> Additionally, I have incorporated <a href="https://github.com/vladleesi/factastic/tree/master/desktop" target="_blank" rel="noopener noreferrer">the desktop module</a> into the project.</p>
         <p><strong>P.S.</strong> I'd greatly appreciate receiving feedback. If my examples happen to be useful to you, please, consider giving a star to the <a href="https://github.com/vladleesi/factastic" target="_blank" rel="noopener noreferrer">GitHub repository</a>. Thank you!</p>
+        </div>
       </div>
     </article>
   </main>
-  <div id="site-footer">
-    <footer class="footer">
-      <div class="footer-inner">
-        <a href="mailto:hello@vladleesi.dev" class="footer-email">hello@vladleesi.dev</a>
-        <div class="footer-social">
-          <a href="https://github.com/vladleesi" class="footer-link">GitHub</a>
-          <a href="https://www.linkedin.com/in/vladkochetov" class="footer-link">LinkedIn</a>
-          <a href="/feed.xml" class="footer-link">Subscribe via RSS</a>
-        </div>
-        <p class="footer-copy">© Vladislav Kochetov</p>
-      </div>
-    </footer>
+
+  <nav class="g far article-end" aria-label="More articles">
+    <p class="links"><a href="../blog/">All articles</a><a href="/feed.xml">Subscribe via RSS</a></p>
+  </nav>
+
+    <div class="top-zone"><a class="to-top" href="#top" aria-label="Back to top">Top</a></div>
   </div>
+
+  <footer class="g foot" id="site-footer">
+    <p>Outside engineering, I play video games and drums, and spend time with my family and our Golden Retriever. © Vladislav Kochetov</p>
+    <nav class="links" aria-label="Footer">
+      <a href="/blog/">Blog</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/vladleesi">GitHub</a>
+      <a href="https://www.linkedin.com/in/vladkochetov">LinkedIn</a>
+    </nav>
+  </footer>
+
   <script src="../assets/js/site.config.js" defer></script>
   <script src="../assets/js/layout.js" defer></script>
   <script src="../assets/js/script.js" defer></script>

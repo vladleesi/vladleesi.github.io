@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preload" href="../assets/fonts/open-sans-common.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../assets/js/theme.js"></script>
   <title>Why My App Checked for HTML When Safari Asked for Wasm | V. Kochetov</title>
   <meta name="description" content="A white screen in Safari after adding Brotli precompression to a Kotlin/Wasm app, and why the worker had to reject an HTML fallback served as a .wasm.br file.">
@@ -18,12 +18,12 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A white browser window in front of game.wasm and game.wasm.br file cards, under the headline A white screen in Safari.">
+  <meta property="og:image:alt" content="Why My Kotlin Multiplatform App Checked for HTML When Safari Asked for WebAssembly, above the line of JavaScript that did the check.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@vladleesi">
   <meta name="twitter:creator" content="@vladleesi">
   <meta name="twitter:image" content="https://vladleesi.dev/assets/img/safari-wasm-compression/preview.jpg">
-  <meta name="twitter:image:alt" content="A white browser window in front of game.wasm and game.wasm.br file cards, under the headline A white screen in Safari.">
+  <meta name="twitter:image:alt" content="Why My Kotlin Multiplatform App Checked for HTML When Safari Asked for WebAssembly, above the line of JavaScript that did the check.">
   <meta name="twitter:title" content="Why My App Checked for HTML When Safari Asked for Wasm | Vladislav Kochetov">
   <meta name="twitter:description" content="What I changed when Brotli precompression for a Kotlin/Wasm web build met Safari, and what I can and cannot say about the fix.">
   <noscript>
@@ -34,16 +34,11 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32-dark.png" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg">
   </noscript>
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="../assets/css/styles.css">
   <link rel="stylesheet" href="../assets/css/article.css">
-  <link rel="stylesheet" href="../assets/vendor/prism/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-coldark-cold.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-coldark-dark.css">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="author" content="Vladislav Kochetov">
   <meta property="article:published_time" content="2026-12-04">
@@ -68,34 +63,35 @@
   }
   </script>
 </head>
-<body class="article-page" data-post-id="post7">
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
-
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <div id="site-header">
-    <header class="header">
-      <div class="header-inner">
-        <a href="/" class="logo">@vladleesi</a>
-        <nav class="nav" aria-label="Main navigation">
-          <a href="/#work" class="nav-link">Work</a>
-          <a href="/#skills" class="nav-link">Expertise</a>
-          <a href="/blog/" class="nav-link">Writing</a>
-          <a href="/#about" class="nav-link">Contact</a>
-        </nav>
-      </div>
-    </header>
-  </div>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <div class="page" id="top">
+  <header class="g top">
+    <nav class="menu" id="site-menu" aria-label="Main navigation">
+      <a class="home" href="/" rel="home">vladleesi</a>
+      <a href="/#work">Work</a>
+      <a href="/#projects">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#career">Career</a>
+      <a href="/assets/resume/Vladislav_Kochetov_Android_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    </nav>
+    <a class="article-back" href="../blog/">All articles</a>
+  </header>
 
   <main id="main-content" tabindex="-1">
-    <article class="article-container">
-      <a href="../" class="article-back">Back to home</a>
-      <header class="article-title-wrap">
-        <h1 class="article-title">Why My Kotlin Multiplatform App Checked for HTML When Safari Asked for WebAssembly</h1>
+    <article>
+      <header class="g article-head">
+        <h1>Why My Kotlin Multiplatform App Checked for HTML When Safari Asked for WebAssembly</h1>
+        <p class="article-lead">How a Brotli precompression worker for a Kotlin/Wasm app met Safari, and what I can say about the fix.</p>
         <p class="article-meta"><time datetime="2026-12-04">Dec 4, 2026</time></p>
-        <img class="article-cover" src="../assets/img/safari-wasm-compression/cover-1200.webp" srcset="../assets/img/safari-wasm-compression/cover-720.webp 720w, ../assets/img/safari-wasm-compression/cover-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 32px), 832px" alt="" width="1200" height="630" fetchpriority="high">
       </header>
 
-      <div class="article-body">
+      <div class="g near">
+        <img class="article-cover" src="../assets/img/safari-wasm-compression/cover-1200.webp" srcset="../assets/img/safari-wasm-compression/cover-720.webp 720w, ../assets/img/safari-wasm-compression/cover-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 78vw" alt="" width="1200" height="630" fetchpriority="high">
+      </div>
+
+      <div class="g near">
+        <div class="article-body">
         <p>After I added Brotli compression to the web build of my Kotlin Multiplatform app, I opened it in Safari and saw a white screen.</p>
         <p>I’d added a build step to compress the WebAssembly files ahead of time. That made the downloads about a fifth smaller than letting the host compress them. Safari loaded the app again after I removed the custom delivery code. Several pieces came out together, so I can’t say which one caused the white screen. <em>I used AI to draft this account from my code and the fix.</em></p>
         <h2>Where the extra file came from</h2>
@@ -108,10 +104,10 @@
         <h2>The successful response the worker had to turn down</h2>
         <p>What happens if the compressed copy is missing? This was a single-page app. Its host could answer an unknown path with the app’s HTML so that a link to a game page would work on a fresh visit. That fallback could also answer a request for a missing <code>.wasm.br</code> file. From the worker’s point of view, the fetch had succeeded.</p>
         <p>Here’s the line from the old worker:</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>JavaScript</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-javascript" tabindex="0" role="region" aria-label="Code example 1"><code class="language-javascript">if (!compressed.ok || contentType.startsWith('text/html')) return null;</code></pre>
-        </div>
+        </figure>
         <p>Returning <code>null</code> sent the worker back to the original module. Without the HTML check, the next few lines would have taken the page body, labeled it <code>application/wasm</code>, and told the browser it was Brotli-compressed. The guard did its job. It also tells you how much the worker needed to know about an app whose files it was supposed to make smaller.</p>
         <h2>What I kept when Safari got stuck</h2>
         <p>I went back to serving the ordinary module and let the static host handle compression. I could keep the content-hashed filenames and their cache behavior. Out went the webpack plugin, the worker, the Gradle code that generated its routes and module preloads, and the publishing checks for the extra files.</p>
@@ -120,23 +116,27 @@
         <hr>
 
         <p>I’m building <a href="https://braindancegg.com/?utm_source=vladleesi&amp;utm_medium=referral&amp;utm_campaign=article_safari_wasm&amp;utm_content=footer" target="_blank" rel="noopener noreferrer">Braindance</a> to help people find their next game. Open the <a href="https://braindancegg.com/?utm_source=vladleesi&amp;utm_medium=referral&amp;utm_campaign=article_safari_wasm&amp;utm_content=footer" target="_blank" rel="noopener noreferrer">web preview</a> in Safari, look up the last game you finished, and see what turns up under <em>Similar games</em>. If you’re curious how that screen works on Android, iOS, and the web, the <a href="https://github.com/vladleesi/braindance/tree/master/shared" target="_blank" rel="noopener noreferrer">shared Compose UI is on GitHub</a>.</p>
+        </div>
       </div>
     </article>
   </main>
 
-  <div id="site-footer">
-    <footer class="footer">
-      <div class="footer-inner">
-        <a href="mailto:hello@vladleesi.dev" class="footer-email">hello@vladleesi.dev</a>
-        <div class="footer-social">
-          <a href="https://github.com/vladleesi" class="footer-link">GitHub</a>
-          <a href="https://www.linkedin.com/in/vladkochetov" class="footer-link">LinkedIn</a>
-          <a href="/feed.xml" class="footer-link">Subscribe via RSS</a>
-        </div>
-        <p class="footer-copy">© Vladislav Kochetov</p>
-      </div>
-    </footer>
+  <nav class="g far article-end" aria-label="More articles">
+    <p class="links"><a href="../blog/">All articles</a><a href="/feed.xml">Subscribe via RSS</a></p>
+  </nav>
+
+    <div class="top-zone"><a class="to-top" href="#top" aria-label="Back to top">Top</a></div>
   </div>
+
+  <footer class="g foot" id="site-footer">
+    <p>Outside engineering, I play video games and drums, and spend time with my family and our Golden Retriever. © Vladislav Kochetov</p>
+    <nav class="links" aria-label="Footer">
+      <a href="/blog/">Blog</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/vladleesi">GitHub</a>
+      <a href="https://www.linkedin.com/in/vladkochetov">LinkedIn</a>
+    </nav>
+  </footer>
 
   <script src="../assets/js/site.config.js" defer></script>
   <script src="../assets/js/layout.js" defer></script>

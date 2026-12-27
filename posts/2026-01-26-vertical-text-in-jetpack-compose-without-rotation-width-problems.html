@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preload" href="../assets/fonts/open-sans-common.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../assets/js/theme.js"></script>
   <title>Vertical text in Jetpack Compose | Vladislav Kochetov</title>
   <meta name="description" content="Render text vertically in Jetpack Compose by rotating each character and adjusting layout bounds so width behaves correctly. No rotation width problems.">
@@ -18,12 +18,12 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Vladislav Kochetov, senior mobile software engineer. App architecture and production delivery. Kotlin Multiplatform and developer experience.">
+  <meta property="og:image:alt" content="Vladislav Kochetov, Senior Software Engineer &amp; Consultant, Android &amp; Kotlin Multiplatform. A scale with one mark per month runs from 2017 in test automation to an Android app with 10M+ Google Play downloads today.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@vladleesi">
   <meta name="twitter:creator" content="@vladleesi">
   <meta name="twitter:image" content="https://vladleesi.dev/assets/og-image.jpg">
-  <meta name="twitter:image:alt" content="Vladislav Kochetov, senior mobile software engineer. App architecture and production delivery. Kotlin Multiplatform and developer experience.">
+  <meta name="twitter:image:alt" content="Vladislav Kochetov, Senior Software Engineer &amp; Consultant, Android &amp; Kotlin Multiplatform. A scale with one mark per month runs from 2017 in test automation to an Android app with 10M+ Google Play downloads today.">
   <meta name="twitter:title" content="Vertical text in Jetpack Compose | Vladislav Kochetov">
   <meta name="twitter:description" content="Render text vertically in Jetpack Compose — no rotation width problems.">
   <noscript>
@@ -37,7 +37,8 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="../assets/css/styles.css">
   <link rel="stylesheet" href="../assets/css/article.css">
-  <link rel="stylesheet" href="../assets/vendor/prism/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-coldark-cold.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-coldark-dark.css">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="author" content="Vladislav Kochetov">
   <meta property="article:published_time" content="2026-01-26">
@@ -62,44 +63,42 @@
   }
   </script>
 </head>
-<body class="article-page" data-post-id="post1">
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
-
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <div id="site-header">
-    <header class="header">
-      <div class="header-inner">
-        <a href="/" class="logo">@vladleesi</a>
-        <nav class="nav" aria-label="Main navigation">
-          <a href="/#work" class="nav-link">Work</a>
-          <a href="/#skills" class="nav-link">Expertise</a>
-          <a href="/blog/" class="nav-link">Writing</a>
-          <a href="/#about" class="nav-link">Contact</a>
-        </nav>
-      </div>
-    </header>
-  </div>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <div class="page" id="top">
+  <header class="g top">
+    <nav class="menu" id="site-menu" aria-label="Main navigation">
+      <a class="home" href="/" rel="home">vladleesi</a>
+      <a href="/#work">Work</a>
+      <a href="/#projects">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#career">Career</a>
+      <a href="/assets/resume/Vladislav_Kochetov_Android_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    </nav>
+    <a class="article-back" href="../blog/">All articles</a>
+  </header>
 
   <main id="main-content" tabindex="-1">
-    <article class="article-container">
-      <a href="../" class="article-back">Back to home</a>
-      <header class="article-title-wrap">
-        <h1 class="article-title">Vertical text in Jetpack Compose (without rotation width problems)</h1>
+    <article>
+      <header class="g article-head">
+        <h1>Vertical text in Jetpack Compose (without rotation width problems)</h1>
+        <p class="article-lead">Render vertical text in Jetpack Compose by rotating each character and measuring its layout bounds.</p>
         <p class="article-meta"><time datetime="2026-01-26">Jan 26, 2026</time></p>
       </header>
 
-      <div class="article-body">
+      <div class="g near">
+        <div class="article-body">
         <p>Sometimes you need vertical text in Jetpack Compose — for side labels, indicators, or compact UI elements. A naive approach is rotating a <code>Text</code>, but rotation preserves the original layout bounds, which often leads to incorrect width and spacing.</p>
 
         <p>If we simply rotate a <code>Text</code>, the layout still uses the <strong>horizontal width</strong>, causing the text to be visually clipped when rendered vertically:</p>
 
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Kotlin</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 1"><code class="language-kotlin">Text(
     text = "Vertical Text!",
     modifier = Modifier.rotate(270f)
 )</code></pre>
-        </div>
+        </figure>
 
         <p>Which results in the following layout:</p>
 
@@ -116,8 +115,8 @@
         <h2>Implementation</h2>
         <p>In this case, each character is rendered as a separate Text and rotated individually. By applying the rotation per character, we avoid treating the entire string as a single horizontal block, which allows the layout to size and position each char correctly in a vertical flow.</p>
 
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Kotlin</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 2"><code class="language-kotlin">val reversedText = remember(text) { text.reversed() }
 Column(
     horizontalAlignment = Alignment.CenterHorizontally,
@@ -130,12 +129,12 @@ Column(
         )
     }
 }</code></pre>
-        </div>
+        </figure>
 
         <p>And <code>rotateVertically</code> makes the rotation layout-aware. <code>Modifier.rotate(270f)</code> only affects drawing, so without additional work the layout would still use the original horizontal bounds. This extension fixes that by explicitly re-measuring and re-placing the rotated content.</p>
 
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Kotlin</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 3"><code class="language-kotlin">private fun Modifier.rotateVertically(): Modifier {
     // Rotate the content
     // The rotate modifier applies a 270° rotation, affecting only how the text is drawn.
@@ -165,28 +164,32 @@ Column(
         .then(rotate)
         .then(adjustBounds)
 }</code></pre>
-        </div>
+        </figure>
 
         <p>In short, this modifier combines a visual rotation with a custom layout pass, ensuring that the measured size reflects the rotated content rather than the original horizontal text.</p>
         <p>See the full <a href="https://gist.github.com/vladleesi/27fae826ffa7490d697bc96d674ebd36" target="_blank" rel="noopener noreferrer">VerticalText implementation on GitHub Gist</a>.</p>
         <p>If this saved you some time, consider starring the gist 🙏</p>
+        </div>
       </div>
     </article>
   </main>
 
-  <div id="site-footer">
-    <footer class="footer">
-      <div class="footer-inner">
-        <a href="mailto:hello@vladleesi.dev" class="footer-email">hello@vladleesi.dev</a>
-        <div class="footer-social">
-          <a href="https://github.com/vladleesi" class="footer-link">GitHub</a>
-          <a href="https://www.linkedin.com/in/vladkochetov" class="footer-link">LinkedIn</a>
-          <a href="/feed.xml" class="footer-link">Subscribe via RSS</a>
-        </div>
-        <p class="footer-copy">© Vladislav Kochetov</p>
-      </div>
-    </footer>
+  <nav class="g far article-end" aria-label="More articles">
+    <p class="links"><a href="../blog/">All articles</a><a href="/feed.xml">Subscribe via RSS</a></p>
+  </nav>
+
+    <div class="top-zone"><a class="to-top" href="#top" aria-label="Back to top">Top</a></div>
   </div>
+
+  <footer class="g foot" id="site-footer">
+    <p>Outside engineering, I play video games and drums, and spend time with my family and our Golden Retriever. © Vladislav Kochetov</p>
+    <nav class="links" aria-label="Footer">
+      <a href="/blog/">Blog</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/vladleesi">GitHub</a>
+      <a href="https://www.linkedin.com/in/vladkochetov">LinkedIn</a>
+    </nav>
+  </footer>
 
   <script src="../assets/js/site.config.js" defer></script>
   <script src="../assets/js/layout.js" defer></script>

@@ -5,7 +5,7 @@ Android engineering portfolio and personal blog by Vladislav Kochetov.
 ## Tech stack
 
 - Static HTML, CSS, and vanilla JavaScript.
-- Material 3 styling with light/dark themes.
+- Google Sans Flex, two inks and a six-column grid; light and dark follow the system setting.
 - GitHub Pages from `main`; Node packages static files with automatic asset versions.
 - Cookieless Cloudflare Web Analytics, loaded after page load on the production host only (token in `assets/js/site.config.js`). Google Search Console is verified by DNS.
 

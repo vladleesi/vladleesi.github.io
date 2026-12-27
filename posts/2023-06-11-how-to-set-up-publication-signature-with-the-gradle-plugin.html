@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preload" href="../assets/fonts/open-sans-common.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../assets/js/theme.js"></script>
   <title>Signing publications with Gradle | Vladislav Kochetov</title>
   <meta name="description" content="Setting up GPG, generating keys, and using the Gradle Signing Plugin to sign artifacts before publishing to Nexus or Maven.">
@@ -18,12 +18,12 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Vladislav Kochetov, senior mobile software engineer. App architecture and production delivery. Kotlin Multiplatform and developer experience.">
+  <meta property="og:image:alt" content="Vladislav Kochetov, Senior Software Engineer &amp; Consultant, Android &amp; Kotlin Multiplatform. A scale with one mark per month runs from 2017 in test automation to an Android app with 10M+ Google Play downloads today.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@vladleesi">
   <meta name="twitter:creator" content="@vladleesi">
   <meta name="twitter:image" content="https://vladleesi.dev/assets/og-image.jpg">
-  <meta name="twitter:image:alt" content="Vladislav Kochetov, senior mobile software engineer. App architecture and production delivery. Kotlin Multiplatform and developer experience.">
+  <meta name="twitter:image:alt" content="Vladislav Kochetov, Senior Software Engineer &amp; Consultant, Android &amp; Kotlin Multiplatform. A scale with one mark per month runs from 2017 in test automation to an Android app with 10M+ Google Play downloads today.">
   <meta name="twitter:title" content="Gradle publication signature | Vladislav Kochetov">
   <meta name="twitter:description" content="GPG and Gradle Signing Plugin for publishing to Nexus.">
   <noscript>
@@ -37,7 +37,8 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="../assets/css/styles.css">
   <link rel="stylesheet" href="../assets/css/article.css">
-  <link rel="stylesheet" href="../assets/vendor/prism/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-coldark-cold.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-coldark-dark.css">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="author" content="Vladislav Kochetov">
   <meta property="article:published_time" content="2023-06-11">
@@ -62,33 +63,31 @@
   }
   </script>
 </head>
-<body class="article-page" data-post-id="post4">
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
-
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <div id="site-header">
-    <header class="header">
-      <div class="header-inner">
-        <a href="/" class="logo">@vladleesi</a>
-        <nav class="nav" aria-label="Main navigation">
-          <a href="/#work" class="nav-link">Work</a>
-          <a href="/#skills" class="nav-link">Expertise</a>
-          <a href="/blog/" class="nav-link">Writing</a>
-          <a href="/#about" class="nav-link">Contact</a>
-        </nav>
-      </div>
-    </header>
-  </div>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <div class="page" id="top">
+  <header class="g top">
+    <nav class="menu" id="site-menu" aria-label="Main navigation">
+      <a class="home" href="/" rel="home">vladleesi</a>
+      <a href="/#work">Work</a>
+      <a href="/#projects">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#career">Career</a>
+      <a href="/assets/resume/Vladislav_Kochetov_Android_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    </nav>
+    <a class="article-back" href="../blog/">All articles</a>
+  </header>
 
   <main id="main-content" tabindex="-1">
-    <article class="article-container">
-      <a href="/" class="article-back">Back to home</a>
-      <header class="article-title-wrap">
-        <h1 class="article-title">How to set up publication signature with the Gradle plugin</h1>
+    <article>
+      <header class="g article-head">
+        <h1>How to set up publication signature with the Gradle plugin</h1>
+        <p class="article-lead">Generate GPG keys and configure the Gradle Signing Plugin to sign artifacts before publishing to Nexus.</p>
         <p class="article-meta"><time datetime="2023-06-11">Jun 11, 2023</time></p>
       </header>
 
-      <div class="article-body">
+      <div class="g near">
+        <div class="article-body">
         <h2>Introduction</h2>
         <p>In the realm of software development, ensuring the security and integrity of your artifacts is of paramount importance. One effective approach is to sign your artifacts using GPG (GNU Privacy Guard) keys. This article will guide you through the process of setting up GPG, generating keys, and utilizing <a href="https://docs.gradle.org/current/userguide/signing_plugin.html" target="_blank" rel="noopener noreferrer">The Signing Plugin</a> to sign artifacts before publishing them to Nexus.</p>
 
@@ -112,8 +111,8 @@
 
         <h2>3. Configuring The Signing Plugin</h2>
         <p>Open the <code>build.gradle</code> file of your project and add at the top:</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Groovy · build.gradle</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-groovy" tabindex="0" role="region" aria-label="Code example 1"><code class="language-groovy">plugins {
     id 'signing'
 }
@@ -121,14 +120,14 @@
 signing {
     sign publishing.publications
 }</code></pre>
-        </div>
+        </figure>
         <p>Provide the GPG key details in <code>gradle.properties</code>:</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Properties · gradle.properties</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-groovy" tabindex="0" role="region" aria-label="Code example 2"><code class="language-groovy">signing.keyId=YOUR_KEY_ID
 signing.secretKeyRingFile=~/.gnupg/secring.gpg
 signing.password=YOUR_PASSPHRASE</code></pre>
-        </div>
+        </figure>
         <p><strong>Note:</strong></p>
         <ul>
           <li>To get the <code>keyId</code>, run <code>gpg --list-keys --keyid-format short</code> and use the 8-digit value.</li>
@@ -137,28 +136,32 @@ signing.password=YOUR_PASSPHRASE</code></pre>
         </ul>
 
         <h2>4. Publish with signing</h2>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Bash</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-bash" tabindex="0" role="region" aria-label="Code example 3"><code class="language-bash">./gradlew publishToMavenLocal
 ./gradlew publish</code></pre>
+        </figure>
         </div>
       </div>
     </article>
   </main>
 
-  <div id="site-footer">
-    <footer class="footer">
-      <div class="footer-inner">
-        <a href="mailto:hello@vladleesi.dev" class="footer-email">hello@vladleesi.dev</a>
-        <div class="footer-social">
-          <a href="https://github.com/vladleesi" class="footer-link">GitHub</a>
-          <a href="https://www.linkedin.com/in/vladkochetov" class="footer-link">LinkedIn</a>
-          <a href="/feed.xml" class="footer-link">Subscribe via RSS</a>
-        </div>
-        <p class="footer-copy">© Vladislav Kochetov</p>
-      </div>
-    </footer>
+  <nav class="g far article-end" aria-label="More articles">
+    <p class="links"><a href="../blog/">All articles</a><a href="/feed.xml">Subscribe via RSS</a></p>
+  </nav>
+
+    <div class="top-zone"><a class="to-top" href="#top" aria-label="Back to top">Top</a></div>
   </div>
+
+  <footer class="g foot" id="site-footer">
+    <p>Outside engineering, I play video games and drums, and spend time with my family and our Golden Retriever. © Vladislav Kochetov</p>
+    <nav class="links" aria-label="Footer">
+      <a href="/blog/">Blog</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/vladleesi">GitHub</a>
+      <a href="https://www.linkedin.com/in/vladkochetov">LinkedIn</a>
+    </nav>
+  </footer>
 
   <script src="../assets/js/site.config.js" defer></script>
   <script src="../assets/js/layout.js" defer></script>

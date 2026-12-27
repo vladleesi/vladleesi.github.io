@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preload" href="../assets/fonts/open-sans-common.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../assets/js/theme.js"></script>
   <title>The Canvas Tax: Moving Braindance Web to React | V. Kochetov</title>
   <meta name="description" content="Why I moved the Braindance web app from Compose Multiplatform to React, with measurements of download size, startup time, and the cost of sharing Kotlin.">
@@ -18,12 +18,12 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A browser window labeled canvas with Copy link address crossed out in its menu, in front of a skiko.wasm 7.4 MB card, beside the headline The canvas tax.">
+  <meta property="og:image:alt" content="The Canvas Tax, part 1 of 2. A panel shows 2.35 s, the median time to reach “Read more” with both WebAssembly files cached.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@vladleesi">
   <meta name="twitter:creator" content="@vladleesi">
   <meta name="twitter:image" content="https://vladleesi.dev/assets/img/braindance-canvas-tax/preview.jpg">
-  <meta name="twitter:image:alt" content="A browser window labeled canvas with Copy link address crossed out in its menu, in front of a skiko.wasm 7.4 MB card, beside the headline The canvas tax.">
+  <meta name="twitter:image:alt" content="The Canvas Tax, part 1 of 2. A panel shows 2.35 s, the median time to reach “Read more” with both WebAssembly files cached.">
   <meta name="twitter:title" content="The Canvas Tax: Why I Moved Braindance from Compose Multiplatform to React on the Web">
   <meta name="twitter:description" content="Why I moved the Braindance web app from Compose Multiplatform to React, with measurements of download size, startup time, and the cost of sharing Kotlin.">
   <noscript>
@@ -34,16 +34,11 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32-dark.png" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg">
   </noscript>
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="../assets/css/styles.css">
   <link rel="stylesheet" href="../assets/css/article.css">
-  <link rel="stylesheet" href="../assets/vendor/prism/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-coldark-cold.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-coldark-dark.css">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="author" content="Vladislav Kochetov">
   <meta property="article:published_time" content="2026-12-19">
@@ -68,35 +63,35 @@
   }
   </script>
 </head>
-<body class="article-page" data-post-id="post8">
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
-
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <div id="site-header">
-    <header class="header">
-      <div class="header-inner">
-        <a href="/" class="logo">@vladleesi</a>
-        <nav class="nav" aria-label="Main navigation">
-          <a href="/#work" class="nav-link">Work</a>
-          <a href="/#skills" class="nav-link">Expertise</a>
-          <a href="/blog/" class="nav-link">Writing</a>
-          <a href="/#about" class="nav-link">Contact</a>
-        </nav>
-      </div>
-    </header>
-  </div>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <div class="page" id="top">
+  <header class="g top">
+    <nav class="menu" id="site-menu" aria-label="Main navigation">
+      <a class="home" href="/" rel="home">vladleesi</a>
+      <a href="/#work">Work</a>
+      <a href="/#projects">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#career">Career</a>
+      <a href="/assets/resume/Vladislav_Kochetov_Android_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    </nav>
+    <a class="article-back" href="../blog/">All articles</a>
+  </header>
 
   <main id="main-content" tabindex="-1">
-    <article class="article-container">
-      <a href="../" class="article-back">Back to home</a>
-      <header class="article-title-wrap">
-        <h1 class="article-title">The Canvas Tax</h1>
+    <article>
+      <header class="g article-head">
+        <h1>The Canvas Tax</h1>
+        <p class="article-lead">Why I moved Braindance from Compose Multiplatform to React on the web.</p>
         <p class="article-meta"><time datetime="2026-12-19">Dec 19, 2026</time> · Part 1 of 2</p>
-        <img class="article-cover" src="../assets/img/braindance-canvas-tax/cover-1200.webp" srcset="../assets/img/braindance-canvas-tax/cover-720.webp 720w, ../assets/img/braindance-canvas-tax/cover-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 32px), 832px" alt="" width="1200" height="630" fetchpriority="high">
       </header>
 
-      <div class="article-body">
-        <p><em>Why I moved Braindance from Compose Multiplatform to React on the web.</em></p>
+      <div class="g near">
+        <img class="article-cover" src="../assets/img/braindance-canvas-tax/cover-1200.webp" srcset="../assets/img/braindance-canvas-tax/cover-720.webp 720w, ../assets/img/braindance-canvas-tax/cover-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 78vw" alt="" width="1200" height="630" fetchpriority="high">
+      </div>
+
+      <div class="g near">
+        <div class="article-body">
         <p>When I wrote about <a href="2026-11-19-teaching-a-compose-multiplatform-app-to-be-a-website.html">teaching a Compose Multiplatform app to be a website</a>, two things still bothered me.</p>
         <p>Opening a game meant downloading several megabytes of code. And after all the work I'd done to make middle-click open a new tab, I still couldn't right-click a game and copy its address.</p>
         <p>In <a href="https://github.com/vladleesi/braindance/releases/tag/app-v0.39.0" target="_blank" rel="noopener noreferrer">Braindance 0.39.0</a>, I switched the <a href="https://braindancegg.com/?utm_source=vladleesi&amp;utm_medium=referral&amp;utm_campaign=article_canvas_tax&amp;utm_content=body" target="_blank" rel="noopener noreferrer">web app</a> to React and TypeScript. Android and iOS still share their UI through Compose Multiplatform. All three use the same Kotlin view models, repositories and networking code.</p>
@@ -127,8 +122,8 @@
         <p>Compose draws the game card into a <code>&lt;canvas&gt;</code>. As far as the browser is concerned, there's no link under your mouse.</p>
         <p>So I wrote a modifier that intercepts mouse presses, checks which button you pressed, whether you're holding Ctrl, Shift or ⌘, and whether you're on an Apple device, because Ctrl-click means something different there.</p>
         <p>Part of it looked like this.</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Kotlin</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 1"><code class="language-kotlin">when {
     middle -&gt; LinkPress.OpenInNewTab
     !primary -&gt; LinkPress.Activate
@@ -136,7 +131,7 @@
     shift || (if (isApplePlatform) meta else ctrl) -&gt; LinkPress.OpenInNewTab
     else -&gt; LinkPress.Activate
 }</code></pre>
-        </div>
+        </figure>
         <p>Then I had to make sure the release happened over the same link, consume the event so Compose wouldn't navigate as well, and call <code>window.open</code> while the browser still considered it a user action.</p>
         <p>Middle-click worked. Right-click still didn't give you a link menu.</p>
         <p>I tried slipping an invisible <code>&lt;a&gt;</code> under the pointer on right-click. It stole the next pointer-up event and needed cleanup timers. I never committed it.</p>
@@ -181,11 +176,11 @@
         <p>The second timestamp at least told me that someone could click the button and get the rest of the description.</p>
         <h3>A separate problem with search</h3>
         <p>In two of ten throttled Compose runs, Playwright typed <code>orbital echoes</code> and the API received these queries.</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Text</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-none" tabindex="0" role="region" aria-label="Code example 2"><code class="language-none">orbtal echoesi
 orital echoesb</code></pre>
-        </div>
+        </figure>
         <p>Both requests succeeded and returned no matches. With 40 ms between keystrokes, all three follow-up runs passed. All 30 original SvelteKit searches passed. I'd want to reproduce this with real keyboards before saying how often a player might see it.</p>
         <h2>How much does Kotlin cost?</h2>
         <p>Builds B, C and D rendered the same Svelte UI, so I could isolate the cost of sharing Kotlin. I measured the emitted JavaScript and CSS with Brotli quality 4, the setting I used on the local server.</p>
@@ -205,11 +200,11 @@ orital echoesb</code></pre>
         <h3>Porting a small function</h3>
         <p>The TypeScript build needed the same search normalization rules as the Kotlin app. Lowercase the query, clean up whitespace, limit its length and check that it contains a letter or a digit.</p>
         <p>I ran the same inputs through both functions. Two of them produced different results.</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Text</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-none" tabindex="0" role="region" aria-label="Code example 3"><code class="language-none">"\uFEFFab"
 "𐐀𐐁"</code></pre>
-        </div>
+        </figure>
         <p>JavaScript's whitespace handling removed the leading byte-order mark. The Kotlin implementation kept it.</p>
         <p>The second string contains two letters. The TypeScript implementation accepted them. The Kotlin implementation checked individual UTF-16 <code>Char</code> values, and neither half of either character passed its letter check.</p>
         <p>I fixed the TypeScript port after the benchmark. Now both clients agreed on rejecting two perfectly good letters. If I wanted to accept them, I'd have to remember to change both functions.</p>
@@ -234,24 +229,29 @@ orital echoesb</code></pre>
         <p>React's community and choice of libraries helped, too. But I'd just signed myself up to write every new screen twice. How much I liked writing the second one mattered to me.</p>
         <p>I keep coming back to those two letters, <code>𐐀𐐁</code>. If I decide to accept them as a search query, I want to change one Kotlin function and have the fix reach all three platforms.</p>
         <p>If you right-click a game to copy its address, I'd like to leave that entirely to the browser.</p>
-        <p><a href="2026-12-19-braindance-part-2-sharing-kotlin-between-compose-and-react.html">Part 2 · Sharing Kotlin Between Compose and React</a></p>
+        </div>
       </div>
     </article>
   </main>
 
-  <div id="site-footer">
-    <footer class="footer">
-      <div class="footer-inner">
-        <a href="mailto:hello@vladleesi.dev" class="footer-email">hello@vladleesi.dev</a>
-        <div class="footer-social">
-          <a href="https://github.com/vladleesi" class="footer-link">GitHub</a>
-          <a href="https://www.linkedin.com/in/vladkochetov" class="footer-link">LinkedIn</a>
-          <a href="/feed.xml" class="footer-link">Subscribe via RSS</a>
-        </div>
-        <p class="footer-copy">© Vladislav Kochetov</p>
-      </div>
-    </footer>
+  <nav class="g far article-end" aria-label="Series">
+    <p class="soft">Next in this series</p>
+    <p class="big"><a href="2026-12-19-braindance-part-2-sharing-kotlin-between-compose-and-react.html">Part 2 · Sharing Kotlin Between Compose and React</a></p>
+    <p class="links"><a href="../blog/">All articles</a><a href="/feed.xml">Subscribe via RSS</a></p>
+  </nav>
+
+    <div class="top-zone"><a class="to-top" href="#top" aria-label="Back to top">Top</a></div>
   </div>
+
+  <footer class="g foot" id="site-footer">
+    <p>Outside engineering, I play video games and drums, and spend time with my family and our Golden Retriever. © Vladislav Kochetov</p>
+    <nav class="links" aria-label="Footer">
+      <a href="/blog/">Blog</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/vladleesi">GitHub</a>
+      <a href="https://www.linkedin.com/in/vladkochetov">LinkedIn</a>
+    </nav>
+  </footer>
 
   <script src="../assets/js/site.config.js" defer></script>
   <script src="../assets/js/layout.js" defer></script>

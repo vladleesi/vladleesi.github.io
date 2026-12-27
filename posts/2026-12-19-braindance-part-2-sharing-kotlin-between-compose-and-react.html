@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preload" href="../assets/fonts/open-sans-common.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../assets/js/theme.js"></script>
   <title>Sharing Kotlin Between Compose and React | V. Kochetov</title>
   <meta name="description" content="How the Braindance React web app shares Kotlin view models, repositories, and networking with Compose on Android and iOS, and what I built twice.">
@@ -18,12 +18,12 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Compose and React cards both connected to one Kotlin core card, beside the headline Sharing Kotlin between Compose and React.">
+  <meta property="og:image:alt" content="Sharing Kotlin Between Compose and React, part 2 of 2, above the Kotlin code that picks a release date label.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@vladleesi">
   <meta name="twitter:creator" content="@vladleesi">
   <meta name="twitter:image" content="https://vladleesi.dev/assets/img/braindance-kotlin-compose-react/preview.jpg">
-  <meta name="twitter:image:alt" content="Compose and React cards both connected to one Kotlin core card, beside the headline Sharing Kotlin between Compose and React.">
+  <meta name="twitter:image:alt" content="Sharing Kotlin Between Compose and React, part 2 of 2, above the Kotlin code that picks a release date label.">
   <meta name="twitter:title" content="Sharing Kotlin Between Compose and React | Vladislav Kochetov">
   <meta name="twitter:description" content="How the Braindance React web app shares Kotlin view models, repositories, and networking with Compose on Android and iOS, and what I built twice.">
   <noscript>
@@ -34,16 +34,11 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32-dark.png" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg">
   </noscript>
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="../assets/css/styles.css">
   <link rel="stylesheet" href="../assets/css/article.css">
-  <link rel="stylesheet" href="../assets/vendor/prism/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-coldark-cold.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-coldark-dark.css">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="author" content="Vladislav Kochetov">
   <meta property="article:published_time" content="2026-12-19">
@@ -68,35 +63,35 @@
   }
   </script>
 </head>
-<body class="article-page" data-post-id="post9">
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
-
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <div id="site-header">
-    <header class="header">
-      <div class="header-inner">
-        <a href="/" class="logo">@vladleesi</a>
-        <nav class="nav" aria-label="Main navigation">
-          <a href="/#work" class="nav-link">Work</a>
-          <a href="/#skills" class="nav-link">Expertise</a>
-          <a href="/blog/" class="nav-link">Writing</a>
-          <a href="/#about" class="nav-link">Contact</a>
-        </nav>
-      </div>
-    </header>
-  </div>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <div class="page" id="top">
+  <header class="g top">
+    <nav class="menu" id="site-menu" aria-label="Main navigation">
+      <a class="home" href="/" rel="home">vladleesi</a>
+      <a href="/#work">Work</a>
+      <a href="/#projects">Projects</a>
+      <a href="/blog/" aria-current="page">Writing</a>
+      <a href="/#career">Career</a>
+      <a href="/assets/resume/Vladislav_Kochetov_Android_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    </nav>
+    <a class="article-back" href="../blog/">All articles</a>
+  </header>
 
   <main id="main-content" tabindex="-1">
-    <article class="article-container">
-      <a href="../" class="article-back">Back to home</a>
-      <header class="article-title-wrap">
-        <h1 class="article-title">Sharing Kotlin Between Compose and React</h1>
+    <article>
+      <header class="g article-head">
+        <h1>Sharing Kotlin Between Compose and React</h1>
+        <p class="article-lead">How I built a React frontend on top of Kotlin Multiplatform.</p>
         <p class="article-meta"><time datetime="2026-12-19">Dec 19, 2026</time> · Part 2 of 2</p>
-        <img class="article-cover" src="../assets/img/braindance-kotlin-compose-react/cover-1200.webp" srcset="../assets/img/braindance-kotlin-compose-react/cover-720.webp 720w, ../assets/img/braindance-kotlin-compose-react/cover-1200.webp 1200w" sizes="(max-width: 640px) calc(100vw - 32px), 832px" alt="" width="1200" height="630" fetchpriority="high">
       </header>
 
-      <div class="article-body">
-        <p><em>How I built a React frontend on top of Kotlin Multiplatform.</em></p>
+      <div class="g near">
+        <img class="article-cover" src="../assets/img/braindance-kotlin-compose-react/cover-1200.webp" srcset="../assets/img/braindance-kotlin-compose-react/cover-720.webp 720w, ../assets/img/braindance-kotlin-compose-react/cover-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 78vw" alt="" width="1200" height="630" fetchpriority="high">
+      </div>
+
+      <div class="g near">
+        <div class="article-body">
         <p>Open a game from the home page of <a href="https://braindancegg.com/?utm_source=vladleesi&amp;utm_medium=referral&amp;utm_campaign=article_sharing_kotlin&amp;utm_content=body" target="_blank" rel="noopener noreferrer">Braindance</a> and press Back. I want you to land on the same row of covers, right where you left it. But React unmounted Home as soon as you opened the game.</p>
         <p>What should happen to the Kotlin view model that loaded those games?</p>
         <p>I build <a href="https://braindancegg.com/?utm_source=vladleesi&amp;utm_medium=referral&amp;utm_campaign=article_sharing_kotlin&amp;utm_content=body" target="_blank" rel="noopener noreferrer">Braindance</a>, a game discovery app, on my own. Android, iOS and the web used to share a Compose Multiplatform UI. In <a href="https://github.com/vladleesi/braindance/releases/tag/app-v0.39.0" target="_blank" rel="noopener noreferrer">0.39.0</a>, I rewrote the web UI in React and TypeScript. I kept the Kotlin view models, repositories and networking code on all three platforms.</p>
@@ -120,20 +115,20 @@
         <p>In an early prototype, Kotlin decoded the API response and serialized the result back to JSON so TypeScript could parse it again. I wanted React to get a typed object directly.</p>
         <p>In <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/webApp/src/jsMain/kotlin/dev/vladleesi/braindanceapp/web/HomeScreen.kt" target="_blank" rel="noopener noreferrer"><code>HomeScreen.kt</code></a>, Kotlin combines the flows for the five sections of Home and the refresh state into one <code>HomeView</code>. The Kotlin/JS compiler generates TypeScript declarations for the classes I expose with <code>@JsExport</code>. React can read the resulting object without parsing another JSON string.</p>
         <p>These are the first three lines inside <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/webApp/src/app/pages/HomePage.tsx" target="_blank" rel="noopener noreferrer"><code>HomePage</code></a>.</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>TSX · HomePage.tsx</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-tsx" tabindex="0" role="region" aria-label="Code example 1"><code class="language-tsx">const app = useApp();
 const home = usePageHolder("home", () =&gt; app.openHome());
 const view = useObservable(home.state);</code></pre>
-        </div>
+        </figure>
         <p>The <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/webApp/src/app/bridge/useObservable.ts" target="_blank" rel="noopener noreferrer"><code>useObservable</code> hook</a> needs just two methods from Kotlin.</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>TypeScript</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-typescript" tabindex="0" role="region" aria-label="Code example 2"><code class="language-typescript">export interface ObservableSource&lt;T&gt; {
     get(): T;
     subscribe(listener: () =&gt; void): () =&gt; void;
 }</code></pre>
-        </div>
+        </figure>
         <p>There's a subtle bug in the most obvious implementation of <code>get()</code>. Build a fresh <code>HomeView</code> on every read and React's <a href="https://react.dev/reference/react/useSyncExternalStore" target="_blank" rel="noopener noreferrer"><code>useSyncExternalStore</code></a> sees a different snapshot every time. It compares objects with <code>Object.is</code>, even when every field is identical.</p>
         <p><a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/webApp/src/jsMain/kotlin/dev/vladleesi/braindanceapp/web/Observable.kt" target="_blank" rel="noopener noreferrer"><code>DerivedView</code></a> compares the inputs in Kotlin, where <code>==</code> on the data classes compares their contents. Only a change produces a new view. Kotlin stores it before notifying the listeners. React can read that same object as often as it needs.</p>
         <p>I can get every component test green with a fake that implements those two methods correctly and still ship a broken app. So a <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/webApp/src/app/test/kotlinBridge.test.tsx" target="_blank" rel="noopener noreferrer">React test imports the compiled Kotlin library</a>, chooses Dark twice and checks that the second choice causes no extra render. It also checks that a component stops receiving updates when it unmounts.</p>
@@ -195,15 +190,15 @@ const view = useObservable(home.state);</code></pre>
         <p>I had to lay out the row twice, once in Compose and once in React. Both versions show up to ten games coming out over the next seven days. Each card says <strong>Today</strong>, <strong>Tomorrow</strong> or the day of the week.</p>
         <p>The API represents a release date as midnight UTC. If I convert that timestamp to local time before taking the date, a game can show up a day early anywhere west of UTC. So I read the release date in UTC and use the device's time zone only to work out what day it is for the player.</p>
         <p>Here's the label calculation in <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/core/src/commonMain/kotlin/dev/vladleesi/braindanceapp/ui/viewmodels/HomeViewModel.kt" target="_blank" rel="noopener noreferrer"><code>HomeViewModel.kt</code></a>.</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>Kotlin · HomeViewModel.kt</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 3"><code class="language-kotlin">val label =
     when (today.daysUntil(releaseDay)) {
         0 -&gt; GameCardLabel.ReleasesToday
         1 -&gt; GameCardLabel.ReleasesTomorrow
         else -&gt; GameCardLabel.ReleasesOn(releaseDay.dayOfWeek)
     }</code></pre>
-        </div>
+        </figure>
         <p><code>daysUntil</code> counts calendar days. Kotlin combines the game feed with a flow of local dates, so the labels can change while Home is open without another API call.</p>
         <p>The <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/core/src/commonTest/kotlin/dev/vladleesi/braindanceapp/ui/viewmodels/ReleasingThisWeekTest.kt" target="_blank" rel="noopener noreferrer">same tests</a> run on all three platforms. They check which games make the cut, how they're ordered and when <strong>Tomorrow</strong> becomes <strong>Today</strong>. There's also a <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/core/src/androidHostTest/kotlin/dev/vladleesi/braindanceapp/ui/viewmodels/ReleasingThisWeekDaylightSavingTest.kt" target="_blank" rel="noopener noreferrer">JVM test for a 23-hour day</a>.</p>
         <p>The <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/core/src/commonTest/kotlin/dev/vladleesi/braindanceapp/ui/viewmodels/HomeWeekSectionTest.kt" target="_blank" rel="noopener noreferrer">shared tests for loading the row</a> cover a different problem. Start two requests and let the older one finish last. The newer list has to stay on screen. I'd much rather debug that once than chase the same race through a coroutine and a React effect.</p>
@@ -211,29 +206,35 @@ const view = useObservable(home.state);</code></pre>
         <p>What I do know is where I'd fix a game disappearing from the list a day early. One Kotlin function and one regression test would cover all three clients.</p>
         <p>When Compose drew the game cards into a canvas, I had to intercept middle-clicks to open games in new tabs. I still couldn't right-click a game and copy its address.</p>
         <p>Now the card gets its label and its path through the same <code>home.state</code> subscription. Here's <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/webApp/src/app/router/Link.tsx" target="_blank" rel="noopener noreferrer">what React does with the path</a>.</p>
-        <div class="code-block-wrap">
-          <button type="button" class="code-copy" aria-label="Copy code" hidden>Copy</button>
+        <figure class="code">
+          <figcaption><span>TSX · Link.tsx</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
           <pre class="language-tsx" tabindex="0" role="region" aria-label="Code example 4"><code class="language-tsx">return &lt;a {...rest} ref={ref} href={router.href(to)} onClick={handleClick} /&gt;;</code></pre>
-        </div>
+        </figure>
         <p>The handler intercepts a plain click for navigation inside the app. Middle-click, Ctrl-click and ⌘-click go straight to the browser. Right-click gives you the usual link menu, including <strong>Copy link address</strong>.</p>
         <p>I started out trying to slip an invisible link under the mouse pointer. Now the whole card is a link.</p>
+        </div>
       </div>
     </article>
   </main>
 
-  <div id="site-footer">
-    <footer class="footer">
-      <div class="footer-inner">
-        <a href="mailto:hello@vladleesi.dev" class="footer-email">hello@vladleesi.dev</a>
-        <div class="footer-social">
-          <a href="https://github.com/vladleesi" class="footer-link">GitHub</a>
-          <a href="https://www.linkedin.com/in/vladkochetov" class="footer-link">LinkedIn</a>
-          <a href="/feed.xml" class="footer-link">Subscribe via RSS</a>
-        </div>
-        <p class="footer-copy">© Vladislav Kochetov</p>
-      </div>
-    </footer>
+  <nav class="g far article-end" aria-label="Series">
+    <p class="soft">Previous in this series</p>
+    <p class="big"><a href="2026-12-19-braindance-part-1-the-canvas-tax.html">Part 1 · The Canvas Tax</a></p>
+    <p class="links"><a href="../blog/">All articles</a><a href="/feed.xml">Subscribe via RSS</a></p>
+  </nav>
+
+    <div class="top-zone"><a class="to-top" href="#top" aria-label="Back to top">Top</a></div>
   </div>
+
+  <footer class="g foot" id="site-footer">
+    <p>Outside engineering, I play video games and drums, and spend time with my family and our Golden Retriever. © Vladislav Kochetov</p>
+    <nav class="links" aria-label="Footer">
+      <a href="/blog/">Blog</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/vladleesi">GitHub</a>
+      <a href="https://www.linkedin.com/in/vladkochetov">LinkedIn</a>
+    </nav>
+  </footer>
 
   <script src="../assets/js/site.config.js" defer></script>
   <script src="../assets/js/layout.js" defer></script>

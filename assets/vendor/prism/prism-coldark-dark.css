@@ -1,0 +1,163 @@
+/**
+ * Coldark Dark for Prism.js, from prism-themes 1.9.0
+ * @author Armand Philippot <contact@armandphilippot.com>
+ * @homepage https://github.com/ArmandPhilippot/coldark-prism
+ * @license MIT, see LICENSE-prism-themes
+ * Changes: every selector is scoped by data-theme; layout and plugin rules are left out. Colors are unchanged.
+ */
+:root[data-theme="dark"] code[class*="language-"],
+:root[data-theme="dark"] pre[class*="language-"] {
+  color: #e3eaf2;
+  background: none;
+}
+
+:root[data-theme="dark"] pre[class*="language-"]::selection,
+:root[data-theme="dark"] pre[class*="language-"] ::selection,
+:root[data-theme="dark"] code[class*="language-"]::selection,
+:root[data-theme="dark"] code[class*="language-"] ::selection {
+  background: #3c526d;
+}
+
+:root[data-theme="dark"] pre[class*="language-"] {
+  background: #111b27;
+}
+
+:root[data-theme="dark"] .token.comment,
+:root[data-theme="dark"] .token.prolog,
+:root[data-theme="dark"] .token.doctype,
+:root[data-theme="dark"] .token.cdata {
+  color: #8da1b9;
+}
+
+:root[data-theme="dark"] .token.punctuation {
+  color: #e3eaf2;
+}
+
+:root[data-theme="dark"] .token.delimiter.important,
+:root[data-theme="dark"] .token.selector .parent,
+:root[data-theme="dark"] .token.tag,
+:root[data-theme="dark"] .token.tag .token.punctuation {
+  color: #66cccc;
+}
+
+:root[data-theme="dark"] .token.attr-name,
+:root[data-theme="dark"] .token.boolean,
+:root[data-theme="dark"] .token.boolean.important,
+:root[data-theme="dark"] .token.number,
+:root[data-theme="dark"] .token.constant,
+:root[data-theme="dark"] .token.selector .token.attribute {
+  color: #e6d37a;
+}
+
+:root[data-theme="dark"] .token.class-name,
+:root[data-theme="dark"] .token.key,
+:root[data-theme="dark"] .token.parameter,
+:root[data-theme="dark"] .token.property,
+:root[data-theme="dark"] .token.property-access,
+:root[data-theme="dark"] .token.variable {
+  color: #6cb8e6;
+}
+
+:root[data-theme="dark"] .token.attr-value,
+:root[data-theme="dark"] .token.inserted,
+:root[data-theme="dark"] .token.color,
+:root[data-theme="dark"] .token.selector .token.value,
+:root[data-theme="dark"] .token.string,
+:root[data-theme="dark"] .token.string .token.url-link {
+  color: #91d076;
+}
+
+:root[data-theme="dark"] .token.builtin,
+:root[data-theme="dark"] .token.keyword-array,
+:root[data-theme="dark"] .token.package,
+:root[data-theme="dark"] .token.regex {
+  color: #f4adf4;
+}
+
+:root[data-theme="dark"] .token.function,
+:root[data-theme="dark"] .token.selector .token.class,
+:root[data-theme="dark"] .token.selector .token.id {
+  color: #c699e3;
+}
+
+:root[data-theme="dark"] .token.atrule .token.rule,
+:root[data-theme="dark"] .token.combinator,
+:root[data-theme="dark"] .token.keyword,
+:root[data-theme="dark"] .token.operator,
+:root[data-theme="dark"] .token.pseudo-class,
+:root[data-theme="dark"] .token.pseudo-element,
+:root[data-theme="dark"] .token.selector,
+:root[data-theme="dark"] .token.unit {
+  color: #e9ae7e;
+}
+
+:root[data-theme="dark"] .token.deleted,
+:root[data-theme="dark"] .token.important {
+  color: #cd6660;
+}
+
+:root[data-theme="dark"] .token.keyword-this,
+:root[data-theme="dark"] .token.this {
+  color: #6cb8e6;
+}
+
+:root[data-theme="dark"] .token.important,
+:root[data-theme="dark"] .token.keyword-this,
+:root[data-theme="dark"] .token.this,
+:root[data-theme="dark"] .token.bold {
+  font-weight: bold;
+}
+
+:root[data-theme="dark"] .token.delimiter.important {
+  font-weight: inherit;
+}
+
+:root[data-theme="dark"] .token.italic {
+  font-style: italic;
+}
+
+:root[data-theme="dark"] .token.entity {
+  cursor: help;
+}
+
+:root[data-theme="dark"] .language-markdown .token.title,
+:root[data-theme="dark"] .language-markdown .token.title .token.punctuation {
+  color: #6cb8e6;
+  font-weight: bold;
+}
+
+:root[data-theme="dark"] .language-markdown .token.blockquote.punctuation {
+  color: #f4adf4;
+}
+
+:root[data-theme="dark"] .language-markdown .token.code {
+  color: #66cccc;
+}
+
+:root[data-theme="dark"] .language-markdown .token.hr.punctuation {
+  color: #6cb8e6;
+}
+
+:root[data-theme="dark"] .language-markdown .token.url .token.content {
+  color: #91d076;
+}
+
+:root[data-theme="dark"] .language-markdown .token.url-link {
+  color: #e6d37a;
+}
+
+:root[data-theme="dark"] .language-markdown .token.list.punctuation {
+  color: #f4adf4;
+}
+
+:root[data-theme="dark"] .language-markdown .token.table-header {
+  color: #e3eaf2;
+}
+
+:root[data-theme="dark"] .language-json .token.operator {
+  color: #e3eaf2;
+}
+
+:root[data-theme="dark"] .language-scss .token.variable {
+  color: #66cccc;
+}
