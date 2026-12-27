@@ -22,7 +22,7 @@ Android engineering portfolio and personal blog by Vladislav Kochetov.
 
 ## Local development
 
-Use Node 24 LTS. Chrome is required for Lighthouse.
+Use Node 26 LTS. Chrome is required for Lighthouse.
 
 ```bash
 npm ci --ignore-scripts

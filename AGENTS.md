@@ -1,7 +1,7 @@
 # Working on vladleesi.dev
 
 Static HTML, CSS, and vanilla browser JavaScript; GitHub Pages serves `main`.
-Development tools use Node 24 LTS (`npm ci --ignore-scripts`). Deployment packages public files into `_site/` with automatic asset versions; no runtime npm dependencies.
+Development tools use Node 26 LTS (`npm ci --ignore-scripts`). Deployment packages public files into `_site/` with automatic asset versions; no runtime npm dependencies.
 
 ## Work efficiently
 
