@@ -62,6 +62,4 @@ Cloudflare must include query strings in its cache key (Standard caching). Keep 
 
 ## License
 
-Website source code (HTML structure, CSS, JavaScript, configuration, and development tooling) is licensed under the [MIT License](LICENSE).
-
-Personal photos, artwork, portfolio descriptions, article text, resume content, logos, favicons, social preview images, and personal branding are excluded, even when embedded in source files or metadata. All Rights Reserved, subject to previously granted rights. Third-party materials retain their own licenses and attribution requirements.
+Copyright © 2026 Vladislav Kochetov. All Rights Reserved, covering both source code and content, subject to previously granted rights; see [LICENSE](LICENSE). Third-party materials retain their own licenses and attribution requirements.

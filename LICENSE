@@ -1,38 +1,11 @@
-License scope
+Copyright (c) 2026 Vladislav Kochetov. All Rights Reserved.
 
-The MIT License below applies only to the website's source code (HTML
-structure, CSS, JavaScript, configuration, and development tooling). Personal
-content is excluded, including when embedded in source files or metadata.
-
-Personal photos, artwork, portfolio descriptions, article text, resume content
-(including assets/resume/), logos, favicons, social preview images, and personal
-branding are excluded from the MIT License. Copyright (c) 2026 Vladislav
-Kochetov. All Rights Reserved, subject to any previously granted rights. This
-file grants no permission to reuse that content.
+This applies to the website's source code (HTML structure, CSS, JavaScript,
+configuration, and development tooling) and its content, including personal
+photos, artwork, portfolio descriptions, article text, resume content, logos,
+favicons, social preview images, and personal branding, subject to any
+previously granted rights. No permission is granted to use, copy, modify, or
+distribute any of it without prior written permission.
 
 Third-party code, assets, fonts, and other materials remain subject to their
-respective licenses and attribution requirements and are not relicensed here.
-
----
-
-MIT License
-
-Copyright (c) 2026 Vladislav Kochetov
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+respective licenses and attribution requirements and are not covered here.
