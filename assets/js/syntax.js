@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var base = new URL('vendor/prism/', document.currentScript.src);
+  var base = new URL('../vendor/prism/', document.currentScript.src);
   var pending = Object.create(null);
   var configured = Object.create(null);
   var languages = {

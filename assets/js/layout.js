@@ -11,7 +11,7 @@
   const THEME_KEY = 'portfolio-theme';
 
   function getPreferredTheme() {
-    var stored = null;
+    var stored;
     try {
       stored = localStorage.getItem(THEME_KEY);
     } catch (_) {
@@ -29,7 +29,6 @@
     if (btn) {
       const isDark = theme === 'dark';
       btn.textContent = isDark ? 'Light' : 'Dark';
-      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
       btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
       btn.setAttribute('title', isDark ? 'Switch to light theme' : 'Switch to dark theme');
     }
@@ -43,31 +42,38 @@
     (window.location && window.location.pathname)
       ? window.location.pathname.toLowerCase()
       : '';
+  const isBlog = path === '/blog/' || path === '/blog/index.html';
   const isHome =
-    path === '' ||
-    path === '/' ||
-    path.endsWith('/index.html') ||
-    path.endsWith('\\index.html');
+    !isBlog && (
+      path === '' ||
+      path === '/' ||
+      path.endsWith('/index.html') ||
+      path.endsWith('\\index.html'));
 
   const aboutHref = isHome ? '#about' : rootHref + '#about';
   const skillsHref = isHome ? '#skills' : rootHref + '#skills';
-  const postsHref = isHome ? '#posts' : rootHref + '#posts';
+  // On the homepage Writing scrolls to its section; elsewhere it opens the full list.
+  const postsHref = isHome ? '#posts' : rootHref + 'blog/';
+  const postsCurrent = isBlog ? ' aria-current="page"' : '';
+  const workHref = isHome ? '#work' : rootHref + '#work';
 
   const headerHtml = `
     <header class="header" id="header">
       <div class="header-inner">
         <a href="${rootHref}" class="logo">${site.name}</a>
         <div class="nav-wrap">
-          <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav" hidden>
             <span class="nav-toggle-line"></span>
             <span class="nav-toggle-line"></span>
           </button>
-          <nav class="nav">
-            <a href="${skillsHref}" class="nav-link">Skills</a>
-            <a href="${postsHref}" class="nav-link">Posts</a>
-            <a href="${aboutHref}" class="nav-link">${site.nav.aboutLabel}</a>
+          <nav class="nav" id="main-nav" aria-label="Main navigation">
+            <a href="${workHref}" class="nav-link">Work</a>
+            <a href="${skillsHref}" class="nav-link">Expertise</a>
+            <a href="${postsHref}" class="nav-link"${postsCurrent}>Writing</a>
+            <a href="${aboutHref}" class="nav-link">Contact</a>
+            <a href="${site.resume}" class="nav-link nav-resume" target="_blank" rel="noopener noreferrer">Resume</a>
           </nav>
-          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">Dark</button>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" hidden>Dark</button>
         </div>
       </div>
     </header>
@@ -83,6 +89,7 @@
           <a href="${site.socials.devto}" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="dev.to">dev.to</a>
           <a href="${site.socials.medium}" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="Medium">Medium</a>
           <a href="${site.socials.twitter}" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
+          <a href="${site.socials.bluesky}" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="Bluesky">Bluesky</a>
         </div>
         <div class="footer-rss-wrap">
           <a href="${site.rss.href}" class="footer-rss" aria-label="${site.rss.label}">
@@ -115,21 +122,6 @@
     btn.setAttribute('aria-label', 'Back to top');
     btn.innerHTML = '<span class="back-to-top-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg></span>';
 
-    // "Back to home" — simulate browser Back when possible
-    // to avoid adding an extra entry to the history stack.
-    document.querySelectorAll('.article-back').forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        // If there is a previous history entry, go back instead of navigating anew.
-        if (window.history && window.history.length > 1) {
-          e.preventDefault();
-          window.history.back();
-        } else {
-          // Fallback: go to host root (works in production and on local servers).
-          link.setAttribute('href', '/');
-        }
-      });
-    });
-
     // Set base title if page left it unchanged
     if (document.title && document.title.includes('Portfolio & Blog')) {
       document.title = site.title;
@@ -142,6 +134,23 @@
     document.addEventListener('DOMContentLoaded', render);
   } else {
     render();
+  }
+
+  // Load the analytics beacon after the page so it never competes with page resources.
+  function loadAnalytics() {
+    const analytics = site.analytics;
+    if (!analytics || !analytics.cloudflareToken || window.location.hostname !== analytics.host) return;
+    const beacon = document.createElement('script');
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.defer = true;
+    beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: analytics.cloudflareToken }));
+    document.body.appendChild(beacon);
+  }
+
+  if (document.readyState === 'complete') {
+    loadAnalytics();
+  } else {
+    window.addEventListener('load', loadAnalytics, { once: true });
   }
 
   // Keep theme in sync when the page is restored from BFCache

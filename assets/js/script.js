@@ -1,160 +1,264 @@
-/* Shared theme, navigation, back-to-top, and homepage pagination. */
+/**
+ * Portfolio — Main script
+ * Progressive navigation, theme control, reading position, and back to top
+ */
+
 (function () {
   'use strict';
 
-  const themeKey = 'portfolio-theme';
-  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  function savedTheme() {
-    try { return localStorage.getItem(themeKey); } catch (_) { return null; }
-  }
-
-  function preferredTheme() {
-    const saved = savedTheme();
-    return saved === 'dark' || saved === 'light' ? saved : systemTheme.matches ? 'dark' : 'light';
-  }
-
-  function init() {
-    const root = document.documentElement;
-    const themeButton = document.getElementById('theme-toggle');
+  // Enhance the otherwise visible mobile navigation only after controls work.
+  function initMobileNav() {
     const header = document.getElementById('header');
-    const menuButton = document.getElementById('nav-toggle');
-    const nav = header && header.querySelector('.nav');
-    const topButton = document.getElementById('back-to-top');
+    const toggle = document.getElementById('nav-toggle');
+    if (!header || !toggle) return;
+    const nav = header.querySelector('.nav');
+    if (!nav) return;
+    const mobile = window.matchMedia('(max-width: 760px)');
 
-    function applyTheme(theme) {
-      const dark = theme === 'dark';
-      root.dataset.theme = theme;
-      root.style.backgroundColor = dark ? '#080808' : '#edebe5';
-      if (themeButton) {
-        themeButton.textContent = dark ? 'Light' : 'Dark';
-        themeButton.setAttribute('aria-pressed', String(dark));
-        themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-        themeButton.title = themeButton.getAttribute('aria-label');
+    function setOpen(isOpen) {
+      header.classList.toggle('nav-open', isOpen);
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      nav.inert = mobile.matches && !isOpen;
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(!header.classList.contains('nav-open'));
+    });
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () { setOpen(false); });
+    });
+    header.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && header.classList.contains('nav-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    header.addEventListener('focusout', function (event) {
+      if (!header.contains(event.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener('click', function (event) {
+      if (!header.contains(event.target)) setOpen(false);
+    });
+    mobile.addEventListener('change', function () { setOpen(false); });
+    toggle.hidden = false;
+    header.classList.add('js-navigation');
+    setOpen(false);
+  }
+
+  // Marks the section on screen in the homepage navigation.
+  function initSectionNav() {
+    const links = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+    if (!links.length || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        const link = links.find(function (item) { return item.hash === '#' + entry.target.id; });
+        if (entry.isIntersecting) {
+          links.forEach(function (item) { item.removeAttribute('aria-current'); });
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    links.forEach(function (link) {
+      const section = document.querySelector(link.hash);
+      if (section) observer.observe(section);
+    });
+  }
+
+  // ——— Footer year ———
+  function initFooterYear() {
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+  }
+
+  // Preserve the reading position of the homepage and the blog for browser Back and the article's back link.
+  function initReadingReturn() {
+    const listPaths = ['/', '/index.html', '/blog/', '/blog/index.html'];
+    const isList = listPaths.includes(window.location.pathname);
+    const returnKey = 'portfolio-article-return';
+    const pendingKey = 'portfolio-pending-return';
+
+    function readSaved(key) {
+      try { return JSON.parse(sessionStorage.getItem(key)); } catch (_) { return null; }
+    }
+
+    function save(key, value) {
+      try { sessionStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* native Back still works */ }
+    }
+
+    function snapshot() {
+      return { y: window.scrollY };
+    }
+
+    // Scroll at once, before the restored page is painted at the top; the metric-matched fallback font keeps
+    // the layout stable, so a correction after the web font loads applies only if the user has not moved since.
+    function restore(position) {
+      if (!position || !Number.isFinite(position.y) || position.y <= 0) return;
+      window.scrollTo({ top: position.y, behavior: 'instant' });
+      let moved = false;
+      function markMoved() { moved = true; }
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (type) {
+        window.addEventListener(type, markMoved, { once: true, passive: true });
+      });
+      if (document.fonts) {
+        document.fonts.ready.then(function () {
+          if (!moved && Math.abs(window.scrollY - position.y) > 1) window.scrollTo({ top: position.y, behavior: 'instant' });
+        });
       }
     }
 
-    applyTheme(preferredTheme());
-    if (themeButton) themeButton.addEventListener('click', function () {
-      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    if (isList) {
+      function savePosition() {
+        const position = snapshot();
+        try { history.replaceState(Object.assign({}, history.state, { portfolioReading: position }), ''); } catch (_) { /* optional enhancement */ }
+        return position;
+      }
+
+      document.querySelectorAll('a.post-card-link, a.featured-card').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          save(returnKey, { article: new URL(link.href).pathname, home: window.location.href, position: savePosition() });
+        });
+      });
+      window.addEventListener('pagehide', savePosition);
+
+      function restorePending() {
+        const pending = readSaved(pendingKey);
+        if (!pending || pending.home !== window.location.href) return false;
+        try { sessionStorage.removeItem(pendingKey); } catch (_) { /* storage unavailable */ }
+        restore(pending.position);
+        // theme.js hid the page so it is never painted at the top first.
+        document.documentElement.classList.remove('returning');
+        return true;
+      }
+
+      // A page kept in the back/forward cache keeps its own position; only the article's back link needs one.
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) restorePending();
+      });
+
+      // Freshly loaded pages: the article's back link, browser Back without the cache, or a reload.
+      if (restorePending()) return;
+      const navigation = performance.getEntriesByType('navigation')[0];
+      if (navigation && (navigation.type === 'back_forward' || navigation.type === 'reload')) {
+        restore(history.state && history.state.portfolioReading);
+      }
+      return;
+    }
+
+    const link = document.querySelector('.article-back');
+    const saved = readSaved(returnKey);
+    if (!link || !saved || saved.article !== window.location.pathname) return;
+    let home;
+    try { home = new URL(saved.home); } catch (_) { return; }
+    if (home.origin !== window.location.origin || !listPaths.includes(home.pathname)) return;
+    link.href = home.href;
+    if (home.pathname.startsWith('/blog/')) link.textContent = 'Back to all writing';
+    link.addEventListener('click', function (event) {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      save(pendingKey, saved);
+    });
+  }
+
+  // ——— Theme toggle (light/dark) ———
+  const THEME_KEY = 'portfolio-theme';
+
+  function getPreferredTheme() {
+    var stored = null;
+    try { stored = localStorage.getItem(THEME_KEY); } catch (_) { /* private browsing */ }
+    if (stored === 'light' || stored === 'dark') return stored;
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+    return 'light';
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
+    document.documentElement.style.backgroundColor = '';
+  }
+
+  function syncThemeToggleState(btn, theme) {
+    if (!btn) return;
+    const isDark = theme === 'dark';
+    btn.textContent = isDark ? 'Light' : 'Dark';
+    btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    btn.setAttribute('title', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+
+  function initTheme() {
+    const initialTheme = getPreferredTheme();
+    applyTheme(initialTheme);
+    const btn = document.getElementById('theme-toggle');
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+        const theme = getPreferredTheme();
+        applyTheme(theme);
+        syncThemeToggleState(btn, theme);
+      });
+    }
+    if (!btn) return;
+    syncThemeToggleState(btn, initialTheme);
+    btn.addEventListener('click', function () {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
       applyTheme(next);
-      try { localStorage.setItem(themeKey, next); } catch (_) {}
+      syncThemeToggleState(btn, next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (_) { /* private browsing */ }
     });
-    systemTheme.addEventListener('change', function () {
-      const saved = savedTheme();
-      if (saved !== 'dark' && saved !== 'light') applyTheme(preferredTheme());
-    });
-    window.addEventListener('pageshow', function () { applyTheme(preferredTheme()); });
-    window.addEventListener('storage', function (event) {
-      if (event.key === themeKey || event.key === null) applyTheme(preferredTheme());
-    });
-
-    function closeMenu(returnFocus) {
-      if (!header || !menuButton) return;
-      header.classList.remove('nav-open');
-      menuButton.setAttribute('aria-expanded', 'false');
-      if (returnFocus) menuButton.focus();
-    }
-
-    if (menuButton && nav) {
-      nav.id = 'main-navigation';
-      menuButton.setAttribute('aria-controls', nav.id);
-      menuButton.addEventListener('click', function () {
-        const open = !header.classList.contains('nav-open');
-        header.classList.toggle('nav-open', open);
-        menuButton.setAttribute('aria-expanded', String(open));
-      });
-      header.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && header.classList.contains('nav-open')) closeMenu(true);
-      });
-      document.addEventListener('click', function (event) {
-        if (!header.contains(event.target)) closeMenu(false);
-      });
-      window.matchMedia('(max-width: 600px)').addEventListener('change', function () { closeMenu(false); });
-      nav.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          closeMenu(false);
-          const href = link.getAttribute('href');
-          const section = href.startsWith('#') ? document.querySelector(href) : null;
-          if (section) {
-            section.setAttribute('tabindex', '-1');
-            section.focus({ preventScroll: true });
-          }
-        });
-      });
-    }
-
-    if (nav && window.IntersectionObserver) {
-      const links = Array.from(nav.querySelectorAll('a'));
-      const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          const link = links.find(function (item) { return item.hash === '#' + entry.target.id; });
-          if (!link) return;
-          if (entry.isIntersecting) {
-            links.forEach(function (item) { item.removeAttribute('aria-current'); });
-            link.setAttribute('aria-current', 'location');
-          } else {
-            link.removeAttribute('aria-current');
-          }
-        });
-      }, { rootMargin: '-15% 0px -55% 0px' });
-      document.querySelectorAll('#skills, #posts, #about').forEach(function (section) { observer.observe(section); });
-    }
-
-    if (topButton) {
-      function updateTopButton() { topButton.hidden = window.scrollY <= 200; }
-      window.addEventListener('scroll', updateTopButton, { passive: true });
-      topButton.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-        const main = document.getElementById('main');
-        if (main) main.focus({ preventScroll: true });
-      });
-      updateTopButton();
-    }
-
-    const year = document.getElementById('year');
-    if (year) year.textContent = new Date().getFullYear();
-    initPagination();
+    btn.hidden = false;
   }
 
-  function initPagination() {
-    const list = document.querySelector('.posts-list');
-    const pagination = document.querySelector('.posts-pagination');
-    if (!list || !pagination) return;
-    const items = Array.from(list.children);
-    const totalPages = Math.ceil(items.length / 5);
-    if (totalPages <= 1) { pagination.hidden = true; return; }
-    pagination.hidden = false;
-    const previous = pagination.querySelector('.pagination-prev');
-    const next = pagination.querySelector('.pagination-next');
-    const pages = pagination.querySelector('.pagination-pages');
-    let current = 1;
+  // Apply theme immediately to avoid flash (before DOMContentLoaded)
+  (function applyThemeSync() {
+    var stored = null;
+    try { stored = localStorage.getItem(THEME_KEY); } catch (_) { /* private browsing */ }
+    const theme = stored === 'dark' || stored === 'light' ? stored : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
+  })();
 
-    function render(page, focusPage) {
-      current = page;
-      items.forEach(function (item, index) { item.hidden = Math.floor(index / 5) + 1 !== page; });
-      previous.disabled = page === 1;
-      next.disabled = page === totalPages;
-      pages.replaceChildren();
-      for (let number = 1; number <= totalPages; number++) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'pagination-page' + (number === page ? ' is-active' : '');
-        button.textContent = String(number);
-        button.setAttribute('aria-label', 'Page ' + number);
-        if (number === page) button.setAttribute('aria-current', 'page');
-        button.addEventListener('click', function () { render(number, true); });
-        pages.appendChild(button);
-        if (focusPage && number === page) button.focus();
-      }
-    }
-
-    previous.addEventListener('click', function () { if (current > 1) render(current - 1, true); });
-    next.addEventListener('click', function () { if (current < totalPages) render(current + 1, true); });
-    render(1, false);
+  // ——— Init ———
+  function init() {
+    initTheme();
+    initSectionNav();
+    initMobileNav();
+    initFooterYear();
+    initBackToTop();
+    initReadingReturn();
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  // ——— Back to top button ———
+  function initBackToTop() {
+    const btn = document.getElementById('back-to-top');
+    if (!btn) return;
+    const threshold = 200;
+
+    function update() {
+      const visible = window.scrollY > threshold;
+      btn.classList.toggle('visible', visible);
+      btn.tabIndex = visible ? 0 : -1;
+      btn.setAttribute('aria-hidden', String(!visible));
+    }
+
+    let queued = false;
+    window.addEventListener('scroll', function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; update(); });
+    }, { passive: true });
+
+    btn.addEventListener('click', function () {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
+      const logo = document.querySelector('.logo');
+      if (logo) logo.focus({ preventScroll: true });
+    });
+
+    update();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();

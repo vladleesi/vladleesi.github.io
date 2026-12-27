@@ -1,0 +1,49 @@
+name: Lighthouse profiles
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - index.html
+      - blog/**
+      - posts/**
+      - assets/**
+      - robots.txt
+      - sitemap.xml
+      - feed.xml
+      - scripts/**
+      - package*.json
+      - .github/workflows/profile.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Mobile profile
+        run: npm run profile
+      - name: Desktop profile
+        if: ${{ !cancelled() }}
+        run: npm run profile:desktop
+      - name: Save HTML and JSON reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: lighthouse-reports
+          path: reports/lighthouse/
+          retention-days: 14

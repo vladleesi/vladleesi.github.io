@@ -33,7 +33,7 @@ function environment(names, failures = new Set()) {
       }
     }
   };
-  vm.runInContext(read('assets/js/vendor/prism/prism.min.js'), context);
+  vm.runInContext(read('assets/vendor/prism/prism.min.js'), context);
   context.Prism.highlightAllUnder = () => highlighted++;
   vm.runInContext(read('assets/js/syntax.js'), context);
   return { context, blocks, loaded, warnings, get highlighted() { return highlighted; } };
@@ -75,7 +75,7 @@ test('common aliases and unknown languages work without unrelated downloads', as
 });
 
 test('a failed grammar does not block others and can be retried', async () => {
-  const failures = new Set(['assets/js/vendor/prism/prism-python.min.js']);
+  const failures = new Set(['assets/vendor/prism/prism-python.min.js']);
   const env = environment(['python', 'json'], failures);
   await env.context.ArticleSyntax.highlight();
   assert(env.context.Prism.languages.json);
