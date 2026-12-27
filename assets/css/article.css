@@ -249,6 +249,15 @@
   min-inline-size: 0;
   table-layout: fixed;
 }
+/* Names the table for screen readers; the text above it already introduces it. */
+.table-name {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .frame-table caption {
   padding-block-end: 0.7em;
   text-align: start;

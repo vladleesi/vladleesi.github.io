@@ -41,6 +41,29 @@
     const footer = document.getElementById('site-footer');
     if (menu) menu.innerHTML = menuHtml;
     if (footer) footer.innerHTML = footerHtml;
+    if (menu && phone.matches) matchOrder();
+    phone.addEventListener('change', matchOrder);
+  }
+
+  // Phones, and wide screens zoomed in, show the menu in a different order. The styles do that alone;
+  // this moves the elements to match, so the Tab key follows what is on screen.
+  const phone = window.matchMedia('(max-width: 760px)');
+  function matchOrder() {
+    const menu = document.getElementById('site-menu');
+    const back = menu.querySelector('.article-back');
+    const theme = menu.querySelector('.theme');
+    const opening = document.querySelector('.open-home');
+    const focused = document.activeElement;
+    if (phone.matches) {
+      menu.querySelector('.home').after(theme);
+      if (back) menu.append(back);
+      if (opening) opening.after(menu);
+    } else {
+      menu.append(theme);
+      if (back) menu.prepend(back);
+      if (opening) opening.before(menu);
+    }
+    if (menu.contains(focused)) focused.focus({ preventScroll: true });
   }
 
   if (document.readyState === 'loading') {

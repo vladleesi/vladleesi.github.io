@@ -67,7 +67,7 @@
 <body>
   <a class="skip" href="#main-content">Skip to content</a>
   <div class="page" id="top">
-  <nav class="menu bar" id="site-menu" aria-label="Main navigation">
+  <nav class="menu bar" id="site-menu" aria-label="Main">
     <a class="article-back" href="../blog/">All articles</a>
     <a class="home" href="/" rel="home">vladleesi</a>
     <a href="/#work">Work</a>
@@ -140,8 +140,9 @@ const view = useObservable(home.state);</code></pre>
         <h2>What the full app cost</h2>
         <p>My first comparison used a small SvelteKit prototype and the entire Compose app. The prototype had fewer screens and made fewer requests. Now I could compare two complete versions of Home.</p>
         <p>The reviewer ran five cold loads of Home per build in headless Chrome. Both production builds ran on the same local server with gzip compression. This comparison counted the files from the app's own host, including fonts and HTML. It excluded external images and API responses.</p>
-        <div class="article-table" role="region" aria-label="Home in Compose/Wasm and in React with Kotlin/JS" tabindex="0">
+        <div class="article-table" role="region" aria-labelledby="table-1" tabindex="0">
           <table>
+            <caption class="table-name" id="table-1">Home in Compose/Wasm and in React with Kotlin/JS</caption>
             <thead><tr><th scope="col">Home</th><th scope="col" class="num">Compose/Wasm</th><th scope="col" class="num">React + Kotlin/JS</th></tr></thead>
             <tbody>
               <tr><th scope="row">Downloaded application files</th><td class="num">5.69 MB</td><td class="num">525 KB</td></tr>
@@ -158,8 +159,9 @@ const view = useObservable(home.state);</code></pre>
         <p>I inlined the script and had Gradle add its SHA-256 hash to the policy. The build also reads Vite's manifest and writes <code>modulepreload</code> links for each fixed page's own code. Home can now download alongside Kotlin. Previously the router's dynamic <code>import()</code> only ran after Kotlin had loaded and executed.</p>
         <p>The biggest saving came from the covers. A 140 CSS pixel card at 2.625× density called for about 368 pixels. Given 180, 264 and 540 in <code>srcset</code>, Chrome picked 540. On narrow screens <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/webApp/src/app/components/ui/CoverCard.tsx" target="_blank" rel="noopener noreferrer"><code>CoverPicture</code></a> now offers just 180 and 264 for those cards. I accepted slightly softer covers on high-density screens.</p>
         <p>I compared <a href="https://github.com/vladleesi/braindance/commit/3ea25d0" target="_blank" rel="noopener noreferrer">all three changes together</a> with the <a href="https://github.com/vladleesi/braindance/commit/9619828" target="_blank" rel="noopener noreferrer">earlier React build</a>. These are medians of five cold loads per build and network profile in headless Chrome 157, with a 412 × 915 viewport, 2.625× pixel density and 4× CPU slowdown.</p>
-        <div class="article-table" role="region" aria-label="React Home on Slow 4G before and after the fixes" tabindex="0">
+        <div class="article-table" role="region" aria-labelledby="table-2" tabindex="0">
           <table>
+            <caption class="table-name" id="table-2">React Home on Slow 4G before and after the fixes</caption>
             <thead><tr><th scope="col">React Home, Slow 4G</th><th scope="col" class="num">Before</th><th scope="col" class="num">After</th></tr></thead>
             <tbody>
               <tr><th scope="row">First contentful paint</th><td class="num">4.60 s</td><td class="num">4.07 s</td></tr>
@@ -173,8 +175,9 @@ const view = useObservable(home.state);</code></pre>
         <h3>How much room is left for Kotlin?</h3>
         <p>I used to worry about the size of Skia, the rendering engine that shipped with the Compose web app. After the rewrite, the largest script in the initial download was my own Kotlin bundle.</p>
         <p>The <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/webApp/scripts/check-budget.mjs" target="_blank" rel="noopener noreferrer">build checks the production files</a> using gzip level 9. The limits apply to specific sets of files, so I can compare builds without the day's game covers changing the result.</p>
-        <div class="article-table" role="region" aria-label="Build size limits" tabindex="0">
+        <div class="article-table" role="region" aria-labelledby="table-3" tabindex="0">
           <table>
+            <caption class="table-name" id="table-3">Build size limits</caption>
             <thead><tr><th scope="col">What the build checks</th><th scope="col" class="num">Optimized build</th><th scope="col" class="num">Hard limit</th></tr></thead>
             <tbody>
               <tr><th scope="row">HTML, styles, entry script and its static imports</th><td class="num">481.9 KiB</td><td class="num">500 KiB</td></tr>

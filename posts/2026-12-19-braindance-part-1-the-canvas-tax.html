@@ -67,7 +67,7 @@
 <body>
   <a class="skip" href="#main-content">Skip to content</a>
   <div class="page" id="top">
-  <nav class="menu bar" id="site-menu" aria-label="Main navigation">
+  <nav class="menu bar" id="site-menu" aria-label="Main">
     <a class="article-back" href="../blog/">All articles</a>
     <a class="home" href="/" rel="home">vladleesi</a>
     <a href="/#work">Work</a>
@@ -103,8 +103,9 @@
         <p>I'd already <a href="https://github.com/vladleesi/braindance/commit/da361e2" target="_blank" rel="noopener noreferrer">fingerprinted the bundles</a> and <a href="https://github.com/vladleesi/braindance/commit/78acb79" target="_blank" rel="noopener noreferrer">Compose resources</a> so returning visitors could reuse unchanged files. For a first visit, <a href="https://github.com/vladleesi/braindance/commit/0aebd6f" target="_blank" rel="noopener noreferrer">subsetting the fonts</a> cut about 175 KB. I also tried <a href="https://github.com/vladleesi/braindance/commit/0c56566" target="_blank" rel="noopener noreferrer">serving precompressed Wasm and preloading it</a>. I <a href="https://github.com/vladleesi/braindance/commit/7764624" target="_blank" rel="noopener noreferrer">reverted both changes</a> the same day when Safari started hanging on the loading screen.</p>
         <p>Skia was the one big file I couldn't do much about. That's why I waited for Compose Multiplatform 1.13 before deciding on a rewrite. JetBrains <a href="https://kotlinlang.org/docs/multiplatform/whats-new-compose-113.html" target="_blank" rel="noopener noreferrer">had cut <code>skiko.wasm</code> from 8.6 MB to 7.4 MB</a>. I wanted to see how much of that 1.2 MB I'd save over the wire.</p>
         <p>For Braindance 0.38.0, I <a href="https://github.com/vladleesi/braindance/commit/2020be8" target="_blank" rel="noopener noreferrer">upgraded Compose Multiplatform from 1.12.2 to 1.13.0</a>. I compressed the two Wasm files and the JavaScript loader with <code>brotli -q 11</code>, the same settings I'd used for Braindance 0.26.0.</p>
-        <div class="article-table" role="region" aria-label="Compressed download sizes with Compose Multiplatform 1.12.2 and 1.13.0" tabindex="0">
+        <div class="article-table" role="region" aria-labelledby="table-1" tabindex="0">
           <table>
+            <caption class="table-name" id="table-1">Compressed download sizes with Compose Multiplatform 1.12.2 and 1.13.0</caption>
             <thead><tr><th scope="col">Compressed file</th><th scope="col" class="num">0.26.0 (CMP 1.12.2)</th><th scope="col" class="num">0.38.0 (CMP 1.13.0)</th></tr></thead>
             <tbody>
               <tr><th scope="row">Skia</th><td class="num">2.62 MB</td><td class="num">2.40 MB</td></tr>
@@ -145,8 +146,9 @@
         <h2>Four builds of the same game page</h2>
         <p>Someone sends you a link to a particular edition of a game. How long before you can expand its description?</p>
         <p>I used the full Compose app as the baseline and built the game page in SvelteKit. Its static build worked with the existing preview worker. Then I kept the Svelte UI fixed and put my Kotlin code back in, a piece at a time.</p>
-        <div class="article-table" role="region" aria-label="The four builds of the game page" tabindex="0">
+        <div class="article-table" role="region" aria-labelledby="table-2" tabindex="0">
           <table>
+            <caption class="table-name" id="table-2">The four builds of the game page</caption>
             <thead><tr><th scope="col">Build</th><th scope="col">UI</th><th scope="col">Client logic</th></tr></thead>
             <tbody>
               <tr><th scope="row">A</th><td>Existing Compose/Wasm app</td><td>Kotlin and Ktor</td></tr>
@@ -159,8 +161,9 @@
         <p>All four production builds used the same synthetic game, cover, fonts and local API fixture. The React prototype came later.</p>
         <p>I ran them in ten randomized rounds in headless Chromium 159 on an M1 Pro, with a 4× CPU slowdown, 100 ms round-trip latency, 10 Mbit/s download and a separate 100 ms API delay.</p>
         <p>I took two timestamps from the start of navigation. For the first, Playwright waited for the correct edition heading and the <strong>Read more</strong> button, then for two animation frames. For the second, it clicked the button and waited for <strong>Show less</strong> and another two frames. All 40 cold loads and 40 reloads completed.</p>
-        <div class="article-table" role="region" aria-label="Median times for the four builds" tabindex="0">
+        <div class="article-table" role="region" aria-labelledby="table-3" tabindex="0">
           <table>
+            <caption class="table-name" id="table-3">Median times for the four builds</caption>
             <thead><tr><th scope="col">Median time</th><th scope="col" class="num"><span class="table-build">Build A</span> <span class="table-build-name">Compose</span></th><th scope="col" class="num"><span class="table-build">Build B</span> <span class="table-build-name">TypeScript</span></th><th scope="col" class="num"><span class="table-build">Build C</span> <span class="table-build-name">Kotlin rules</span></th><th scope="col" class="num"><span class="table-build">Build D</span> <span class="table-build-name">Kotlin + Ktor</span></th></tr></thead>
             <tbody>
               <tr><th scope="row">First visit, ready</th><td class="num">7.75 s</td><td class="num">1.04 s</td><td class="num">1.04 s</td><td class="num">1.07 s</td></tr>
@@ -184,8 +187,9 @@ orital echoesb</code></pre>
         <p>Both requests succeeded and returned no matches. With 40 ms between keystrokes, all three follow-up runs passed. All 30 original SvelteKit searches passed. I'd want to reproduce this with real keyboards before saying how often a player might see it.</p>
         <h2>How much does Kotlin cost?</h2>
         <p>Builds B, C and D rendered the same Svelte UI, so I could isolate the cost of sharing Kotlin. I measured the emitted JavaScript and CSS with Brotli quality 4, the setting I used on the local server.</p>
-        <div class="article-table" role="region" aria-label="Compressed code and cold start by SvelteKit build" tabindex="0">
+        <div class="article-table" role="region" aria-labelledby="table-4" tabindex="0">
           <table>
+            <caption class="table-name" id="table-4">Compressed code and cold start by SvelteKit build</caption>
             <thead><tr><th scope="col">SvelteKit build</th><th scope="col" class="num">Compressed code</th><th scope="col" class="num">Median cold start</th></tr></thead>
             <tbody>
               <tr><th scope="row"><span class="table-build">Build B</span> <span class="table-build-name">TypeScript and <code>fetch</code></span></th><td class="num">45 KB</td><td class="num">1,038 ms</td></tr>

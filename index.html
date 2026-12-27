@@ -51,7 +51,7 @@
 <body>
   <a class="skip" href="#main-content">Skip to content</a>
   <div class="page page-home" id="top">
-  <nav class="menu bar" id="site-menu" aria-label="Main navigation">
+  <nav class="menu bar" id="site-menu" aria-label="Main">
     <a class="home" href="#top" rel="home">vladleesi</a>
     <a href="#work">Work</a>
     <a href="#projects">Projects</a>
@@ -140,10 +140,10 @@
       <div class="sdui-server near">
         <h3>What the server sends</h3>
         <ol class="sdui-list" id="sdui-list">
-          <li data-block="banner"><label><input type="checkbox" id="sdui-show-banner" checked disabled> Banner</label><span class="mv" hidden><button class="button-small" type="button" data-move="-1" aria-label="Move Banner up">Up</button><button class="button-small" type="button" data-move="1" aria-label="Move Banner down">Down</button></span></li>
-          <li data-block="products"><label><input type="checkbox" id="sdui-show-products" checked disabled> Products</label><span class="mv" hidden><button class="button-small" type="button" data-move="-1" aria-label="Move Products up">Up</button><button class="button-small" type="button" data-move="1" aria-label="Move Products down">Down</button></span></li>
-          <li data-block="loyalty"><label><input type="checkbox" id="sdui-show-loyalty" checked disabled> Loyalty card</label><span class="mv" hidden><button class="button-small" type="button" data-move="-1" aria-label="Move Loyalty card up">Up</button><button class="button-small" type="button" data-move="1" aria-label="Move Loyalty card down">Down</button></span></li>
-          <li data-block="articles"><label><input type="checkbox" id="sdui-show-articles" checked disabled> Articles</label><span class="mv" hidden><button class="button-small" type="button" data-move="-1" aria-label="Move Articles up">Up</button><button class="button-small" type="button" data-move="1" aria-label="Move Articles down">Down</button></span></li>
+          <li data-block="banner"><div class="sdui-row"><label><input type="checkbox" id="sdui-show-banner" checked disabled> Banner</label><span class="mv" hidden><button class="button-small" type="button" data-move="-1" aria-label="Move Banner up">Up</button><button class="button-small" type="button" data-move="1" aria-label="Move Banner down">Down</button></span></div></li>
+          <li data-block="products"><div class="sdui-row"><label><input type="checkbox" id="sdui-show-products" checked disabled> Products</label><span class="mv" hidden><button class="button-small" type="button" data-move="-1" aria-label="Move Products up">Up</button><button class="button-small" type="button" data-move="1" aria-label="Move Products down">Down</button></span></div></li>
+          <li data-block="loyalty"><div class="sdui-row"><label><input type="checkbox" id="sdui-show-loyalty" checked disabled> Loyalty card</label><span class="mv" hidden><button class="button-small" type="button" data-move="-1" aria-label="Move Loyalty card up">Up</button><button class="button-small" type="button" data-move="1" aria-label="Move Loyalty card down">Down</button></span></div></li>
+          <li data-block="articles"><div class="sdui-row"><label><input type="checkbox" id="sdui-show-articles" checked disabled> Articles</label><span class="mv" hidden><button class="button-small" type="button" data-move="-1" aria-label="Move Articles up">Up</button><button class="button-small" type="button" data-move="1" aria-label="Move Articles down">Down</button></span></div></li>
         </ol>
         <pre id="sdui-json" role="region" tabindex="0" aria-label="Sample server response">{ "screen": "home",
   "blocks": ["banner", "products",

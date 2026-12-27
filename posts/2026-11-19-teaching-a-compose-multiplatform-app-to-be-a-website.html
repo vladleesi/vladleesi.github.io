@@ -67,7 +67,7 @@
 <body>
   <a class="skip" href="#main-content">Skip to content</a>
   <div class="page" id="top">
-  <nav class="menu bar" id="site-menu" aria-label="Main navigation">
+  <nav class="menu bar" id="site-menu" aria-label="Main">
     <a class="article-back" href="../blog/">All articles</a>
     <a class="home" href="/" rel="home">vladleesi</a>
     <a href="/#work">Work</a>
@@ -250,8 +250,9 @@ CompositionLocalProvider(
 
         <p>Most of Poppins' 1,059 glyphs per weight are Devanagari, which the app never shows. In <a href="https://github.com/vladleesi/braindance/releases/tag/app-v0.27.0" target="_blank" rel="noopener noreferrer">0.27.0</a> I used <code>pyftsubset</code> to keep only English and Spanish (Basic Latin, Latin-1 Supplement, common punctuation, €, ™), with every layout feature intact. HarfBuzz shaped sample text identically in the old and new fonts.</p>
 
-        <div class="article-table" role="region" aria-label="Font size and startup time before and after the subset" tabindex="0">
+        <div class="article-table" role="region" aria-labelledby="table-1" tabindex="0">
           <table>
+            <caption class="table-name" id="table-1">Font size and startup time before and after the subset</caption>
             <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
             <tbody>
               <tr><th scope="row">Font files</th><td>469,992 bytes (~212 KB compressed)</td><td>57,812 bytes (~37 KB compressed)</td></tr>
@@ -288,8 +289,9 @@ internal actual fun Throwable.isEngineFetchFailure(): Boolean = this is Error &a
 
         <p>Here's what a first visit downloads, rebuilt from Git and compressed with <code>brotli -q 11</code>:</p>
 
-        <div class="article-table" role="region" aria-label="First-visit download sizes by build" tabindex="0">
+        <div class="article-table" role="region" aria-labelledby="table-2" tabindex="0">
           <table>
+            <caption class="table-name" id="table-2">First-visit download sizes by build</caption>
             <thead><tr><th scope="col">Build</th><th scope="col">Skia module</th><th scope="col">App module</th><th scope="col">JS loader</th><th scope="col">Total</th></tr></thead>
             <tbody>
               <tr><th scope="row">First web build</th><td>8.64 MB → 2.62 MB</td><td>4.45 MB → 1.10 MB</td><td>0.54 MB → 83 KB</td><td>3.80 MB</td></tr>
@@ -357,8 +359,9 @@ private fun runUntil(frameDeadline: Double) {
 
         <p>It relies on <code>PlatformPrefetchScheduler</code>, which is marked <code>@InternalComposeUiApi</code>. I chose that over composing rows inside input events. The project docs say to recheck it on every Compose upgrade and delete it once Compose does this itself.</p>
 
-        <div class="article-table" role="region" aria-label="Scrolling measurements" tabindex="0">
+        <div class="article-table" role="region" aria-labelledby="table-3" tabindex="0">
           <table>
+            <caption class="table-name" id="table-3">Scrolling measurements</caption>
             <thead><tr><th scope="col">Scrolling check</th><th scope="col">Result</th></tr></thead>
             <tbody>
               <tr><th scope="row">Chrome, time in wheel handlers over 40 wheel events</th><td>78–104 ms before, 40–57 ms after</td></tr>
