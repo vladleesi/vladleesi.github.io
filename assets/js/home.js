@@ -116,3 +116,34 @@
 
   start();
 })();
+
+// Underline the menu item for the section being read. Without this the menu still sticks and its links still work.
+(function () {
+  'use strict';
+
+  const links = Array.from(document.querySelectorAll('.bar a[href^="#"]'));
+  // Contact has no menu item: it is listed so that Career stops being current there.
+  const sections = ['work', 'projects', 'posts', 'career', 'contact'].map(function (id) {
+    return document.getElementById(id);
+  }).filter(Boolean);
+  if (!links.length || !sections.length) return;
+
+  let queued = false;
+  function update() {
+    queued = false;
+    const line = window.innerHeight * 0.4;
+    const current = sections.findLast(function (section) { return section.getBoundingClientRect().top <= line; });
+    links.forEach(function (link) {
+      if (current && link.getAttribute('href') === '#' + current.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+})();

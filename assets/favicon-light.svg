@@ -1,3 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <text x="32" y="46" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-3" fill="#193fbd">VK</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#193fbd"/><path d="M7.5 10.5L13.5 16L7.5 21.5M16.5 22H24.5" fill="none" stroke="#f6f7fb" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg>

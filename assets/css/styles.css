@@ -264,10 +264,81 @@ main:focus {
 .menu .home {
   font-weight: 650;
 }
+
+/* Theme switch: the last word of the menu, naming the theme it switches to. It needs theme.js, which sets
+   data-theme before the first paint; the negative margin keeps the 44px target from making the menu taller. */
+.theme {
+  margin: -0.65rem 0;
+  padding: 0.65rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.theme:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+}
+:root:not([data-theme]) .theme,
+:root[data-theme="light"] .to-light,
+:root[data-theme="dark"] .to-dark {
+  display: none;
+}
+
+/* Above 760px the menu sticks for the whole page. Its top is negative, so the tall resting padding
+   scrolls away and a compact bar stays. */
+.page-home {
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 761px) {
+  html {
+    scroll-padding-block-start: 4.5rem;
+  }
+  /* The blue band meets the bar, with no strip of paper between them. */
+  .page-home .band {
+    scroll-margin-block-start: -1.7rem;
+  }
+  .bar {
+    position: sticky;
+    z-index: 4;
+    inset-block-start: calc(0.7rem - var(--side) - 0.5em);
+    padding: calc(var(--side) + 0.5em) var(--side) 0.7rem;
+    background: var(--paper);
+  }
+  .bar .article-back {
+    margin-inline-end: auto;
+  }
+}
 @media (max-width: 760px) {
-  .menu {
+  .bar {
+    --rest: var(--side);
+    position: relative;
     justify-content: space-between;
     gap: 0.5rem 0.9rem;
+    margin-inline: var(--side);
+    padding-block-start: var(--rest);
+  }
+  .menu .home {
+    flex-basis: 100%;
+  }
+  .menu .theme {
+    position: absolute;
+    inset-block-start: calc(var(--rest) + 0.35rem);
+    inset-inline-end: 0;
+  }
+  .bar .article-back {
+    order: 1;
+    flex-basis: 100%;
+    margin-block-start: 0.85rem;
+  }
+  .page-home > .bar {
+    --rest: 1.85rem;
+    order: 1;
+  }
+  .page-home > main {
+    order: 2;
   }
   .menu a {
     padding-block: 0.35rem;
@@ -278,18 +349,13 @@ main:focus {
 .open {
   display: grid;
   gap: clamp(0.85rem, 1.65vw, 2rem);
-  padding: var(--side) var(--side) 0;
+  padding: 0 var(--side);
   align-items: center;
   grid-template-columns: 3fr 2fr 3fr;
-  grid-template-areas: "title title menu" "context context action";
+  grid-template-areas: "title title title" "context context action";
 }
 .open > * {
   min-inline-size: 0;
-}
-.open .menu {
-  grid-area: menu;
-  align-self: start;
-  padding-block-start: 0.5em;
 }
 .open h1 {
   grid-area: title;
@@ -307,7 +373,7 @@ main:focus {
   justify-self: end;
 }
 .open-home {
-  grid-template-areas: "title title menu" "context context action" "work work work";
+  grid-template-areas: "title title title" "context context action" "work work work";
 }
 .open .work {
   grid-area: work;
@@ -316,32 +382,25 @@ main:focus {
 }
 @media (max-width: 760px) {
   .open {
+    padding-block-start: clamp(0.85rem, 1.65vw, 2rem);
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "menu" "title" "context" "action";
+    grid-template-areas: "title" "context" "action";
   }
   .open .action {
     justify-self: start;
-  }
-  .open .menu {
-    padding-block-start: 0;
-  }
-  .open .home {
-    flex-basis: 100%;
   }
   .open:not(.open-home) h1 {
     margin-block-start: 0.9rem;
   }
   .open-home {
-    grid-template-areas: "title" "context" "work" "action" "menu";
+    padding-block-start: var(--side);
+    grid-template-areas: "title" "context" "work" "action";
   }
   .open-home h1 {
     font-size: clamp(1.65rem, 11.2vw, 15rem);
   }
   .open-home .action {
     justify-self: end;
-  }
-  .open-home .menu {
-    padding-block-start: 1rem;
   }
 }
 
@@ -1130,6 +1189,14 @@ main:focus {
 }
 
 @media print {
+  .theme,
+  .top-zone {
+    display: none;
+  }
+}
+
+/* Wider screens keep the menu in view instead. */
+@media (min-width: 761px) {
   .top-zone {
     display: none;
   }
@@ -1169,13 +1236,24 @@ main:focus {
   }
 
   .menu a,
-  .links a,
-  .article-back {
+  .menu .theme,
+  .links a {
     display: inline-flex;
     align-items: center;
     min-inline-size: 44px;
     min-block-size: 44px;
+    margin-block: 0;
     padding-block: 0;
+  }
+
+  :root:not([data-theme]) .menu .theme {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .menu .theme {
+      inset-block-start: var(--rest);
+    }
   }
 
   .index-row a {

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <link rel="preload" href="../assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../assets/js/theme.js"></script>
   <title>Teaching a Compose App to Be a Website | Vladislav Kochetov</title>
@@ -66,17 +67,16 @@
 <body>
   <a class="skip" href="#main-content">Skip to content</a>
   <div class="page" id="top">
-  <header class="g top">
-    <nav class="menu" id="site-menu" aria-label="Main navigation">
-      <a class="home" href="/" rel="home">vladleesi</a>
-      <a href="/#work">Work</a>
-      <a href="/#projects">Projects</a>
-      <a href="/blog/" aria-current="page">Writing</a>
-      <a href="/#career">Career</a>
-      <a href="/assets/resume/Vladislav_Kochetov_Android_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-    </nav>
+  <nav class="menu bar" id="site-menu" aria-label="Main navigation">
     <a class="article-back" href="../blog/">All articles</a>
-  </header>
+    <a class="home" href="/" rel="home">vladleesi</a>
+    <a href="/#work">Work</a>
+    <a href="/#projects">Projects</a>
+    <a href="/blog/" aria-current="page">Writing</a>
+    <a href="/#career">Career</a>
+    <a href="/assets/resume/Vladislav_Kochetov_Android_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    <button class="theme" type="button"><span class="to-dark">Dark theme</span><span class="to-light">Light theme</span></button>
+  </nav>
 
   <main id="main-content" tabindex="-1">
     <article>
@@ -546,8 +546,8 @@ val autoscrollPress =
   <script src="../assets/js/site.config.js" defer></script>
   <script src="../assets/js/layout.js" defer></script>
   <script src="../assets/js/script.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/prism.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-kotlin.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/prism.min.js" integrity="sha384-xAgN7OCsK5s0d3G18tqRYrxy8hWsPA14E26TMh7Mi9ZM09vaz4EA0DBTl+80F5yC" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-kotlin.min.js" integrity="sha384-zz49ukKZF8e3sr9aiW45Ju61sb9hptYyPOufuu9eutOrjwnOK3D1CGRU+eb12fGy" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="../assets/js/article.js" defer></script>
 </body>
 </html>

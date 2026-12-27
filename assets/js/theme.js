@@ -45,10 +45,22 @@
     return { icon, light: iconUrl(definition.light), dark: iconUrl(definition.dark) };
   });
 
-  // The site follows the system setting, including while a page is open.
+  // The site follows the system setting until the switch in the menu overrides it.
+  const storageKey = 'portfolio-theme';
+  let choice = null;
+  function systemTheme() { return systemDark.matches ? 'dark' : 'light'; }
+  function readChoice() {
+    try { choice = localStorage.getItem(storageKey); } catch (_) { /* the choice lasts for this page only */ }
+  }
   function applyTheme() {
-    const theme = systemDark.matches ? 'dark' : 'light';
+    const theme = choice === 'dark' || choice === 'light' ? choice : systemTheme();
     root.setAttribute('data-theme', theme);
+    // Colours the blank page while the styles load.
+    const scheme = document.querySelector('meta[name="color-scheme"]');
+    if (scheme) scheme.content = theme;
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+      meta.content = theme === 'dark' ? '#0d1226' : '#f6f7fb';
+    });
     icons.forEach(function (entry) {
       if (entry.icon.href === entry[theme]) return;
       // Reinsert changed links so browsers reconsider their cached favicon.
@@ -57,6 +69,26 @@
       document.head.appendChild(entry.icon);
     });
   }
-  applyTheme();
+  function refresh() {
+    readChoice();
+    applyTheme();
+  }
+  refresh();
   systemDark.addEventListener('change', applyTheme);
+  document.addEventListener('DOMContentLoaded', applyTheme); // The theme-color tags come after this script.
+  // Another tab, or a page brought back by the Back button, picks up a choice made elsewhere.
+  window.addEventListener('storage', function (event) { if (event.key === storageKey || event.key === null) refresh(); });
+  window.addEventListener('pageshow', function (event) { if (event.persisted) refresh(); });
+
+  document.addEventListener('click', function (event) {
+    if (!event.target.closest('.theme')) return;
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    // Choosing the theme the system already uses hands control back to the system.
+    choice = next === systemTheme() ? null : next;
+    try {
+      if (choice) localStorage.setItem(storageKey, choice);
+      else localStorage.removeItem(storageKey);
+    } catch (_) { /* the choice lasts for this page only */ }
+    applyTheme();
+  });
 })();

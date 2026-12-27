@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <link rel="preload" href="../assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../assets/js/theme.js"></script>
   <title>Kotlin &amp; Compose Multiplatform | Vladislav Kochetov</title>
@@ -66,17 +67,16 @@
 <body>
   <a class="skip" href="#main-content">Skip to content</a>
   <div class="page" id="top">
-  <header class="g top">
-    <nav class="menu" id="site-menu" aria-label="Main navigation">
-      <a class="home" href="/" rel="home">vladleesi</a>
-      <a href="/#work">Work</a>
-      <a href="/#projects">Projects</a>
-      <a href="/blog/" aria-current="page">Writing</a>
-      <a href="/#career">Career</a>
-      <a href="/assets/resume/Vladislav_Kochetov_Android_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-    </nav>
+  <nav class="menu bar" id="site-menu" aria-label="Main navigation">
     <a class="article-back" href="../blog/">All articles</a>
-  </header>
+    <a class="home" href="/" rel="home">vladleesi</a>
+    <a href="/#work">Work</a>
+    <a href="/#projects">Projects</a>
+    <a href="/blog/" aria-current="page">Writing</a>
+    <a href="/#career">Career</a>
+    <a href="/assets/resume/Vladislav_Kochetov_Android_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    <button class="theme" type="button"><span class="to-dark">Dark theme</span><span class="to-light">Light theme</span></button>
+  </nav>
 
   <main id="main-content" tabindex="-1">
     <article>
@@ -97,7 +97,7 @@
         <p>So, let's get started!</p>
         <p>To begin, let's create a multiplatform project in Android Studio by selecting "New Project" and then choosing the "Kotlin Multiplatform App" template.</p>
         <figure>
-          <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/wnn34qwg4p77gjuy6gam.png" alt="Creation of new multiplatform project" loading="lazy">
+          <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/wnn34qwg4p77gjuy6gam.png" alt="Creation of new multiplatform project" width="1290" height="538" loading="lazy">
         </figure>
         <p>After creating the multiplatform project in Android Studio, the next step is to add all the necessary dependencies and plugins.</p>
         <figure class="code">
@@ -286,16 +286,16 @@ struct ContentView_Previews: PreviewProvider {
         <p>Before running the app, we must build the iOS module using the following command: <code>./gradlew :shared:compileKotlinIosArm64</code>.</p>
         <p>In Android Studio, select the target platform, and then click on the "Run" button to launch the application on the chosen platform.</p>
         <figure>
-          <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/wy2c9iv7xbl1vms6qo3z.jpg" alt="Choosing target platform for launch" loading="lazy">
+          <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/wy2c9iv7xbl1vms6qo3z.jpg" alt="Choosing target platform for launch" width="400" height="266" loading="lazy">
         </figure>
         <p>Well done!</p>
         <div class="article-body-table">
           <figure>
-            <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/tvgbm18ch9x2vmypi0z2.gif" alt="Android (Dark theme)" loading="lazy">
+            <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/tvgbm18ch9x2vmypi0z2.gif" alt="Android (Dark theme)" width="295" height="640" loading="lazy">
             <figcaption>Android (Dark theme)</figcaption>
           </figure>
           <figure>
-            <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/htgbvoh1d4402og8ims6.gif" alt="iOS (Light theme)" loading="lazy">
+            <img src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/htgbvoh1d4402og8ims6.gif" alt="iOS (Light theme)" width="300" height="649" loading="lazy">
             <figcaption>iOS (Light theme)</figcaption>
           </figure>
         </div>
@@ -335,10 +335,10 @@ struct ContentView_Previews: PreviewProvider {
   <script src="../assets/js/site.config.js" defer></script>
   <script src="../assets/js/layout.js" defer></script>
   <script src="../assets/js/script.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/prism.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-kotlin.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-groovy.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-swift.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/prism.min.js" integrity="sha384-xAgN7OCsK5s0d3G18tqRYrxy8hWsPA14E26TMh7Mi9ZM09vaz4EA0DBTl+80F5yC" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-kotlin.min.js" integrity="sha384-zz49ukKZF8e3sr9aiW45Ju61sb9hptYyPOufuu9eutOrjwnOK3D1CGRU+eb12fGy" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-groovy.min.js" integrity="sha384-uqA81jlsX/AkEjTZ0+2gG8zUVcGhamqkuxyvks22QPFDrwxz1n/ZtEkwsOPhodXS" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-swift.min.js" integrity="sha384-4RYbFVFN0J24/jfNL9Olk5/pS71bzqjKebX+ZvzzMQ+uDl2T4k/DOuGY6Znxqj8N" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="../assets/js/article.js" defer></script>
 </body>
 </html>
