@@ -245,8 +245,10 @@
 .article-table thead .table-build-name {
   white-space: nowrap;
 }
+/* The frames are small screen captures: shown at their own size, never enlarged. */
 .frame-table table {
   min-inline-size: 0;
+  max-inline-size: 64rem;
   table-layout: fixed;
 }
 /* Names the table for screen readers; the text above it already introduces it. */
@@ -263,9 +265,6 @@
   text-align: start;
   color: var(--soft);
   font-size: 0.9em;
-}
-.frame-table img {
-  inline-size: 100%;
 }
 .frame-time {
   display: block;

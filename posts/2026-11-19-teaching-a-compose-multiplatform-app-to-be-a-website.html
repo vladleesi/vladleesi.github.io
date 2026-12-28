@@ -87,7 +87,7 @@
       </header>
 
       <div class="g near">
-        <img class="article-cover" src="../assets/img/teaching-compose-web/cover-1200.webp" srcset="../assets/img/teaching-compose-web/cover-720.webp 720w, ../assets/img/teaching-compose-web/cover-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 78vw" alt="" width="1200" height="630" fetchpriority="high">
+        <img class="article-cover" src="../assets/img/teaching-compose-web/cover-1200.webp" srcset="../assets/img/teaching-compose-web/cover-720.webp 720w, ../assets/img/teaching-compose-web/cover-1200.webp 1200w, ../assets/img/teaching-compose-web/cover-1800.webp 1800w, ../assets/img/teaching-compose-web/cover-2400.webp 2400w, ../assets/img/teaching-compose-web/cover-3200.webp 3200w" sizes="(max-width: 760px) 92vw, 78vw" alt="" width="1200" height="630" fetchpriority="high">
       </div>
 
       <div class="g near">
@@ -241,7 +241,7 @@ CompositionLocalProvider(
         <p>If a resource fails to load, the gate opens anyway.</p>
 
         <figure>
-          <a class="image-link" href="../assets/img/teaching-compose-web/startup-58a2c53-first-screen-full.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: The first screen of 0.26.0, complete on its first visible frame"><img src="../assets/img/teaching-compose-web/startup-58a2c53-first-screen.jpg" alt="The first screen of 0.26.0, complete on its first visible frame" width="1512" height="687" loading="lazy" decoding="async"></a>
+          <a class="image-link" href="../assets/img/teaching-compose-web/startup-58a2c53-first-screen-full.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: The first screen of 0.26.0, complete on its first visible frame"><img src="../assets/img/teaching-compose-web/startup-58a2c53-first-screen-1512.webp" srcset="../assets/img/teaching-compose-web/startup-58a2c53-first-screen-1512.webp 1512w, ../assets/img/teaching-compose-web/startup-58a2c53-first-screen-3024.webp 3024w" sizes="(max-width: 760px) 92vw, min(78vw, 1512px)" alt="The first screen of 0.26.0, complete on its first visible frame" width="1512" height="687" loading="lazy" decoding="async"></a>
         </figure>
 
         <p><strong>Is it faster?</strong> Honestly, I can't say. A first comparison (259 ms before, 214 ms after) didn't reproduce. Every probe that can see the old build's text also slows the new one, and reading the canvas each frame roughly doubled the new build's time to first screen. With only a mutation observer watching, the new build removes its loading screen at a median of about 283 ms in Chrome 157 and 320 ms in Firefox 160. What I'm sure of is in the screenshots: no more frames with missing labels or the wrong font.</p>
@@ -477,7 +477,7 @@ val autoscrollPress =
         <p>Compose Multiplatform gave Braindance a web app with the same screens and logic as the phone apps. Much of the rest has been building, one commit at a time, what a regular website gets for free. Some gaps won't close from inside the app, and some I still have to go and find.</p>
 
         <figure>
-          <a href="https://braindancegg.com/?utm_source=vladleesi&amp;utm_medium=referral&amp;utm_campaign=article_compose_website&amp;utm_content=footer" aria-label="Braindance website" target="_blank" rel="noopener noreferrer"><img src="../assets/img/braindance-lockup.png" alt="Braindance logo" width="1440" height="400" loading="lazy" decoding="async"></a>
+          <a href="https://braindancegg.com/?utm_source=vladleesi&amp;utm_medium=referral&amp;utm_campaign=article_compose_website&amp;utm_content=footer" aria-label="Braindance website" target="_blank" rel="noopener noreferrer"><img src="../assets/img/braindance-lockup.svg" alt="Braindance logo" width="1440" height="400" loading="lazy" decoding="async"></a>
         </figure>
 
         <p>Braindance helps you find what to play next: popular and upcoming games, games like the ones you already love, and free game giveaways.</p>

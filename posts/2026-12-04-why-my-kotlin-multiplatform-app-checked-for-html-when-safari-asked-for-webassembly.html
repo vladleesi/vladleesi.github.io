@@ -87,7 +87,7 @@
       </header>
 
       <div class="g near">
-        <img class="article-cover" src="../assets/img/safari-wasm-compression/cover-1200.webp" srcset="../assets/img/safari-wasm-compression/cover-720.webp 720w, ../assets/img/safari-wasm-compression/cover-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 78vw" alt="" width="1200" height="630" fetchpriority="high">
+        <img class="article-cover" src="../assets/img/safari-wasm-compression/cover-1200.webp" srcset="../assets/img/safari-wasm-compression/cover-720.webp 720w, ../assets/img/safari-wasm-compression/cover-1200.webp 1200w, ../assets/img/safari-wasm-compression/cover-1800.webp 1800w, ../assets/img/safari-wasm-compression/cover-2400.webp 2400w, ../assets/img/safari-wasm-compression/cover-3200.webp 3200w" sizes="(max-width: 760px) 92vw, 78vw" alt="" width="1200" height="630" fetchpriority="high">
       </div>
 
       <div class="g near">
@@ -98,7 +98,7 @@
         <p>On the web, the Compose UI runs through Kotlin/Wasm. Take a module from the production build and call it <code>game.wasm</code>. Its real filename contains a hash, so a browser that has already downloaded that version can reuse it. I was interested in the first visit, when the browser still needs the whole file.</p>
         <p>My webpack plugin ran Brotli at its highest quality setting during the build and wrote <code>game.wasm.br</code> beside the original. That copy was about a fifth smaller than the one the host compressed on demand. Safari could still ask for the ordinary <code>.wasm</code> URL. A Cloudflare Pages worker would fetch the smaller file and tell the browser how to decode it.</p>
         <figure>
-          <img src="../assets/img/safari-wasm-compression/safari-wasm-delivery.webp" alt="Before: Safari requests a .wasm file, a Pages worker looks up a prebuilt .wasm.br in the asset store. After: Safari requests a .wasm file and the static host serves it directly." width="1730" height="909" loading="lazy" decoding="async">
+          <img src="../assets/img/safari-wasm-compression/safari-wasm-delivery.webp" srcset="../assets/img/safari-wasm-compression/safari-wasm-delivery.webp 1730w, ../assets/img/safari-wasm-compression/safari-wasm-delivery-3460.webp 3460w" sizes="(max-width: 760px) 92vw, min(78vw, 1730px)" alt="Before: Safari requests a .wasm file, a Pages worker looks up a prebuilt .wasm.br in the asset store. After: Safari requests a .wasm file and the static host serves it directly." width="1730" height="909" loading="lazy" decoding="async">
           <figcaption>Both versions start with the same browser request. The change is who picks the bytes that come back. Diagram created with AI assistance.</figcaption>
         </figure>
         <h2>The successful response the worker had to turn down</h2>
