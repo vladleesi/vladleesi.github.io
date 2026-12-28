@@ -52,6 +52,7 @@
     "headline": "The Canvas Tax",
     "description": "Why I moved the Braindance web app from Compose Multiplatform to React, with measurements of download size, startup time, and the cost of sharing Kotlin.",
     "datePublished": "2026-12-19",
+    "dateModified": "2026-12-28",
     "author": {
       "@type": "Person",
       "@id": "https://vladleesi.dev/#person",
@@ -92,17 +93,41 @@
 
       <div class="g near">
         <div class="article-body">
-        <p>When I wrote about <a href="2026-11-19-teaching-a-compose-multiplatform-app-to-be-a-website.html">teaching a Compose Multiplatform app to be a website</a>, two things still bothered me.</p>
-        <p>Opening a game meant downloading several megabytes of code. And after all the work I'd done to make middle-click open a new tab, I still couldn't right-click a game and copy its address.</p>
-        <p>In <a href="https://github.com/vladleesi/braindance/releases/tag/app-v0.39.0" target="_blank" rel="noopener noreferrer">Braindance 0.39.0</a>, I switched the <a href="https://braindancegg.com/?utm_source=vladleesi&amp;utm_medium=referral&amp;utm_campaign=article_canvas_tax&amp;utm_content=body" target="_blank" rel="noopener noreferrer">web app</a> to React and TypeScript. Android and iOS still share their UI through Compose Multiplatform. All three use the same Kotlin view models, repositories and networking code.</p>
-        <p>I'm an Android developer building <a href="https://braindancegg.com/?utm_source=vladleesi&amp;utm_medium=referral&amp;utm_campaign=article_canvas_tax&amp;utm_content=body" target="_blank" rel="noopener noreferrer">Braindance</a>, a game discovery app, on my own. I picked Kotlin Multiplatform because I wanted to change how search works in one place, run the same tests on all three platforms and get on with the next feature.</p>
-        <p>Android and iOS already shared their screens. I brought those screens to the browser in <a href="https://github.com/vladleesi/braindance/commit/a117aba" target="_blank" rel="noopener noreferrer">one commit</a>. The new web module and the browser code in <code>shared</code> came to 91 lines in all (50 of Kotlin, 22 of Gradle configuration and 19 of HTML).</p>
-        <p>As the browser code grew, I started wondering how much work sharing the UI still saved me. If I wrote a separate web UI, how much of the rest could I keep?</p>
-        <h2>Waiting for 1.13</h2>
-        <p>On a first visit, the browser downloaded two WebAssembly modules. One contained the application compiled from Kotlin. The other contained Skia, the rendering engine Compose uses to draw the UI. In Braindance 0.26.0, Skia alone accounted for almost two-thirds of my compressed bundle.</p>
-        <p>I'd already <a href="https://github.com/vladleesi/braindance/commit/da361e2" target="_blank" rel="noopener noreferrer">fingerprinted the bundles</a> and <a href="https://github.com/vladleesi/braindance/commit/78acb79" target="_blank" rel="noopener noreferrer">Compose resources</a> so returning visitors could reuse unchanged files. For a first visit, <a href="https://github.com/vladleesi/braindance/commit/0aebd6f" target="_blank" rel="noopener noreferrer">subsetting the fonts</a> cut about 175 KB. I also tried <a href="https://github.com/vladleesi/braindance/commit/0c56566" target="_blank" rel="noopener noreferrer">serving precompressed Wasm and preloading it</a>. I <a href="https://github.com/vladleesi/braindance/commit/7764624" target="_blank" rel="noopener noreferrer">reverted both changes</a> the same day when Safari started hanging on the loading screen.</p>
-        <p>Skia was the one big file I couldn't do much about. That's why I waited for Compose Multiplatform 1.13 before deciding on a rewrite. JetBrains <a href="https://kotlinlang.org/docs/multiplatform/whats-new-compose-113.html" target="_blank" rel="noopener noreferrer">had cut <code>skiko.wasm</code> from 8.6 MB to 7.4 MB</a>. I wanted to see how much of that 1.2 MB I'd save over the wire.</p>
-        <p>For Braindance 0.38.0, I <a href="https://github.com/vladleesi/braindance/commit/2020be8" target="_blank" rel="noopener noreferrer">upgraded Compose Multiplatform from 1.12.2 to 1.13.0</a>. I compressed the two Wasm files and the JavaScript loader with <code>brotli -q 11</code>, the same settings I'd used for Braindance 0.26.0.</p>
+        <p>I once tried to put a link under your mouse halfway through a right-click.</p>
+        <p>I wanted someone browsing games in <a href="https://braindancegg.com/?utm_source=vladleesi&amp;utm_medium=referral&amp;utm_campaign=article_canvas_tax&amp;utm_content=body" target="_blank" rel="noopener noreferrer">Braindance</a> to be able to right-click a cover and choose <strong>Copy link address</strong>. So when the right mouse button went down, I tried to slip an invisible <code>&lt;a&gt;</code> under the pointer before the menu opened. It stole the next pointer-up event. Soon I was adding timers to get rid of it.</p>
+        <p>I never shipped that experiment. I did get middle-click to open a new tab. The part I hadn't counted on was having to teach the page when to ignore the mouse wheel.</p>
+        <h2>Three lines to get a screen</h2>
+        <p>I'm an Android developer building a game discovery app on my own. Android and iOS already shared their screens through Compose Multiplatform. To put those same screens on the web, I added three lines to <a href="https://github.com/vladleesi/braindance/blob/a117aba04f74d9a274fd0b8d421a5dca8f92afa8/webApp/src/wasmJsMain/kotlin/dev/vladleesi/braindanceapp/Main.kt#L9-L14" target="_blank" rel="noopener noreferrer">the original browser entry point</a>.</p>
+        <figure class="code">
+          <figcaption><span>Kotlin · Main.kt</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Mounting the shared Compose app in the browser"><code class="language-kotlin">ComposeViewport(document.body!!) {
+    BraindanceApp()
+}</code></pre>
+        </figure>
+        <p>The whole web module and the browser code in <code>shared</code> came to 91 lines. Fifty were Kotlin, 22 were Gradle configuration and 19 were HTML. Later I redesigned the app and added accounts. Each change reached all three platforms in a single commit.</p>
+        <p>There was one detail those three lines hid. Compose drew the game cards into a <code>&lt;canvas&gt;</code>. I could see a row of games. As far as the browser was concerned there wasn't a single link under my mouse.</p>
+        <h3>Who gets the middle click?</h3>
+        <p>On Windows, press the mouse wheel over a game and you expect a new tab. Move the pointer into the gap between two games and the same press should start autoscrolling the page.</p>
+        <p>By the time I wrote about <a href="2026-11-19-teaching-a-compose-multiplatform-app-to-be-a-website.html">teaching Compose to be a website</a>, I'd already had to work out which combinations of mouse buttons, Ctrl, Shift and ⌘ meant “open in a new tab.” Here's what the <a href="https://github.com/vladleesi/braindance/blob/app-v0.38.0/shared/src/wasmJsMain/kotlin/dev/vladleesi/braindanceapp/navigation/RouteLink.wasmJs.kt#L81-L96" target="_blank" rel="noopener noreferrer">link handler</a> did once it had made that decision.</p>
+        <figure class="code">
+          <figcaption><span>Kotlin · RouteLink.wasmJs.kt</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Claiming a middle press and checking where the button was released"><code class="language-kotlin">if (middle) change.consume()
+if (consumeRelease(press, contains))
+    openInNewTab()</code></pre>
+        </figure>
+        <p>Why consume the press if I only open the tab on release? Because the page is listening too. The link sees the event first. On the next pass, <a href="https://github.com/vladleesi/braindance/blob/app-v0.38.0/shared/src/wasmJsMain/kotlin/dev/vladleesi/braindanceapp/ui/components/PageAutoscroll.kt#L194-L204" target="_blank" rel="noopener noreferrer">the autoscroll handler</a> checks that this is a mouse press and then asks two more questions.</p>
+        <figure class="code">
+          <figcaption><span>Kotlin · PageAutoscroll.kt</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Starting autoscroll only on an unclaimed middle press"><code class="language-kotlin">press.buttons.isTertiaryPressed &amp;&amp;
+    !change.isConsumed</code></pre>
+        </figure>
+        <p>Was it the middle button? Did anyone else take the press? Without <code>change.consume()</code> in the link handler, <code>!change.isConsumed</code> is true. The page can start scrolling underneath the game you're trying to open.</p>
+        <p>I still had to check that you released the button over the same link and call <code>window.open</code> while the browser considered it a user action. And after all that, right-click still had no link menu.</p>
+        <p>That's the canvas tax I was paying. Those 50 lines of browser-specific Kotlin had grown to about 2,500, more than Android and iOS needed between them. I had an invisible input to bring up the iPhone keyboard and a custom list prefetch scheduler. I was spending time on things I'd never put on a roadmap for a game discovery app.</p>
+        <h2>I was waiting for a smaller file</h2>
+        <p>Even so, I held off on a rewrite until Compose Multiplatform 1.13. I wanted to see what it would do for the person who opens a game link, reads the description and leaves. On that visit the browser had to download two WebAssembly files. One was my Kotlin app. The other was Skia, the rendering engine responsible for drawing it.</p>
+        <p>In Braindance 0.26.0, Skia accounted for almost two-thirds of the compressed code. I'd given the bundles and resources versioned names so repeat visitors could reuse them. Subsetting the fonts saved about 175 KB on a first visit. I tried precompressing and preloading Wasm, then reverted both changes the same day when Safari started hanging on the loading screen.</p>
+        <p>Then JetBrains <a href="https://kotlinlang.org/docs/multiplatform/whats-new-compose-113.html" target="_blank" rel="noopener noreferrer">cut <code>skiko.wasm</code> from 8.6 MB to 7.4 MB</a>. How much of that 1.2 MB would survive compression? I upgraded Braindance to Compose 1.13.0 and ran <code>brotli -q 11</code> on both modules and the JavaScript loader, just as I had for 0.26.0.</p>
         <div class="article-table" role="region" aria-labelledby="table-1" tabindex="0">
           <table>
             <caption class="table-name" id="table-1">Compressed download sizes with Compose Multiplatform 1.12.2 and 1.13.0</caption>
@@ -115,37 +140,12 @@
             </tbody>
           </table>
         </div>
-        <p>The saving on Skia came to about 217 KB compressed. In the meantime I'd added game media, events, a redesign, accounts, passkeys and two-factor authentication. The application module alone had grown by about 290 KB.</p>
-        <p>I'd need to build the same revision with both versions of Compose to isolate the effect of the upgrade. What I knew was that even at maximum compression, a first visit still meant downloading over 4 MB of code to read a game description.</p>
-        <p>Even if the next release cut that figure in half, I'd still have the same problem with links.</p>
-        <h2>The canvas tax</h2>
-        <p>Take something as simple as opening a game in a new tab.</p>
-        <p>Compose draws the game card into a <code>&lt;canvas&gt;</code>. As far as the browser is concerned, there's no link under your mouse.</p>
-        <p>So I wrote a modifier that intercepts mouse presses, checks which button you pressed, whether you're holding Ctrl, Shift or ⌘, and whether you're on an Apple device, because Ctrl-click means something different there.</p>
-        <p>Part of it looked like this.</p>
-        <figure class="code">
-          <figcaption><span>Kotlin</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
-          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Code example 1"><code class="language-kotlin">when {
-    middle -&gt; LinkPress.OpenInNewTab
-    !primary -&gt; LinkPress.Activate
-    ctrl &amp;&amp; isApplePlatform -&gt; LinkPress.Ignore
-    shift || (if (isApplePlatform) meta else ctrl) -&gt; LinkPress.OpenInNewTab
-    else -&gt; LinkPress.Activate
-}</code></pre>
-        </figure>
-        <p>Then I had to make sure the release happened over the same link, consume the event so Compose wouldn't navigate as well, and call <code>window.open</code> while the browser still considered it a user action.</p>
-        <p>Middle-click worked. Right-click still didn't give you a link menu.</p>
-        <p>I tried slipping an invisible <code>&lt;a&gt;</code> under the pointer on right-click. It stole the next pointer-up event and needed cleanup timers. I never committed it.</p>
-        <p>Then I added <a href="https://github.com/vladleesi/braindance/commit/0aebd6f" target="_blank" rel="noopener noreferrer">Windows middle-click autoscroll</a>. Now the page had to wait for the link to claim the middle press before it could decide whether to start scrolling. Two features that had nothing to do with finding games had become dependent on the order in which Compose delivered pointer events.</p>
-        <p>By the time I compared the builds, those 50 lines of browser-specific Kotlin had grown to about 2,500. That was more platform-specific code than Android and iOS needed between them. I'd written <a href="https://github.com/vladleesi/braindance/commit/58a2c53" target="_blank" rel="noopener noreferrer">a list prefetch scheduler</a> built on an internal Compose API and <a href="https://github.com/vladleesi/braindance/commit/aa0dae1" target="_blank" rel="noopener noreferrer">an invisible input</a> to open the iPhone keyboard. A separate <a href="https://github.com/vladleesi/braindance/commit/78ee24f" target="_blank" rel="noopener noreferrer">webpack loader</a> rewrote Skiko's generated JavaScript to work around a white screen in Safari.</p>
-        <h2>The case for keeping Compose</h2>
-        <p>Counting those lines gives a pretty one-sided picture. I'd <a href="https://github.com/vladleesi/braindance/commit/edb89ed" target="_blank" rel="noopener noreferrer">redesigned the app</a> and added <a href="https://github.com/vladleesi/braindance/commit/3e0eb27" target="_blank" rel="noopener noreferrer">sign-in and accounts</a>. Each change reached all three platforms in a single commit.</p>
-        <p>With game collections next on the road to 1.0, the cheapest option in the short term was probably to fix the worst browser issues and keep shipping one UI.</p>
-        <p>I could also build a web client entirely in TypeScript. That would give me the simplest browser build and a second implementation of every client rule I'd need on the web. Somewhere in between was a third option. Keep the Kotlin code behind the screens and let the browser draw them.</p>
-        <p>I wanted to keep the existing game URLs, link previews and static hosting on Cloudflare Pages. I wasn't willing to add a server or a recurring bill to make a framework fit. That left me with a fairly small experiment.</p>
-        <h2>Four builds of the same game page</h2>
-        <p>Someone sends you a link to a particular edition of a game. How long before you can expand its description?</p>
-        <p>I used the full Compose app as the baseline and built the game page in SvelteKit. Its static build worked with the existing preview worker. Then I kept the Svelte UI fixed and put my Kotlin code back in, a piece at a time.</p>
+        <p>Skia got about 217 KB smaller over the wire. In the meantime I'd added game media, events, a redesign, accounts, passkeys and two-factor authentication. My application module grew by about 290 KB.</p>
+        <p>To put a number on the upgrade alone I'd have to build the same revision twice. For the person opening the link, the answer was simpler. It still took over 4 MB of code to read a game description.</p>
+        <p>What if they already had both files?</p>
+        <h2>How long until I can click “Read more”?</h2>
+        <p>I picked a link to a particular edition of a game. If the app opened the parent game instead, or painted a loading screen and sat there, I wanted the test to catch it.</p>
+        <p>I built a second version of that page in SvelteKit. Its static build worked with my existing URLs, link preview worker and Cloudflare Pages hosting. I could try a different UI without adding a server or a monthly bill. Then I put Kotlin back into the page a piece at a time.</p>
         <div class="article-table" role="region" aria-labelledby="table-2" tabindex="0">
           <table>
             <caption class="table-name" id="table-2">The four builds of the game page</caption>
@@ -158,9 +158,8 @@
             </tbody>
           </table>
         </div>
-        <p>All four production builds used the same synthetic game, cover, fonts and local API fixture. The React prototype came later.</p>
-        <p>I ran them in ten randomized rounds in headless Chromium 159 on an M1 Pro, with a 4× CPU slowdown, 100 ms round-trip latency, 10 Mbit/s download and a separate 100 ms API delay.</p>
-        <p>I took two timestamps from the start of navigation. For the first, Playwright waited for the correct edition heading and the <strong>Read more</strong> button, then for two animation frames. For the second, it clicked the button and waited for <strong>Show less</strong> and another two frames. All 40 cold loads and 40 reloads completed.</p>
+        <p>All four production builds used the same synthetic game, cover, fonts and local API fixture. I ran ten randomized rounds in headless Chromium 159 on an M1 Pro with a 4× CPU slowdown, 100 ms round-trip latency, 10 Mbit/s download and a separate 100 ms API delay.</p>
+        <p>Playwright waited for the correct edition heading, the <strong>Read more</strong> button and two animation frames. Then it clicked the button and waited for <strong>Show less</strong> and two more frames. I timed both from the start of navigation. All 40 cold loads and 40 reloads completed.</p>
         <div class="article-table" role="region" aria-labelledby="table-3" tabindex="0">
           <table>
             <caption class="table-name" id="table-3">Median times for the four builds</caption>
@@ -172,21 +171,16 @@
             </tbody>
           </table>
         </div>
-        <p>The most tempting number to quote is the gap between 7.75 and 1.04 seconds. It's also the hardest to interpret. The SvelteKit prototype had fewer features and made fewer requests. Compose loaded the full app, made a health check and fetched recommendations for the parent game. React wasn't in this experiment at all.</p>
-        <p>Two observations were more useful to me.</p>
-        <p><strong>On reload, Compose transferred the fewest bytes.</strong> Both Wasm files came from cache. The browser transferred just 7.5 KB and still took 2.35 seconds to reach the button. Better compression could help a first visit. It wouldn't explain the time I was seeing with both modules cached.</p>
-        <p><strong>Largest Contentful Paint put Compose ahead.</strong> Chromium reported 300 ms for Compose and 706 ms for the TypeScript build. I checked what it had measured. In every cold Compose run it picked an <code>&lt;img&gt;</code>. The only image in the HTML was the Braindance icon on the loading screen. The game itself was inside the canvas.</p>
-        <p>The second timestamp at least told me that someone could click the button and get the rest of the description.</p>
-        <h3>A separate problem with search</h3>
-        <p>In two of ten throttled Compose runs, Playwright typed <code>orbital echoes</code> and the API received these queries.</p>
-        <figure class="code">
-          <figcaption><span>Text</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
-          <pre class="language-none" tabindex="0" role="region" aria-label="Code example 2"><code class="language-none">orbtal echoesi
-orital echoesb</code></pre>
-        </figure>
-        <p>Both requests succeeded and returned no matches. With 40 ms between keystrokes, all three follow-up runs passed. All 30 original SvelteKit searches passed. I'd want to reproduce this with real keyboards before saying how often a player might see it.</p>
-        <h2>How much does Kotlin cost?</h2>
-        <p>Builds B, C and D rendered the same Svelte UI, so I could isolate the cost of sharing Kotlin. I measured the emitted JavaScript and CSS with Brotli quality 4, the setting I used on the local server.</p>
+        <p>I kept coming back to <strong>2.35 seconds</strong>. On reload, Compose transferred the fewest bytes of the four builds, just 7.5 KB. Both Wasm files came from cache. I could spend another week shaving bytes off Skia and still have that wait to explain.</p>
+        <p>Largest Contentful Paint made the cold start look even stranger. By that measure Compose won. Chromium reported 300 ms against 706 ms for the TypeScript build. I checked the winning element in all ten Compose runs. It was an <code>&lt;img&gt;</code>. There was exactly one of those in the HTML.</p>
+        <p>It was the Braindance icon on the loading screen.</p>
+        <p>The game itself was inside the canvas. At least my second timestamp told me the rest of the description had opened. The median for that was 8.09 seconds.</p>
+        <p>I couldn't credit SvelteKit with the whole gap. Compose loaded the entire app, made a health check and fetched recommendations for the parent game. The prototype did less work. React, which I eventually shipped, wasn't in this test at all.</p>
+        <h3>Two letters out of place</h3>
+        <p>I also had Playwright type <code>orbital echoes</code>. In two of ten throttled Compose runs, the API received <code>orbtal echoesi</code> and <code>orital echoesb</code>. Both requests succeeded. Neither found a game.</p>
+        <p>With 40 ms between keystrokes, all three follow-up runs passed. All 30 original SvelteKit searches passed too. I'd want to reproduce that with real keyboards before guessing how often a player would see it.</p>
+        <h2>What would I pay to keep Kotlin?</h2>
+        <p>Builds B, C and D gave me a cleaner comparison. The Svelte UI stayed the same. I measured the emitted JavaScript and CSS with Brotli quality 4, the setting on my local server.</p>
         <div class="article-table" role="region" aria-labelledby="table-4" tabindex="0">
           <table>
             <caption class="table-name" id="table-4">Compressed code and cold start by SvelteKit build</caption>
@@ -198,41 +192,47 @@ orital echoesb</code></pre>
             </tbody>
           </table>
         </div>
-        <p>The search and overview rules added about 20 KB. Moving the repositories, serializers and networking into Kotlin added another 200 KB. The last two medians were 29 ms apart on this connection. Ten runs at 10 Mbit/s gave me little reason to worry about that particular delay and plenty of reason to keep an eye on the bytes.</p>
-        <p>The Ktor prototype even did an extra trip through JSON. Kotlin decoded the API response, serialized the result back to a string and handed it to TypeScript to parse again.</p>
-        <p>If all I needed was a game description, I'd have stopped at <code>fetch</code>.</p>
-        <h3>Porting a small function</h3>
-        <p>The TypeScript build needed the same search normalization rules as the Kotlin app. Lowercase the query, clean up whitespace, limit its length and check that it contains a letter or a digit.</p>
-        <p>I ran the same inputs through both functions. Two of them produced different results.</p>
+        <p>Sharing the search and overview rules cost about 20 KB. Adding Ktor, serialization and the repositories cost another 200 KB. The last two medians were 29 ms apart. That was a small difference in ten runs on this connection. The extra bytes would go out to every new visitor.</p>
+        <p>The Ktor prototype even decoded the API response in Kotlin, serialized the result back to JSON and handed it to TypeScript to parse again. If all I needed was a game description, I'd have stopped at <code>fetch</code>.</p>
+        <h3>The search function I wrote twice</h3>
+        <p>For build B I ported a small Kotlin function to TypeScript. Lowercase the search, clean up whitespace, cut it to length and make sure there's a letter or digit somewhere in it. Here's the <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/core/src/commonMain/kotlin/dev/vladleesi/braindanceapp/data/repository/GameSearchRepo.kt#L38-L39" target="_blank" rel="noopener noreferrer">last check in Kotlin</a>.</p>
         <figure class="code">
-          <figcaption><span>Text</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
-          <pre class="language-none" tabindex="0" role="region" aria-label="Code example 3"><code class="language-none">"\uFEFFab"
-"𐐀𐐁"</code></pre>
+          <figcaption><span>Kotlin · GameSearchRepo.kt</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Checking the length and contents of a search query"><code class="language-kotlin">val limited = normalized
+    .cutTo(MAX_LENGTH).trimEnd()
+return limited.takeIf {
+    it.length &gt;= MIN_LENGTH &amp;&amp;
+        it.any(Char::isLetterOrDigit)
+}</code></pre>
         </figure>
-        <p>JavaScript's whitespace handling removed the leading byte-order mark. The Kotlin implementation kept it.</p>
-        <p>The second string contains two letters. The TypeScript implementation accepted them. The Kotlin implementation checked individual UTF-16 <code>Char</code> values, and neither half of either character passed its letter check.</p>
-        <p>I fixed the TypeScript port after the benchmark. Now both clients agreed on rejecting two perfectly good letters. If I wanted to accept them, I'd have to remember to change both functions.</p>
-        <p>That was search. I opened <a href="https://github.com/vladleesi/braindance/blob/38da42c/docs/openapi.yaml" target="_blank" rel="noopener noreferrer">the API contract</a> and counted. Of 47 operations, 37 were related to authentication and accounts.</p>
-        <p>That count says very little about the work involved. A better example is what happens when two requests need to refresh the same session. They should share one refresh. If it fails because the network dropped, the app should let you try again. If the server refuses the refresh, the session has ended.</p>
-        <p>Those decisions were already in Kotlin, with 45 common tests across authentication and accounts. All three SvelteKit builds used the same simplified TypeScript session code. The extra 200 KB covered catalog requests in the prototype. I still had to find out what the complete client would weigh.</p>
-        <p>I decided to keep Ktor. I was willing to spend some of the download savings to keep one implementation of session refresh.</p>
-        <h2>Where I disagreed with the review</h2>
-        <p>Before running the experiment, I'd set myself a condition. The rewrite had to pay for itself in engineering time by 1.0.</p>
-        <p>An independent review recommended keeping Compose through that release, investigating the input failures and fixing the accessibility issues that axe had flagged. For a future web UI it favored SvelteKit with TypeScript and <code>fetch</code>.</p>
-        <p>On my original terms, the review was right. I'd measured how long it took to open a game. I hadn't measured how long it would take to repair the existing app, port the whole UI or maintain two versions of the next feature.</p>
-        <p>I changed the condition. Someone following a shared game link might read the description, open a couple of related games in new tabs and leave. Startup and link behavior account for a good part of that visit. I was willing to risk a modest delay to 1.0 to improve both. Keeping the existing Kotlin client made that a smaller bet. I could change how I rendered a game without also replacing how every screen fetched data and recovered a session.</p>
-        <h3>Why React?</h3>
-        <p>I tried a React Router prototype with the same Kotlin/Ktor adapter as build D. I opened the same edition URL directly in Chromium, Firefox and WebKit and checked the heading, page title, canonical URL, indexing instructions and browser errors.</p>
-        <p>SvelteKit passed in all three engines. React displayed the right game and metadata but reported a hydration mismatch in all three. My packaging script had inserted a Content Security Policy <code>&lt;meta&gt;</code> tag where React expected a stylesheet. I moved the tag into the layout. The mismatch persisted.</p>
-        <p>I left React Router and prerendering out of <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/webApp/src/app/main.tsx" target="_blank" rel="noopener noreferrer">the version I shipped</a>. React mounts into an empty root with <code>createRoot</code>, so there's no markup to hydrate.</p>
-        <p>SvelteKit did better on the direct-link check. I didn't time the two against each other. I picked React because I like writing components in it.</p>
-        <p>I also looked at Angular. After years of Java and Kotlin, I figured I'd get along with its <a href="https://angular.dev/guide/components" target="_blank" rel="noopener noreferrer">class-based components</a>. I did, right up to the point where I had to describe the UI. Even with an inline template, I found switching between TypeScript in the class and <a href="https://angular.dev/guide/templates/control-flow" target="_blank" rel="noopener noreferrer"><code>@if</code> and <code>@for</code></a> in the template awkward.</p>
-        <p>Writing React felt much closer to writing Compose. I can use an ordinary <code>if</code> to <a href="https://react.dev/learn/conditional-rendering" target="_blank" rel="noopener noreferrer">return a different piece of UI</a>, pull part of a screen into its own function and keep the state for a button right next to the button.</p>
-        <p>Take <strong>Read more</strong> from the benchmark. In <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/shared/src/commonMain/kotlin/dev/vladleesi/braindanceapp/ui/components/ExpandableText.kt" target="_blank" rel="noopener noreferrer"><code>ExpandableText</code></a>, I keep <code>isExpanded</code> in the composable with <a href="https://developer.android.com/develop/ui/compose/state" target="_blank" rel="noopener noreferrer"><code>rememberSaveable</code></a>. In <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/webApp/src/app/components/detail/GameSections.tsx" target="_blank" rel="noopener noreferrer"><code>ClampedText</code></a>, I use <a href="https://react.dev/reference/react/useState" target="_blank" rel="noopener noreferrer">React's <code>useState</code></a>. In either function I can see at a glance how clicking the button changes the label and the number of lines you see.</p>
-        <p>The part that differs is figuring out whether to show the button at all. Compose tells me whether the text overflowed. In the browser I compare <code>scrollHeight</code> with <code>clientHeight</code> and check again when the paragraph resizes. The same description might need a button on a phone and fit comfortably on a laptop. I'm happy to leave that decision out of the shared view model.</p>
-        <p>React's community and choice of libraries helped, too. But I'd just signed myself up to write every new screen twice. How much I liked writing the second one mattered to me.</p>
-        <p>I keep coming back to those two letters, <code>𐐀𐐁</code>. If I decide to accept them as a search query, I want to change one Kotlin function and have the fix reach all three platforms.</p>
-        <p>If you right-click a game to copy its address, I'd like to leave that entirely to the browser.</p>
+        <p>I ran the same inputs through both versions. JavaScript stripped the leading byte-order mark in <code>"\uFEFFab"</code>. Kotlin kept it. The other disagreement was more interesting. Try searching for <code>𐐀𐐁</code>.</p>
+        <p>Those are two letters. The TypeScript version accepted them. Each letter takes two UTF-16 code units, so Kotlin's <code>any</code> visits four <code>Char</code> values. None of the four halves passes <code>isLetterOrDigit</code>.</p>
+        <p>I fixed the port after the benchmark. Both versions now agreed that two perfectly good letters weren't letters. To make the search better I'd have to change it twice.</p>
+        <h3>Two requests, one expired session</h3>
+        <p>Then I looked at accounts. Of the 47 operations in the API contract I was working from, 37 involved accounts or authentication. One small decision in <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/core/src/commonMain/kotlin/dev/vladleesi/braindanceapp/data/auth/SessionManager.kt#L253-L262" target="_blank" rel="noopener noreferrer">the session manager</a> worried me more than the count.</p>
+        <figure class="code">
+          <figcaption><span>Kotlin · SessionManager.kt</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Reusing a token refreshed by another request"><code class="language-kotlin">val token = current.accessToken
+if (token != null &amp;&amp;
+    token != stale &amp;&amp;
+    current.isFresh()
+) return@withLock token</code></pre>
+        </figure>
+        <p>Imagine two requests get turned down with the same expired token. The first caller takes the lock and refreshes the session. By the time the second gets the lock, <code>current.accessToken</code> has changed. That <code>return@withLock</code> lets it leave with the fresh one.</p>
+        <p>Now drop the connection during the refresh. The player should be able to retry. If the server refuses the refresh, the session has ended. I already had those decisions in Kotlin, along with 45 common tests across authentication and accounts.</p>
+        <p>All three prototypes used the same simplified TypeScript session code. The extra 200 KB covered catalog requests. I still didn't know what the complete client would weigh. I decided to keep Ktor anyway.</p>
+        <h2>The review said to keep Compose</h2>
+        <p>Before the experiment I'd said a rewrite had to pay for itself in engineering time by 1.0. An independent review recommended shipping 1.0 with Compose, investigating the input failures and fixing the accessibility issues axe had flagged. For a later rewrite it favored SvelteKit, TypeScript and <code>fetch</code>.</p>
+        <p>On my original terms the review was right. I'd timed a button. I had no timings for fixing the old app, porting the screens or building the next feature twice.</p>
+        <p>I changed my mind about what I was willing to spend. Someone following a game link might read the description, open two related games in new tabs and leave. Waiting for startup and using links could account for most of that visit. I'd risk a modest delay to 1.0 for those few seconds and a working right-click.</p>
+        <h3>So why React?</h3>
+        <p>I tried React Router with the Kotlin and Ktor adapter from build D. I opened the edition URL directly in Chromium, Firefox and WebKit and checked the heading, title, canonical URL, indexing instructions and browser errors.</p>
+        <p>SvelteKit passed in all three. React got the game and metadata right but reported a hydration mismatch in every engine. My packaging script had put a Content Security Policy <code>&lt;meta&gt;</code> tag where React expected a stylesheet. Moving it into the layout didn't clear the error.</p>
+        <p>I left React Router and prerendering out of <a href="https://github.com/vladleesi/braindance/releases/tag/app-v0.39.0" target="_blank" rel="noopener noreferrer">Braindance 0.39.0</a>. React <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/webApp/src/app/main.tsx#L17" target="_blank" rel="noopener noreferrer">mounts into an empty root</a> with <code>createRoot</code>. There's nothing to hydrate.</p>
+        <p>SvelteKit had the better direct-link result. I didn't time the two against each other. I picked React because writing a component felt a lot like writing a composable.</p>
+        <p>Take the button I spent all that time measuring. In Compose, <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/shared/src/commonMain/kotlin/dev/vladleesi/braindanceapp/ui/components/ExpandableText.kt#L55-L76" target="_blank" rel="noopener noreferrer"><code>ExpandableText</code></a> keeps <code>isExpanded</code> next to the text and checks <code>hasVisualOverflow</code> to decide whether to offer <strong>Read more</strong>. In React, <a href="https://github.com/vladleesi/braindance/blob/app-v0.39.0/webApp/src/app/components/detail/GameSections.tsx#L75-L88" target="_blank" rel="noopener noreferrer"><code>ClampedText</code></a> keeps <code>open</code> in the component and checks <code>scrollHeight &gt; clientHeight + 1</code> again whenever the paragraph resizes.</p>
+        <p>The same description can fit on a laptop and need the button on a phone. I like having each screen answer that question for itself. Whether <code>𐐀𐐁</code> counts as a search is a decision I only want to make once.</p>
+        <p>Android and iOS kept Compose. The web got React and TypeScript. All three kept the Kotlin view models, repositories and networking code. Then I added a row of games coming out this week. How much of that feature would I end up writing twice?</p>
         </div>
       </div>
     </article>
