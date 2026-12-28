@@ -1,6 +1,6 @@
 # vladleesi.dev
 
-Android engineering portfolio and personal blog by Vladislav Kochetov.
+Portfolio and blog of Vladislav Kochetov, a senior software engineer working with Android and Kotlin Multiplatform.
 
 ## Tech stack
 
