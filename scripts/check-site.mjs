@@ -10,6 +10,8 @@ const root = resolve(process.argv[2] || siteRoot);
 const requireAssetVersions = process.argv.includes('--versioned');
 const assetVersions = new Set();
 const origin = 'https://vladleesi.dev';
+// GitHub Pages serves these from their own repositories, so there is no local file to check.
+const projectSites = ['/difficode/'];
 const files = ['index.html', 'blog/index.html', ...(await readdir(resolve(root, 'posts'))).filter(file => file.endsWith('.html')).map(file => 'posts/' + file)];
 // A directory's index.html is served at the directory's URL, e.g. blog/index.html at /blog/.
 const pageUrl = file => origin + '/' + file.replace(/(^|\/)index\.html$/, '$1');
@@ -95,7 +97,7 @@ for (const [file, document] of documents) {
     if (!value || /^(?:mailto:|tel:|data:)/i.test(value)) continue;
     assert.ok(!/^javascript:/i.test(value), `${file}: JavaScript URL`);
     const url = new URL(value, canonical);
-    if (url.origin !== origin) continue;
+    if (url.origin !== origin || projectSites.some(path => url.pathname.startsWith(path))) continue;
     const target = sourcePath(url);
     assert.ok((await stat(target)).isFile(), `${file}: missing local target ${value}`);
     if (requireAssetVersions && url.pathname.startsWith('/assets/') && ['SCRIPT', 'LINK', 'IMG', 'SOURCE'].includes(element.tagName)) {
