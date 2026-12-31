@@ -164,6 +164,11 @@ h2 {
 h2.soft {
   color: var(--soft);
 }
+/* A label above larger item titles, so it stays clearly smaller than them. */
+.hl h2,
+.tools h2 {
+  font-size: clamp(1.25rem, 0.9rem + 0.95vw, 2.4rem);
+}
 h3 {
   font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.6rem);
   font-weight: 590;
