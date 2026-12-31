@@ -100,10 +100,28 @@
   line-height: 1.25;
   max-inline-size: 24em;
 }
+/* A quoted message in running text: close to body size behind a rule, where the default is a pull quote. */
+.article-body blockquote.message {
+  padding-inline-start: 0.9em;
+  border-inline-start: 0.14em solid var(--ink);
+  color: inherit;
+  font-size: 1.08em;
+  font-weight: inherit;
+  line-height: inherit;
+  max-inline-size: 34em;
+}
 .note {
   padding: 1rem 1.15rem;
   border-radius: 0.6rem;
   background: var(--wash);
+}
+/* A note of short labels, each with its text. */
+.note dt {
+  color: var(--ink);
+  font-weight: 650;
+}
+.note dd + dt {
+  margin-block-start: 0.9em;
 }
 .article-body hr {
   inline-size: 2em;

@@ -6,7 +6,7 @@
     <description>Browse tutorials, project write-ups, and notes by Vladislav Kochetov.</description>
     <language>en</language>
     <copyright>© Vladislav Kochetov</copyright>
-    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://vladleesi.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://vladleesi.dev/assets/android-chrome-192x192.png</url>
@@ -15,6 +15,17 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>My workflow with AI agents: one “yes” and 15 review reports</title>
+      <link>https://vladleesi.dev/posts/2026-12-30-my-workflow-with-ai-agents-one-yes-and-15-review-reports.html</link>
+      <description>How I build Braindance with an architect, an implementer and a reviewer agent, followed through one date column that took 15 review reports.</description>
+      <dc:creator>Vladislav Kochetov</dc:creator>
+      <category>AI Agents</category>
+      <category>Testing</category>
+      <category>Kotlin Multiplatform</category>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://vladleesi.dev/posts/2026-12-30-my-workflow-with-ai-agents-one-yes-and-15-review-reports.html</guid>
+    </item>
     <item>
       <title>Sharing Kotlin Between Compose and React</title>
       <link>https://vladleesi.dev/posts/2026-12-19-braindance-part-2-sharing-kotlin-between-compose-and-react.html</link>

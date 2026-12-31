@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preload" href="../assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/js/theme.js"></script>
+  <title>My workflow with AI agents and 15 review reports | Vladislav Kochetov</title>
+  <meta name="description" content="How I build Braindance with an architect, an implementer and a reviewer agent, followed through one date column that took 15 review reports.">
+  <link rel="canonical" href="https://vladleesi.dev/posts/2026-12-30-my-workflow-with-ai-agents-one-yes-and-15-review-reports.html">
+  <meta property="og:title" content="My workflow with AI agents: one “yes” and 15 review reports | Vladislav Kochetov">
+  <meta property="og:description" content="How I build Braindance with an architect, an implementer and a reviewer agent, followed through one date column that took 15 review reports.">
+  <meta property="og:url" content="https://vladleesi.dev/posts/2026-12-30-my-workflow-with-ai-agents-one-yes-and-15-review-reports.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vladislav Kochetov">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://vladleesi.dev/assets/img/ai-agent-workflow/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="My workflow with AI agents: one “yes” and 15 review reports, beside the path of a change: the architect questions my request, the implementer writes the tests and the code, the reviewer tries to break the result, and most of my reviews now end without a comment.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@vladleesi">
+  <meta name="twitter:creator" content="@vladleesi">
+  <meta name="twitter:image" content="https://vladleesi.dev/assets/img/ai-agent-workflow/preview.jpg">
+  <meta name="twitter:image:alt" content="My workflow with AI agents: one “yes” and 15 review reports, beside the path of a change: the architect questions my request, the implementer writes the tests and the code, the reviewer tries to break the result, and most of my reviews now end without a comment.">
+  <meta name="twitter:title" content="My workflow with AI agents: one “yes” and 15 review reports | Vladislav Kochetov">
+  <meta name="twitter:description" content="How I build Braindance with an architect, an implementer and a reviewer agent, followed through one date column that took 15 review reports.">
+  <noscript>
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="../assets/favicon.ico" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/x-icon" href="../assets/favicon-dark.ico" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32-dark.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon.svg">
+  </noscript>
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-coldark-cold.css">
+  <link rel="stylesheet" href="../assets/vendor/prism/prism-coldark-dark.css">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="author" content="Vladislav Kochetov">
+  <meta property="article:published_time" content="2026-12-30">
+  <link rel="alternate" type="application/rss+xml" title="Vladislav Kochetov — Blog" href="https://vladleesi.dev/feed.xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://vladleesi.dev/posts/2026-12-30-my-workflow-with-ai-agents-one-yes-and-15-review-reports.html#article",
+    "headline": "My workflow with AI agents: one “yes” and 15 review reports",
+    "description": "How I build Braindance with an architect, an implementer and a reviewer agent, followed through one date column that took 15 review reports.",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "author": {
+      "@type": "Person",
+      "@id": "https://vladleesi.dev/#person",
+      "name": "Vladislav Kochetov",
+      "url": "https://vladleesi.dev/"
+    },
+    "mainEntityOfPage": "https://vladleesi.dev/posts/2026-12-30-my-workflow-with-ai-agents-one-yes-and-15-review-reports.html",
+    "image": "https://vladleesi.dev/assets/img/ai-agent-workflow/preview.jpg",
+    "inLanguage": "en"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <div class="page" id="top">
+  <nav class="menu bar" id="site-menu" aria-label="Main">
+    <a class="article-back" href="../blog/">All articles</a>
+    <a class="home" href="/" rel="home">vladleesi</a>
+    <a href="/#work">Work</a>
+    <a href="/#projects">Projects</a>
+    <a href="/blog/" aria-current="page">Writing</a>
+    <a href="/#career">Career</a>
+    <a href="/assets/resume/Vladislav_Kochetov_Android_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    <button class="theme" type="button"><span class="to-dark">Dark theme</span><span class="to-light">Light theme</span></button>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+    <article>
+      <header class="g article-head">
+        <h1>My workflow with AI agents: one “yes” and 15 review reports</h1>
+        <p class="article-lead">How I build Braindance with an architect, an implementer and a reviewer agent.</p>
+        <p class="article-meta"><time datetime="2026-12-30">Dec 30, 2026</time></p>
+      </header>
+
+      <div class="g near">
+        <img class="article-cover" src="../assets/img/ai-agent-workflow/cover-1200.webp" srcset="../assets/img/ai-agent-workflow/cover-720.webp 720w, ../assets/img/ai-agent-workflow/cover-1200.webp 1200w, ../assets/img/ai-agent-workflow/cover-1800.webp 1800w, ../assets/img/ai-agent-workflow/cover-2400.webp 2400w, ../assets/img/ai-agent-workflow/cover-3200.webp 3200w" sizes="(max-width: 760px) 92vw, 78vw" alt="" width="1200" height="630" fetchpriority="high">
+      </div>
+
+      <div class="g near">
+        <div class="article-body">
+        <p>I was adding a date column. In a test my AI reviewer ran, a game went on the wishlist at 14:40. After two offline edits and a sync, the phone said 16:40. The server still said 14:40.</p>
+        <p>Either timestamp would look fine in a screenshot. Both display as “Added Dec 11”. Sort by Recently added, though, and the game could jump to the top.</p>
+        <p>The reviewer checked the phone’s queue of pending edits. It was empty. Another incremental sync wouldn’t fix it.</p>
+        <p>I didn’t find that by tapping around a build. I’m the only developer on <a href="https://braindancegg.com/?utm_source=vladleesi&amp;utm_medium=referral&amp;utm_campaign=article_building_braindance&amp;utm_content=body" target="_blank" rel="noopener noreferrer">Braindance</a>, an app for finding games and keeping track of what you play, and I build it with AI agents. An architect questions my request. An implementer writes the tests and the code. A reviewer that hasn’t seen their conversation tries to break the result, and then it comes to me. Most of my own reviews now end without a comment.</p>
+        <p>I’ll follow one change through that workflow, including the parts where the agents were wrong. It’s a date column that started with a one-word reply from me and took 15 review reports.</p>
+        <h2>Mockups, UX notes and a one-word reply</h2>
+        <p>My input starts before the request. For the library I had desktop and phone mockups, with UX notes next to them. A drawing can show which row is selected. I need words to say what happens when that row stops belonging on the page.</p>
+        <p>The request itself can then be short. During a design discussion my coding agent asked me this.</p>
+        <blockquote class="message"><p>Should we add an added date to the library list view, through team delivery?</p></blockquote>
+        <p>I said “yes.”</p>
+        <h2>One agent for routine changes, three for risky ones</h2>
+        <p>That “yes” brought in an architect, an implementer and a reviewer. I wrote down <a href="https://github.com/vladleesi/agent-guidelines/blob/v4.16.0/skills/deliver-change/references/team.md" target="_blank" rel="noopener noreferrer">what each one gets to see</a> in my <a href="https://github.com/vladleesi/agent-guidelines" target="_blank" rel="noopener noreferrer">agent-guidelines</a> repo. I import the parts each project needs. The agent I’m talking to coordinates the work, records my unfinished edits and brings product decisions back to me. For each decision I ask for one recommendation, its strongest drawback and the evidence that would change it.</p>
+        <p>For routine changes I use one agent. Braindance’s <code>AGENTS.md</code> calls for all three on changes to accounts, personal data, security controls, stored formats or the client API. This time I opted in.</p>
+        <p><strong>The architect</strong> started with an earlier note that said we’d need a backend change. Tracing <code>added_at</code> turned up a much smaller problem. The API already returned it, both mobile tables stored it and the client used it for paging. We dropped it when we built the card you see on screen.</p>
+        <p>That saved me a backend release. Then the architect asked about the list view in my phone mockup. Neither native app had one. I wanted it on both, and I wanted my choice of grid or list to survive a restart. Those decisions went into the numbered acceptance criteria.</p>
+        <p><strong>The implementer</strong> is the only agent that edits my working copy. It writes the tests, changes the code and reports what it ran for each criterion. If a mistake could lose a write or expose someone’s data, I first have a reviewer design failure cases against the existing code.</p>
+        <p><strong>The reviewer</strong> starts fresh, even if another reviewer designed the tests. It gets my request, the criteria, the starting state, the actual changes including new files, and brief test results. It can try its own changes in a disposable copy. I leave out the earlier conversation and the implementer’s opinion of the result.</p>
+        <p>All three agents do read the same acceptance criteria. For Undo, we got those wrong.</p>
+        <h2>What should Undo do to a date?</h2>
+        <p>The mockups covered the wishlist, custom lists, loading rows and menus, including the sheet that opens on a phone. The desktop table had a cover, title, status, date and actions. On a phone the status and date share one line.</p>
+        <figure>
+          <img src="../assets/img/ai-agent-workflow/ios-playing-list.webp" alt="The iOS Playing shelf sorted by Recently added. Phantom Blade Zero is first, marked Playing · Added Dec 14." width="368" height="800" loading="lazy" decoding="async">
+          <figcaption>Test data on the iOS Simulator. Phones omit the year if it’s the current one in the device’s time zone.</figcaption>
+        </figure>
+        <p>Take the first row. “Added Dec 14” tells me when Phantom Blade Zero joined my collection. I could start playing it months later and the date would stay the same.</p>
+        <p>Suppose on December 17 I move it to my wishlist and immediately press Undo. Which date goes under the title?</p>
+        <p>The original criteria said December 14. The implementer had a passing test for it. The fake API returned the original timestamp every time the game came back.</p>
+        <p>The real service assigns a new timestamp each time a game crosses between the collection and the wishlist. If both writes reach the server, Undo is a second crossing. The answer is <strong>December 17</strong>.</p>
+        <p>The reviewer reproduced the stale date on the JVM and in Chrome. On the iOS Simulator it also found that moving a game from Wishlist to Completed offline gave the collection the wishlist’s date.</p>
+        <p>I send bugs back to the implementer with steps to reproduce them. This one went back to the architect too. Anyone following the written requirement would put the bug right back.</p>
+        <h3>The fix that put the phone two hours ahead</h3>
+        <p>Android and iOS share a Compose UI. The web uses React and TypeScript. All three run the same Kotlin business logic. A browser tab holds its copy of the library in memory. Phones keep a Room database and a queue of offline edits.</p>
+        <p>The first fix had the phone record the time of each crossing. In the iOS test, the game had been on the wishlist since 14:40. At 16:40 on the test clock, the reviewer moved it into the collection and back to the wishlist while offline. The final state matched the server’s last known state. The phone dropped the pending write but kept the time of the last tap.</p>
+        <p>As far as the server knew, the game had spent the whole afternoon on the wishlist. An incremental sync had nothing to bring back. The phone needed to restore the server’s timestamp the moment it dropped the write.</p>
+        <p>For the game I added on December 14, the answer depends on which writes the server applies.</p>
+        <div class="article-table" role="region" aria-labelledby="table-1" tabindex="0">
+          <table>
+            <caption class="table-name" id="table-1">Collection dates after sync</caption>
+            <thead><tr><th scope="col">What I do on December 17</th><th scope="col">What the server applies</th><th scope="col">Collection date after sync</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Move to Wishlist and press Undo, both writes sent</th><td>Two crossings</td><td>Dec 17</td></tr>
+              <tr><th scope="row">Make the same taps offline before either write leaves the phone</th><td>Nothing</td><td>Dec 14</td></tr>
+              <tr><th scope="row">Go from Playing to Wishlist to Completed offline, then reconnect</th><td>Playing → Completed</td><td>Dec 14</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>I normally allow two follow-ups across all handoffs. If a blocker repeats with no new way to investigate it, the coordinator stops sooner and the change stays unapproved.</p>
+        <p>I approved a third round for the offline bug and a related problem with custom lists. That’s when the reviewer found the last case. The phone gave the game a new date even though it had combined both edits into one status change within the collection.</p>
+        <h2>What the next agent gets</h2>
+        <p>I asked the architect for one rule that covered all three histories. Here’s a shortened handoff from my review notes.</p>
+        <dl class="note">
+          <dt>Decision</dt>
+          <dd>Show when the game joined the collection, wishlist or specific list being viewed. Keep the row if it still belongs on the page. If a write makes the date unreliable, hide it until a fresh read supplies it.</dd>
+          <dt>Reproduce</dt>
+          <dd>Hold a shelf response. Move a game to the wishlist, press Undo, then release the response. Separately, try the same taps offline before the phone can send either write.</dd>
+          <dt>Evidence</dt>
+          <dd>Check the row before and after a fresh read, the stored timestamp and the pending writes. Show that changing list A leaves list B alone. Break the date check and name the assertion that fails.</dd>
+          <dt>Scope</dt>
+          <dd>The API and database already carry the date. Bring any change to those contracts back to me.</dd>
+        </dl>
+        <p>I can try the offline case myself. What I can’t reliably do with my thumbs is hold a network response until just after I tap Undo.</p>
+        <h2>The right game with the wrong date</h2>
+        <p>The server prepares a response for All games just before the move. It says Playing, added December 14. By the time it arrives, the move and Undo have both succeeded. The game is back on Playing. A check like <code>old.status == current.status</code> would let the old date through.</p>
+        <p>The client numbers each read. For each game it remembers the earliest read that can supply a reliable date. A change that invalidates the date moves that number forward. In <code>LibraryItem.kt</code> the shelf row makes one comparison.</p>
+        <figure class="code">
+          <figcaption><span>Kotlin · LibraryItem.kt</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Showing a date only when its read is recent enough"><code class="language-kotlin">val current = readSequence &gt;= dates.entry(gameId)
+return LibraryItem(gameId, standing, facts, addedOn = if (current) addedAt.dayIn(zone) else null)</code></pre>
+        </figure>
+        <p>For example, if the read started at 40 and the move and Undo pushed the minimum to 42, response 40 can still supply the row. Its date stays blank. Custom lists track each <code>(listId, gameId)</code> pair separately. Taking a game off Favorites shouldn’t erase the date I added it to Weekend games.</p>
+        <p>In <code>LibraryDatesRuleTest</code> the game starts on Playing. A <code>CompletableDeferred</code> holds the fake server’s response. Each <code>runCurrent()</code> runs the work scheduled for that instant, so both writes can finish before the test releases the old response.</p>
+        <figure class="code">
+          <figcaption><span>Kotlin · LibraryDatesRuleTest.kt</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Holding a read across a move and its Undo"><code class="language-kotlin">val read = "GET v1/me/library"
+backend.answerGates[read] = CompletableDeferred()
+val library = LibraryViewModel(LibrarySection.All, repository) { zone }
+library.load()
+runCurrent()
+repository.setStatus(GAME, LibraryStatus.Wishlist)
+runCurrent()
+undoLatest()
+runCurrent()
+assertEquals(emptyList(), library.days(), "the answer to the read is still held")
+assertNotEquals(FakeLibraryBackend.SERVER_ADDED_AT, backend.shelfAddedAt[GAME], "dated again")
+
+backend.answerGates.getValue(read).complete(Unit)
+backend.answerGates.remove(read)
+advanceUntilIdle()
+assertEquals(listOf(null), library.days(), "the read's answer was produced before the move and the undo")
+
+library.setSort(LibrarySort.Name)
+advanceUntilIdle()
+assertEquals(listOf(RedatedDay), library.days(), "a reload has the server's new date")</code></pre>
+        </figure>
+        <p>The difference between <code>emptyList()</code> and <code>listOf(null)</code> is a whole game. One means the page is still loading. The other means the game is back on screen and only its date is missing.</p>
+        <p>Changing the sort order forces a fresh read. Without that last assertion I could “fix” the bug by hiding dates forever.</p>
+        <p>On desktop the empty cell keeps the columns lined up. On a narrow screen the line under the title should go from “Playing · Added Dec 14” to “Playing”. This is the check in <code>libraryTable.test.tsx</code>.</p>
+        <figure class="code">
+          <figcaption><span>TSX · libraryTable.test.tsx</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
+          <pre class="language-tsx" tabindex="0" role="region" aria-label="Checking a phone row that has no date"><code class="language-tsx">const cards = [libraryCard(1, { title: "Hades", addedText: null, addedShortText: null })];
+await renderApp("/library", sectionApp(libraryView({ results: resultsOf(cards) })));
+expect(meta(0).textContent).toBe("Playing");
+expect(meta(0).textContent).not.toContain("Added");</code></pre>
+        </figure>
+        <p>The last line alone would let “Playing ·” through. The line above it catches the stray dot.</p>
+        <p>If I make both moves on my phone between two reads in the browser, the browser might see Playing both times and keep the old date until a reload. The reviewer flagged that possibility while reading the code. It went untested in that review.</p>
+        <h2>Six seconds to check 10,000 dates</h2>
+        <p>By the fourth review the earlier cases passed, so the reviewer tried a library at its size limit. A full sync can touch 5,000 shelf dates and 5,000 list dates at once. Other reads and writes wait while the phone records which dates might be stale. In a debug build on the iOS Simulator the reviewer timed that one function at just over six seconds.</p>
+        <p>The original loop did the equivalent of <code>dates = dates + (gameId to sequence)</code>. Each <code>+</code> copied the growing map. Starting from empty, the shelf alone meant copying 0 + 1 + 2 + … + 4,999 existing entries. That’s 12,497,500 entries copied before the loop even reached the lists.</p>
+        <p>Now <code>DatesCurrentFrom.stamped</code> copies the shelf map once per batch and each affected list once. Readers holding the old maps can still use them. The <code>maxOf</code> keeps an older update from moving the minimum read backward.</p>
+        <figure class="code">
+          <figcaption><span>Kotlin · DatesCurrentFrom.kt</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Copying the shelf map once for a batch of dates"><code class="language-kotlin">val at = sequence + 1
+val shelf: Map&lt;Long, Long&gt; =
+    if (entryKeys.isEmpty()) {
+        entries
+    } else {
+        HashMap(entries).also { copy -&gt; for (gameId in entryKeys) copy[gameId] = maxOf(copy[gameId] ?: 0L, at) }
+    }</code></pre>
+        </figure>
+        <p>The reviewer measured the same operation on the same Mac, starting with empty maps each time.</p>
+        <div class="article-table" role="region" aria-labelledby="table-2" tabindex="0">
+          <table>
+            <caption class="table-name" id="table-2">Runtime before and after the fix</caption>
+            <thead><tr><th scope="col">Runtime</th><th scope="col" class="num">Before</th><th scope="col" class="num">After</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">JVM</th><td class="num">About 250 ms</td><td class="num">0.6–1.9 ms</td></tr>
+              <tr><th scope="row">Chrome via Karma</th><td class="num">About 750 ms</td><td class="num">1.3–2.3 ms</td></tr>
+              <tr><th scope="row">iOS Simulator, Kotlin/Native debug</th><td class="num">6.0–6.3 s</td><td class="num">5.1–11.0 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The iOS baseline had three runs. The new version had five per runtime. The notes omit the other baseline run counts and Chrome’s headless and throttling settings. I don’t have timings for a release build on a real phone.</p>
+        <p>The regression test checks for 5,000 keys in each map and takes the best of three timings. The limit is 60 ms. The test failed on the old loop at 422 ms on the JVM. A second test updates a few keys and checks that unrelated entries and the old state survive. If busy CI machines make the timing unreliable, I could count map copies instead. That would tie the test more closely to this implementation.</p>
+        <h2>The bug that got past 49 tests</h2>
+        <p>The fifth review turned up a gap in our mutation testing. The implementer had made the first read of a game’s details count as a status change. Several tests failed. The reviewer made the same mistake happen <strong>only when no page had shown the game yet</strong>.</p>
+        <p>All 49 tests passed.</p>
+        <p>The existing test loaded the shelf first. Its setup had ruled out the bug.</p>
+        <p>The reviewer started loading the shelf, held the response, fetched the game’s details for the first time and only then let the shelf load. Nobody had moved the game. Its date should still be there. With the reviewer’s change, it would disappear.</p>
+        <p>That order is now a regression test in <code>LibraryDatesLearnedTest</code>.</p>
+        <figure class="code">
+          <figcaption><span>Kotlin · LibraryDatesLearnedTest.kt</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Reading a game for the first time while the shelf is still loading"><code class="language-kotlin">backend.statuses[GAME] = "playing"
+val read = "GET v1/me/library"
+backend.answerGates[read] = CompletableDeferred()
+val library = LibraryViewModel(LibrarySection.All, repository) { zone }
+library.load()
+runCurrent()
+
+repository.readGame(GAME)
+runCurrent()
+backend.answerGates.getValue(read).complete(Unit)
+backend.answerGates.remove(read)
+advanceUntilIdle()
+
+assertEquals(listOf(ShelfDay), library.days(), "nothing changed, so the page's date stands")</code></pre>
+        </figure>
+        <p>Disabling the cleanup of previously seen games on account switches slipped through too. Its test, also shipped in 0.40.0, signs in a second account. The only page that has shown the game belonged to someone else.</p>
+        <p>My <a href="https://github.com/vladleesi/agent-guidelines/blob/v4.16.0/modules/testing.md" target="_blank" rel="noopener noreferrer">testing rules</a> now ask the agent to show how each new test can fail. If it already failed for the right reason on the old code, that’s enough. Otherwise the agent breaks the code in a disposable copy and names the fault and the assertion that caught it. A compiler error doesn’t count. The test has to pass on the intact code.</p>
+        <h2>Nearly as much test code as application code</h2>
+        <p>The library shipped in 0.40.0. Between 0.39.0 and 0.41.1 the client roughly doubled in size. The test code nearly quadrupled.</p>
+        <div class="article-table" role="region" aria-labelledby="table-3" tabindex="0">
+          <table>
+            <caption class="table-name" id="table-3">Application and test source lines</caption>
+            <thead><tr><th scope="col">Release</th><th scope="col" class="num">Application lines</th><th scope="col" class="num">Test and test-support lines</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0.39.0</th><td class="num">49,362</td><td class="num">24,098</td></tr>
+              <tr><th scope="row">0.40.0</th><td class="num">91,856</td><td class="num">73,225</td></tr>
+              <tr><th scope="row">0.41.1</th><td class="num">98,247</td><td class="num">92,410</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>I counted nonblank lines, including imports and comments, and left out generated code, design stories, standalone sample data and build files. By 0.41.1 that was 877 application files and 511 files for tests and test support.</p>
+        <p>The shared business logic in <code>core</code> went from 339 to 1,148 <code>@Test</code> declarations. I don’t have comparable branch coverage figures. Even counting tests gets tricky. In the mobile storage module, one test runs 97 sync scenarios with 195 request steps. It advances a fake server’s clock, replays requests recorded against the real service with synthetic data and compares the answers.</p>
+        <p>A schema will accept December 14 and December 17. It takes a sequence of requests to tell which one belongs on the screen.</p>
+        <p>In an earlier audit, the tests caught seven of eight deliberate bugs. The eighth let an old search overwrite the current one. A test already checked that a slow result for Doom couldn’t replace Hades. It missed a late timeout.</p>
+        <p>The regression test caches Hades, searches for Doom and switches back to Hades just as the last request for Doom times out. The failure can arrive even after cancellation. The test tries 13 timings by yielding to other coroutines zero to twelve times before switching back. Each time it checks the number of attempts and the title left on screen.</p>
+        <h2>What reaches me for review</h2>
+        <p>My one-word reply about the date column eventually led to five review reports for shared logic and storage, six for the web table and four for the native list. Some came after I extended the scope.</p>
+        <p>On the web, resizing the window could hide the button that opened a menu. When the menu closes, keyboard focus now goes back to the opener if possible, then to another visible control for the same game, then to the table or list, then to the main content.</p>
+        <p>On Android, the reviewer paused the first load and found six text nodes under three blank covers. Each card had <code>"A\nA"</code> for the title and <code>"A"</code> for the label. Compose was laying out transparent letters to reserve space.</p>
+        <figure>
+          <img src="../assets/img/ai-agent-workflow/android-loading-placeholders.webp" alt="Android library placeholders with gray bars for titles and labels under the empty covers." width="450" height="800" loading="lazy" decoding="async">
+          <figcaption>The Android emulator after the fix. Compose measures the text and sizes an empty box.</figcaption>
+        </figure>
+        <p>The reviewer confirmed that the letters disappeared from the emulator’s accessibility tree. It couldn’t complete a TalkBack session for that check, so I still didn’t know what a player would hear. I want both facts in the review.</p>
+        <h2>A second opinion on the same diff</h2>
+        <p>I don’t know whether three agents are faster or cheaper for me. In <a href="https://arxiv.org/abs/2611.23283" target="_blank" rel="noopener noreferrer"><em>When Single Agent Is Enough</em></a>, Li, Dam and Ahmed found that a single agent could match or beat several at generating review comments and refining code. I haven’t run that comparison on Braindance.</p>
+        <p>I have tried giving two reviewers the same change. My three agents run on Claude. For library imports, the feature I’m building now, I added a second reviewer running on Codex. It can read the code but can’t edit it. Both get the same brief and the same diff. Neither sees the other’s report. A blocker from either goes back to the implementer.</p>
+        <p>While we were still working on the specification, both found the same hole. Undoing an import could delete a game that the player had removed and later added again. Once the old record has been cleaned up, version numbers start over at 1, so the new entry looked untouched.</p>
+        <p>Later they disagreed. The first reviewer approved a version with a list of smaller fixes. Codex blocked it with five problems. In one test, a player was importing two games. One was already on the wishlist. The player removed it in another tab before saving.</p>
+        <p>The last page said “2 games are in your library”. There was one.</p>
+        <p>Some problems came from fixes in the previous round. I dropped the calculation. The page will say what the import did. It can’t promise what’s still in the library by the time you read it.</p>
+        <p>A second reviewer means more rounds of fixes. Codex also hit its usage limit once, so a review had to wait for the reset. I haven’t tried a second Claude reviewer on the same five problems.</p>
+        <h2>Were 15 reports too many?</h2>
+        <p>Nine of the 15 reports sent the change back. Six approved it, and three of those six came after I asked for more changes to something already approved. The first report is timestamped 20:16 on December 17 and the last 19:11 the next day. I didn’t record what those rounds cost in tokens.</p>
+        <p>I’d pay for some of them again. A network response held across Undo, a phone two hours ahead of the server and a six-second sync are bugs I don’t find by tapping.</p>
+        <p>Others were rework I caused. The early rounds on the shared logic came from criteria we got wrong and a fake API that returned the same timestamp every time. The sync fake is replayed against 97 scenarios recorded from the real service. The fake in the date test had no check like that.</p>
+        <p>None of the date column’s bugs lost anything a player had saved. The usual result was the wrong day under a title or a game in the wrong place in a sorted list. The shared logic still took four rounds of follow-ups, twice what I normally allow.</p>
+        <p>Twelve days later a step of that import took five rounds of fixes, and I changed what can stop a step. Now only a serious problem does: lost or wrong data, one person seeing another’s data, a security hole or a main action that doesn’t work. The rest goes on a list I clear before the release. I haven’t gone back to count how many of those nine reports that rule would have let through.</p>
+        <h2>What can still block a change</h2>
+        <p>The private backend combines data from external services, manages sessions, controls who can see each list and reconciles edits across devices. In 0.41.1 the public client contract covered 71 operations across 62 paths. A freshly loaded website and a phone app installed weeks ago have to talk to the same service.</p>
+        <p>A compatibility test flags changes that could break installed clients. React tests import the compiled Kotlin library to check that a listener fires once per change and that unsubscribing twice is harmless. I also ask the agents to run the built app from a clean copy. The first browser suite found that a build with no API configured opened to a blank page. All the component tests had passed.</p>
+        <p>A missing required check blocks approval, and an agent can’t raise a budget to pass one. In 0.41, four features that fit separately took the initial web download to 557.3 KiB gzipped. The limit was 557 KiB. Changing 21 Kotlin data classes used for JSON to plain classes got the build under budget. Five had to go back. Tests used <code>copy</code> on two, and three hit a constructor-length rule. With the remaining 16 changes, the download was 556.2 KiB. There’s a risk the compiler won’t catch. Without an <code>equals</code> override, two plain instances with identical fields can compare unequal.</p>
+        <h2>Where I leave my own comments</h2>
+        <p>Lately I finish most code reviews without leaving a comment, and I rarely find a new bug when I test a feature by hand. One comment I did leave was about a game that wouldn’t go away.</p>
+        <p>I marked it Completed and it sat on the Playing shelf until I refreshed. On All games I’d have wanted it to stay put. On Playing I wanted it gone immediately, the count down by one and Undo to put it back in the same place. Neither action should reload the page.</p>
+        <p>For a layout problem I can usually open Storybook. The web library has 24 examples, including a 60-character list name with no spaces and a four-digit count at 320 pixels wide. In <code>Library.stories.tsx</code> I can even simulate a failed request for counts while the games stay usable.</p>
+        <figure class="code">
+          <figcaption><span>TSX · Library.stories.tsx</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
+          <pre class="language-tsx" tabindex="0" role="region" aria-label="A story in which the request for counts failed"><code class="language-tsx">export const OverviewFailed = meta.story({
+    render: () =&gt; &lt;LibraryStory view={sectionView(LibrarySection.All, { overview: null, overviewFailed: true })} /&gt;,
+});</code></pre>
+        </figure>
+        <p>I could get the before and after pictures of Playing exactly right by reloading the whole page. So <code>LibraryViewModelsTest</code> starts with three games, saves their order and counts requests. Here are two assertions after the move and one after Undo.</p>
+        <figure class="code">
+          <figcaption><span>Kotlin · LibraryViewModelsTest.kt</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Checking the rows and the request count after a move and after Undo"><code class="language-kotlin">assertEquals(before - GAME, library.shownIds(), "gone from the Playing page, the others in their places")
+assertEquals(readsBefore, shelfReads(), "the change reloaded no page")
+assertEquals(before, library.shownIds(), "Undo put it back where it was")</code></pre>
+        </figure>
+        <p>The test also checks that Playing drops to two and Completed goes up to one. Removing the filter in a test copy broke 12 tests.</p>
+        <p>Look at the middle assertion. It catches a reload after the move. Here’s a question I could leave on that line.</p>
+        <blockquote class="message"><p>And Undo?</p></blockquote>
+        <p>Try pasting those two words into a chat after a day of talking about Undo.</p>
+        <p>I built <a href="https://github.com/vladleesi/difficode" target="_blank" rel="noopener noreferrer">difficode</a> so I could leave the question right where I’m reading the code, before I’ve even made a commit. The agent sends me a local link to the diff. I click the line in my browser, type “And Undo?” and choose <em>Comment</em>.</p>
+        <p>Back in the terminal, <code>difficode wait</code> gives the agent my question with the file, line and code. Here it can point me to a line further down in the same test.</p>
+        <figure class="code">
+          <figcaption><span>Kotlin · LibraryViewModelsTest.kt</span><button class="code-copy" type="button" aria-label="Copy code" hidden>Copy</button></figcaption>
+          <pre class="language-kotlin" tabindex="0" role="region" aria-label="Checking the request count after Undo"><code class="language-kotlin">assertEquals(readsBefore, shelfReads(), "Undo reloaded no page either")</code></pre>
+        </figure>
+        <p>We already check the request count after Undo. If I ask for a fix, <em>Since last review</em> shows me just what changed in the next round.</p>
+        <p>The agent can leave a note for me, too. In the sample app it’s right next to <code>finishedAt = null</code>.</p>
+        <figure>
+          <img src="../assets/img/ai-agent-workflow/difficode-agent-note.webp" sizes="(max-width: 760px) 92vw, min(78vw, 1240px)" alt="In the difficode demo, an agent flags the line in BacklogRepository.kt that clears finishedAt." width="1240" height="518" loading="lazy" decoding="async">
+          <figcaption>If I finish a game and pick it up again a year later, should I lose the date I first finished it?</figcaption>
+        </figure>
+        <p>You can <a href="https://vladleesi.dev/difficode/demo/" target="_blank" rel="noopener noreferrer">reply to that note in the demo</a> without installing anything. To review your own uncommitted changes, run <code>npx difficode</code> in your repo.</p>
+        <p>My comment about Playing lives on in Braindance’s UX notes and that Kotlin test. The testing guide asks agents to try to break each new rule a screen enforces. If a button should work only once, tap twice before the first request finishes.</p>
+        <h2>What still needs my yes</h2>
+        <p>The team stops before the commit. Each commit and push waits for my approval. A push to the release branch that passes validation deploys the staging web app. Production starts with a merge I make by hand. After that the web workflow checks what the site actually serves. It can catch the right page paired with the wrong JavaScript, or an address still serving the last build. Android and iOS have separate distribution steps.</p>
+        <p>Before that merge I still try Undo by hand. The test can tell me whether the game goes back in the right place. It can’t tell me whether I’d notice Undo in time to press it.</p>
+        <div class="note"><p><strong>Braindance</strong> is the app from this article. It helps you find games and keep track of what you play. Try it at <a href="https://braindancegg.com/?utm_source=vladleesi&amp;utm_medium=referral&amp;utm_campaign=article_building_braindance&amp;utm_content=footer" target="_blank" rel="noopener noreferrer">braindancegg.com</a>.</p></div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <nav class="g far article-end" aria-label="More articles">
+    <p class="links"><a href="../blog/">All articles</a><a href="/feed.xml">Subscribe via RSS</a></p>
+  </nav>
+
+    <div class="top-zone"><a class="to-top" href="#top" aria-label="Back to top">Top</a></div>
+  </div>
+
+  <footer class="g foot" id="site-footer">
+    <p>Outside engineering, I play video games and drums, and spend time with my family and our Golden Retriever. © Vladislav Kochetov</p>
+    <nav class="links" aria-label="Footer">
+      <a href="/blog/">Blog</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/vladleesi">GitHub</a>
+      <a href="https://www.linkedin.com/in/vladkochetov">LinkedIn</a>
+    </nav>
+  </footer>
+
+  <script src="../assets/js/site.config.js" defer></script>
+  <script src="../assets/js/layout.js" defer></script>
+  <script src="../assets/js/script.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/prism.min.js" integrity="sha384-xAgN7OCsK5s0d3G18tqRYrxy8hWsPA14E26TMh7Mi9ZM09vaz4EA0DBTl+80F5yC" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-kotlin.min.js" integrity="sha384-zz49ukKZF8e3sr9aiW45Ju61sb9hptYyPOufuu9eutOrjwnOK3D1CGRU+eb12fGy" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-jsx.min.js" integrity="sha384-nnKpKrv4RkNTjD3hNwkWsmHW8LBti5JWyAWAgeo8iC4QkFQn2Yn2Kj4mOTTNoI9V" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-typescript.min.js" integrity="sha384-PeOqKNW/piETaCg8rqKFy+Pm6KEk7e36/5YZE5XO/OaFdO+/Aw3O8qZ9qDPKVUgx" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-tsx.min.js" integrity="sha384-ZzE8Y/KUKzSD+AEsQQvM2PdJSEVs/T/6LE/nSetJ0ReWEE/ZgpKNBSUkTRI3Dc7E" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="../assets/js/article.js" defer></script>
+</body>
+</html>
