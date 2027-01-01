@@ -164,11 +164,6 @@ h2 {
 h2.soft {
   color: var(--soft);
 }
-/* A label above larger item titles, so it stays clearly smaller than them. */
-.hl h2,
-.tools h2 {
-  font-size: clamp(1.25rem, 0.9rem + 0.95vw, 2.4rem);
-}
 h3 {
   font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.6rem);
   font-weight: 590;
@@ -573,8 +568,10 @@ main:focus {
 }
 
 /* Home: highlights */
+/* A label above larger item titles, so it stays clearly smaller than them. */
 .hl h2 {
   grid-column: 1/4;
+  font-size: clamp(1.25rem, 0.9rem + 0.95vw, 2.4rem);
 }
 .his {
   grid-column: 1/7;
@@ -881,10 +878,11 @@ main:focus {
   gap: 0.6rem var(--gap);
   align-items: baseline;
 }
-.tool .big {
+/* Smaller than the section titles and in the reading color, so a name never looks like the next section. */
+.tool h3 {
   grid-column: 1/4;
-  font-size: clamp(1.7rem, 3.6vw, 4.4rem);
-  line-height: 1.05;
+  font-size: clamp(1.3rem, 2.2vw, 2.4rem);
+  font-weight: 500;
 }
 .tool div {
   grid-column: 4/7;
@@ -899,7 +897,7 @@ main:focus {
   .tool {
     grid-template-columns: minmax(0, 1fr);
   }
-  .tool .big,
+  .tool h3,
   .tool div {
     grid-column: 1/-1;
   }
