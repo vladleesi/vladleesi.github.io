@@ -607,8 +607,9 @@ main:focus {
 }
 
 /* Home: server-driven UI sketch */
+/* The title starts on the page edge like every other section title; the sketch itself sits one column in. */
 .sdui h2 {
-  grid-column: 2/6;
+  grid-column: 1/6;
 }
 .sdui .intro {
   grid-column: 2/5;
@@ -970,6 +971,10 @@ main:focus {
 }
 .post .part {
   font-size: 0.9em;
+}
+/* A date never breaks in the middle. */
+.post time {
+  white-space: nowrap;
 }
 
 /* Blog index: date, title, summary */
